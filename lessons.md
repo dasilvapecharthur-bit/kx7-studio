@@ -1,0 +1,70 @@
+# Lessons — what works (vidIQ analysis 24/11/2026 of The Steps 6.1M, Always Carry a Chair 3.2M, Burgers Are Illegal 1.3M + outlier list)
+- Length of hits: 98–162 s (median ~140 s). Target 100–150 s with a REAL plot, not only gags.
+- Narration speed in hits: 125–165 wpm (2.1–2.75 words/s) — NOT faster. Ep3 (2.55 w/s) was fine. Ep4 at 1.3x (3.3 w/s) is above hits -> next eps: 2.6–3.0 w/s.
+- Hook: frame 0 shows the rule VISIBLY (everyone carrying chairs / counter ticking) + big text of the rule; narration starts at 0.0 s with "In this town / In my world...".
+- Diegetic counter/HUD (step counter, stars) = strong stakes meter; colour code (normal / red zero / special gold).
+- Structure: rule -> 4-6 quick funny examples of town life -> "My name is X, I'm 12" + hero's flaw/exception -> recurring mysterious side character -> problem/discovery -> hypocritical villain (mayor/judge) -> clever plan -> climax with fast cuts (1–1.8 s) -> twist/reversal -> resolution + lingering emotional shot -> final line: emotional quote, second-person warning ("just in case you ever visit...") or unresolved mystery ("I still don't know who that kid is").
+- Emotion beats gags: biggest hit is a sacrifice story (grandpa). Mix comedy + heart.
+- Comment drivers: unresolved mystery character (=> Timmy as recurring "nobody knows what he did"), moral debate, "what would you do".
+- Avg shot ~2.2 s; slower at the end for emotion.
+- Captions: word-by-word pop, centre/lower-middle, white + black stroke; hits highlight KEYWORDS in yellow/cyan/red (propose to Arthur; he currently wants one colour).
+- Hashtags hits use: #inthistown #animation #story (we never use roblox tags).
+
+## Reviewer ep4 v2 (to apply from ep5)
+- Every prop named in the narration (hat, cake, medal handed over) must be VISIBLE in every shot that mentions it; consistent costume across shots.
+- No character interpenetration: keep >=0.6 units spacing; check close two-shots (grabs, waves).
+- Villain reveal shots: 3/4 camera, medium distance, face visible. Never hide hero face on emotional beats (deep breath = face close-up).
+- Close-ups: eyes at 30-40% height so captions (y .74) never cover faces.
+- Stickers must match narration words exactly (first person: "ME" not "HIM"); no invented facts.
+- Target 75-110 s; don't repeat the same payoff 3x (merge theft beats into a montage); main problem before 35 s.
+- Audio: sidechain threshold .012 ratio 10, loudnorm then aresample=48000, limiter, -1.2 dB -> -14.4 LUFS, -1.3 dBTP.
+- End-card hook for series continuity ("Ep 5: Timmy's 4 stars?").
+
+## Ep5 "GTA 6 Broke My Town" (25/11) — pipeline that worked
+- Agents: STORYBOARDER (per-shot must-see checklist, storyboard.md) -> DIRECTOR (replaces Arthur; judges keyframes kf/strip_sNN.png 15/50/85 %, PASS/FAIL + orders) x3 rounds -> render -> fresh FINAL REVIEWER (go/no-go, post-fixable vs rerender) -> re-render only affected 300-frame segments.
+- Research files to reuse: research_craft.md (34 rules), motion_sets.md + motionlib.py (auto_blink, alive idle, talk_mouth lip-sync from voice.wav, birds/smoke; call with global time CUR_T).
+- Arthur's taste: gaming must LOOK like gaming (light-grey gamepad in hands, game screen GTA-like full-frame with minimap/money/stars HUD); props must look real (school bus with windows/driver); every line visible on mute; each character gets own set; no sinking in furniture (seat y .05, z CZ+.45 on couch).
+- Never draw real IP characters (Lucia) even if asked; gag through reactions. Avoid "GTA"/"LUCIA" in stickers (captions carry the words).
+- Captions at SUBS_Y .80 keep faces clear; bubbles above heads with tail to cheek edge.
+- Ending: loopable sting (glowing eyes + "7?!"), soft additive glow not flat discs.
+- Timing: full render ~1h30 on 2 workers (+1 extra worker for last segment when one finishes early).
+- Arthur (25/11): ep5 "beaucoup mieux", but STILL some sitting bugs (characters sinking into seats/objects). Next ep: every seat calibrated with a side-view test render (hips exactly on the seat top, feet on floor) before keyframes; director must check contacts at full size.
+
+## Ep6 "Black Friday" (25/11)
+- Countdown HUD (big round clock, synced to spoken numbers, red under 10) = strong retention device; keep a ticking SFX under it.
+- No seated characters at all worked; remaining bugs were overlaps in depth (jump in front of a character, character inside a coffee table, arm inside a plush). Rule: keep 1+ unit clearance around every prop/character in the camera's line of sight; check with final reviewer at full size.
+- Escalator/stairs: remove the side panel facing the camera, film 3/4 from high and far (fov ~40).
+- Carrying a big object "bigger than me": hold it ABOVE the head, never in front/behind.
+- Loop ending: last 0.4 s = exact copy of frame-0 composition.
+- Always mkdir out/ before render (ep6 lost 1 run).
+
+## ep7 concept note (25/11)
+- Arthur saw the "6-7 is illegal" concept already done on TikTok -> rejected. Pick less obvious trends from research and twist them further. New ep7 = "Midnight Merge" (script ep7/script_merge.txt, flow n7f78nvRaqhPInJOXL6e).
+- Arthur: stay ON brainrot (creatures + slang), not just a trend-inspired rule. "Midnight Merge" rejected. Current ep7 = "Brainrot Is Real" (ep7/script_brainrot.txt, flow cwr4A5rW1ylx9lEZwAdy).
+- Arthur dropped brainrot (no real IP allowed). New ep7 = "Last To Leave The Bakery" (crashout host + mogging + locked in), script ep7/script_bakery.txt, flow SAVTZFEEEWl2RawZK3bG. Trends file: research_trends_nov2026.md (also Huss concept B1 = next candidate, post within ~7 days). Arthur can supply generic SFX on request (list in section C).
+- Arthur wants looksmaxxing memes -> ep7 = "Jawline Election" (script ep7/script_jaw.txt, flow eua0tYqjuioDlez0F3BW). Bakery script kept as backup ep8. Looksmaxxing: mock adults only, no procedures, no rating kids faces.
+
+## ep7 Jawline Election (25/11) lessons
+- Arthur HATES 3D primitive "realistic" heads (looks like bubbles glued on). For a style switch, use HIS AI-made realistic images directly (chadimg/ panels) after a smoke POOF: normal cartoon -> POOF -> realistic still with slow push-in. No in-between.
+- Meme audio clips Arthur sends (almost almost, phonk) can be mixed over narration; trim to end with the sentence.
+- Never put inserted pauses that cut the end of a narration word; check t1 of last word before gap.
+- Avoid single raised finger poses (reads as middle finger at phone size).
+- Render at RSCALE=.75 (2.8 s/frame) to meet deadlines; image-based shots render fast.
+- Always run python3 gsfx.py once early to catch syntax errors before finish.
+- 26/11: Arthur: zaylento makes REAL stories, mostly "... except me" premises. Ep8 = "The Color Crystal" (ep8/script.txt, flow OYJB4a0Nbb0osRBvLPOb): new hero, best friend Leo, mayor as villain role, crystal machine conspiracy, comment CTA.
+- ep8: grender writes BLACK frames on python exceptions -> ALWAYS grep ERR in render logs before finishing (missing poof() import caused black flashes). Yaw convention: yaw = atan2(dx, dz) of facing direction (yaw 0 faces +z toward default camera).
+
+## Arthur standing rules (26/11 19:00)
+- Delivery = ONLY the video file + a copy-paste TikTok description (no other text). Arthur posts himself (no computer; vidIQ upload blocked from sandbox). No AI label, no TikTok music.
+- When idle: agents keep watching trends (trends_live.md, relaunched every 6 h via send_later). Voices/plates: download ElevenLabs files myself (network allowed now).
+
+## ep9 "The Shadows" (26/11) lessons
+- The renderer has REAL sun shadow maps. Living-shadow trick (ep9/shadow.py): caster_only() = invisible body that only casts a shadow; no_cast() = visible body with no shadow. Owner calm + caster in a different pose = shadow acting on its own.
+- Readable wall-shadow gags: LOW side sun (y ~.28), wall 1.5-2.5 u behind, caster in PROFILE (yaw +-PI/2) so the silhouette shows arm-to-mouth / tongue; add a 2D white eye on the wall shadow (wall_eye). Frontal casters read as blobs.
+- Standing "shadow people": shadow_cast(nm) all-dark copy + 'sleep' expr + 2D glowing eyes (eyes2d / rings2d for Otto's glasses).
+- Plates: textures must be float RGBA 0..1 (uint8 makes a white wall). plate9() with no_cast.
+- Contact sheets every ~1 s at RSCALE .5 (sheet.py, 4 procs, ~1 min) caught: cameras inside audiences, props covering faces, capsule-ended clock faces looking like balls (use flat ellipsoids).
+- Arthur 26/11: watch ElevenLabs credits -> 1 voice take + 1 image per plate only.
+- 27/11: Arthur's pixel "Agence Verybounce" page = https://claude.ai/artifact/6LrGfJuWG7FCenzT9tt7AR. At EVERY production step update db doc agency/live (ArtifactData update, if_version) : agents.{trend,script,director,voice,anim,render,review,publish}.{state: idle|busy|wait|done, text, progress}, episode{title,stage,publish,progress}, yesterday{views,likeRate,subs}, log[] (newest first), updated.
+- 27/11 CREDIT RULES (Arthur): never exceed ElevenLabs plan. 27/11 19h40: 40,408 / 122,098 used (81,690 left), reset ~24 Dec. Budget per episode <= 2,500 credits: 1 voice take only, max 1 new plate (reuse plates from ep9/ep10 first), no video generation, no retries. Before every generation call account_get_usage; if remaining < 10,000 -> no new plates, voice only; if remaining < 3,000 -> stop and tell Arthur. vidIQ: only free actions (upload/publish/status); NO paid searches (25 credits left until 24 Dec).
+- 27/11 20h05 Arthur worries about CLAUDE usage limits. Plan proposed: trend watch once a day only (inside 17:30 production), no extra agents except one final reviewer, short replies. Pending Arthur's OK on reducing trend watch (deleting the 6h chain was refused by the safety check; if he agrees, simply do NOT reschedule it when it next fires).
