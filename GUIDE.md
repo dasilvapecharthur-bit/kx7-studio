@@ -37,15 +37,19 @@ Use eps/ep11 as the template (script.py + *shots_body.py).
 2. **Voice:** `creative_generate_speech` with voice fBD19tfE58bkETeiwUoC, eleven_v4, generations_count 1.
    - Get the signed URL via `creative_get_generations`, then download it with curl.
    - Run `prep_voice.py TEMPO` (about 1.15), then `align5.py`, which writes timing.json.
-3. **Shots:** build `cshots.py`:
-   ```
-   cat cshots_head.py helpers9.py extra.py <x>shots_body.py cshots_tail.py > cshots.py
-   ```
-   Then make 1 contact sheet with `sheet.py`. Fix any camera inside a head or any face seen from behind.
-4. **Render:** `run_all.sh` (RSCALE .75, 300-frame segments, 2 workers), then `gsfx.py`, then `finish5.sh`.
+3. **Shots — NEW STYLE since 28/11 (Arthur): AI cartoon images, no more 3D primitives.**
+   - Arthur found the primitive renderer not smooth / not pro. Each shot is now one AI still in a high-end 3D animated feature film look, animated by `pipeline/aishots.py`.
+   - Images: flow cfqX8gXBpojNSqYUdce7, model gpt-image-2.5-sunburst, wired to the character reference node ZmwnkuzDYsSVWsQBUDqf (keeps Otto consistent).
+     Set the node to **aspect_ratio 9:16** with `creative_update_node` (the default 16:9 crops badly). generations_count 1, never retry. About 430 credits per image.
+   - Prompt pattern: "Vertical 9:16 frame from a high-end 3D animated feature film. <characters from the reference + costume> <action, emotion, place, light>. Expressive faces, appealing stylized proportions, cinematic colour grading, no text."
+   - About 12 images per episode, one per story beat (each held ~6–10 s with a camera move). Faces visible, no text in the image.
+   - Download each image into `epN/img/sNN.png`, then write `epN/shots.json`: `{"shots":[{"id":"s01","t":0.0,"img":"img/s01.png","move":"push"}, ...]}` with t from timing.json.
+     Moves: push, pull, panL, panR, up, down, still, drift. `"shake": 0.3` for scares/impacts, `"cut": "flash"` or `"hard"` on shocks (default is a smooth dissolve).
+   - `cp kx7-studio/pipeline/aishots.py epN/cshots.py`. Renders at ~0.02 s/frame, so no RSCALE and no contact sheet needed; check 3 frames instead.
+4. **Render:** `run_all.sh` (300-frame segments, 2 workers), then `gsfx.py`, then `finish5.sh`.
+   - Fix the paths in run_all.sh, grender.py and finish5.sh from ep11 to epN.
    - Check the logs: no ERR anywhere, and finish.log must say "FINAL READY".
-5. **Plates:** the ElevenLabs flow cfqX8gXBpojNSqYUdce7 (gpt-image-2.5-sunburst) has the reference node ZmwnkuzDYsSVWsQBUDqf.
-   - Load plates as float RGBA via `plate9()`.
+5. **Old 3D engine:** kept in engine/ and eps/ as a backup only.
 
 ## Publishing (fully automatic)
 1. Copy the MP4 to `/home/claude/kx7-media/vYYYYMMDD.mp4`, then git push.
