@@ -1,4 +1,24 @@
 
+
+# ---- smooth motion layer (Arthur 28/11: "plus fluide"): handheld camera float everywhere + walk helper
+_sc_raw = sc
+def sc(cam3, env='day', *a, **kw):
+    pos, tg, fov = cam3
+    t = CUR_T[0]
+    fl = V(ML.fbm(t * .35, 1) - .5, ML.fbm(t * .3, 2) - .5, ML.fbm(t * .33, 3) - .5) * .22   # slow organic drift
+    pos = np.asarray(pos, f32) + fl; tg = np.asarray(tg, f32) + fl * .5
+    return _sc_raw((pos, tg, fov), env, *a, **kw)
+def walkto(lt, t0, t1, p0, p1, idle_t=None):
+    """walk from p0 to p1 between t0..t1 (eased start/stop, real walk cycle), then idle. -> pos, pose, yaw"""
+    P0, P1 = np.asarray(p0, f32), np.asarray(p1, f32)
+    k = ML.ease_in_out_sine((lt - t0) / max(t1 - t0, 1e-3))
+    pos = P0 + (P1 - P0) * k
+    d = P1 - P0; yaw = math.atan2(float(d[0]), float(d[2]))
+    if t0 <= lt <= t1:
+        sp = float(np.linalg.norm(d)) / max(t1 - t0, 1e-3)
+        return pos, ML.walk2(lt, speed=min(1.4, .6 + sp * .5)), yaw
+    return pos, C.idle(lt if idle_t is None else idle_t), None
+
 # =============================================================== EP12 "THE ADVENT CALENDAR THAT TAKES" (Christmas horror)
 WZ = -1.6   # bedroom / house wall plane z
 def ground_room(col='#4a3a5a'): return plaza_fn(col, col, col, ext=1000, size=2.0)
@@ -65,13 +85,38 @@ def tinsel_hand(S, base, tip, k=1.0, t=0.0, wrap=0.0):
     for j, (sy, sl) in enumerate(((.07, .32), (.0, .42), (-.07, .3), (-.13, .22))):
         f0 = E + V(0, sy, 0); f1 = f0 + d * sl + V(0, sy * .6 + .04 * math.sin(t * 7 + j), 0)
         S.rs.cap(f0, f1, .022, _m('#e8edf6', .95, .35))
-    if wrap > 0:   # striped scarf coils
-        m = int(10 * wrap)
-        for i in range(m):
-            a = B + (E - B) * (i + .5) / 10
-            S.rs.ell(a, V(.13, .13, .13), _m('#e63946' if i % 2 else '#f4f0e6', .3))
+    if wrap > 0:   # striped scarf winding around the arm (helix), then a bow at the hand
+        u_ = d; a_ = norm(np.cross(u_, V(0, 1, 0))); b_ = np.cross(u_, a_)
+        turns = 7; m = max(2, int(80 * min(1, wrap)))
+        L = float(np.linalg.norm(E - B))
+        hel = [B + u_ * (L * j / 80) + (a_ * math.cos(j / 80 * turns * 2 * PI) + b_ * math.sin(j / 80 * turns * 2 * PI)) * .1 for j in range(m)]
+        knit_tube(S, hel, .06, seg_per_stripe=5)
         if wrap >= 1:
-            S.rs.ell(E + V(-.12, .18, .05), V(.13, .08, .05), _m('#e63946', .5)); S.rs.ell(E + V(.12, .18, .05), V(.13, .08, .05), _m('#e63946', .5))
+            for sx in (-1, 1):
+                S.rs.ell(E + V(.16 * sx, .22, .05), V(.16, .09, .05), _m('#e63946', .4), Rz(.4 * sx))
+            S.rs.ell(E + V(0, .22, .07), V(.06, .06, .06), _m('#c0392b', .4))
+            knit_tube(S, [E + V(-.04, .18, .06), E + V(-.12, -.05, .08), E + V(-.08, -.22, .1)], .035, ('#e63946',), 9)
+            knit_tube(S, [E + V(.04, .18, .06), E + V(.12, -.03, .08), E + V(.16, -.2, .1)], .035, ('#e63946',), 9)
+
+
+
+def knit_tube(S, pts, r=.085, cols=('#e63946', '#f4f0e6'), seg_per_stripe=2):
+    """continuous scarf tube: overlapping capsules along pts, stripes every few segments, knit ribs"""
+    for i in range(len(pts) - 1):
+        col = cols[(i // seg_per_stripe) % len(cols)]
+        S.rs.cap(np.asarray(pts[i], f32), np.asarray(pts[i + 1], f32), r, _m(col, .12))
+def scarf_neck(S, P, yaw, ny, rad=.3, k=1.0, t=0.0, tail=True):
+    """scarf hugging the neck (ny = neck height), knits itself in with k, two tails hanging in front"""
+    R = Ry(yaw); P = np.asarray(P, f32)
+    n = max(2, int(28 * k))
+    ring = [P + R @ V(rad * math.sin(a), ny + .02 * math.sin(a * 3), rad * .9 * math.cos(a)) for a in np.linspace(0, 2 * PI * k, n)]
+    knit_tube(S, ring, .09)
+    if tail and k >= 1:
+        for sx, L in ((-.08, .55), (.1, .42)):
+            sw = .04 * math.sin(t * 2.2 + sx * 20)
+            tl = [P + R @ V(sx + .05 * j * (1 if sx > 0 else -1) * .3 + sw * j, ny - .05 - j * L / 6, rad * .95 + .03 * j) for j in range(7)]
+            knit_tube(S, tl, .075)
+            S.rs.box(tl[-1] + V(0, -.05, 0), V(.08, .03, .03), _m('#f4f0e6', .1), R)   # fringe
 
 def gift(S, p, s=.35, col='#e63946', rib='#f4d35e', R=None):
     P = np.asarray(p, f32)
@@ -139,7 +184,11 @@ def _(u, t, T_):
         for i, hx in enumerate((-4.6, 4.8)):
             house_front(S, hx, -3.0, ['#7a4a3a', '#4a6a8a'][i])
             S.rs.box(V(hx, 2.8, -2.6), V(.8, .8, .05), _m('#ffcc66', .2, 1.4))
-    ch(S, 'otto', (1.2, 0, .6), -.3 + (.3 if c == 2 else 0), C.idle(t) if c < 2 else C.shock_pose(t), 'worry' if c < 2 else 'shock')
+    if c == 0:
+        P, pz, yw = walkto(lt, .0, 1.6, (2.4, 0, .8), (1.2, 0, .6))
+        ch(S, 'otto', P, yw if yw is not None else lerp(-1.2, -.3, ML.ease_out_cubic((lt - 1.6) / .5)), pz, 'worry')
+    else:
+        ch(S, 'otto', (1.2, 0, .6), -.3 + (.3 if c == 2 else 0), C.idle(t) if c < 2 else C.shock_pose(t), 'worry' if c < 2 else 'shock')
     img = creepy(out(S, ground_n()), .2)
     img = hole_glow(img, S, -1.2, 3.6, k=.8)
     if c < 2:
@@ -156,7 +205,7 @@ def gift_shot(sh, nm, prop, col):
         night_set(S, t)
         S.rs.box(V(0, 3, WZ - .2), V(6, 3, .1), _m(col, .3))
         advent(S, -1.4, 2.6, w=1.2, h=1.2, opened=tuple(range(12)), dark=False, t=t)
-        ch(S, nm, (1.0, 0, .2), -.35, prop(S, t), 'happy')
+        ch(S, nm, (1.0, 0, .2), -.35 + .25 * math.sin(t * .8), dict(prop(S, t), bob=.03 * math.sin(t * 5)), 'happy')
         img = xmas(out(S, ground_n()), .15)
         return stamp(img, 'PERFECT', t - kp, y=.15, fs=110, col=(60, 200, 90)) if t > kp else img
     return _
@@ -170,14 +219,14 @@ def cocoa(S, t):
         S.rs.ell(m + V(.05 * math.sin(t * 3 + i), .25 + .5 * y, 0), V(.06, .06, .06) * (1 - y * .5), _m('#ffffff', .1, .6))
     return dict(armR=(-1.3, .3, .5), armL=(-.4, .3, .2))
 def scarf_bob(S, t):
-    P = V(1.0, 0, .2)
-    n = int(min(12, 4 + t * 3))
-    for i in range(n):
-        a = i * .55 + t * 2
-        S.rs.ell(P + V(.42 * math.cos(a), 2.45 - i * .015, .42 * math.sin(a)), V(.14, .1, .14), _m('#e63946' if i % 2 else '#f4f0e6', .3))
-    for s in (-1, 1):   # floating needles
-        S.rs.cap(P + V(.6 * s, 2.6 + .1 * math.sin(t * 8), .4), P + V(.75 * s, 3.0 + .1 * math.sin(t * 8), .4), .025, _m('#c9a24a', .8))
-    return dict(armR=(-.5, .8, 1.2), armL=(-.5, .8, 1.2))
+    P = V(1.0, 0, .2); yaw = -.35 + .25 * math.sin(t * .8)
+    k = min(1.0, .15 + t / 2.6)
+    scarf_neck(S, P, yaw, 1.47, rad=.31, k=k, t=t)
+    R = Ry(yaw)
+    for s_ in (-1, 1):   # knitting needles clicking in front of the chest
+        nb = P + R @ V(.18 * s_, 1.05 + .05 * math.sin(t * 10 + s_), .55)
+        S.rs.cap(nb, nb + R @ V(-.2 * s_, .28, .08 * math.sin(t * 10)), .02, _m('#c9a24a', .8))
+    return dict(armR=(-.9, .5, .9), armL=(-.9, .5, .9))
 gift_shot('s02', 'pepper', cocoa, '#5a2a3a')
 gift_shot('s03', 'bob', scarf_bob, '#2a3a5a')
 
@@ -193,9 +242,10 @@ def _(u, t, T_):
         img = creepy(out(S, ground_room()), .15)
         return BT(img, 'OTTO, 12', lt, y=.1, fs=90, col=(255, 230, 60), rot=-3)
     if c == 1:
-        S = sc(((2.2 - .3 * lt, 2.4, 6.8), (.2, 2.0, -.6), 44), 'night', sun=(.3, .6, .7))
+        S = sc(((2.2 - .6 * ML.ease_in_out_sine(lt / 2.5), 2.4, 6.8), (.2, 2.0, -.6), 44), 'night', sun=(.3, .6, .7))
         bedroom(S); bed(S, 1.8, -.2); advent(S, -.4, 2.6, t=t, glow=.3)
-        ch(S, 'otto', (.9, 0, .8), -.6, C.idle(t), 'worry')
+        P, pz, yw = walkto(lt, .0, 2.2, (-.8, 0, 1.2), (.9, 0, .8))
+        ch(S, 'otto', P, yw if yw is not None else -.6, pz, 'worry')
         img = creepy(out(S, ground_room()), .2)
         return BT(img, 'NO GIFTS', lt, y=.12, fs=96, col=(255, 255, 255), rot=-3)
     S = sc(((.2, 2.9, 1.4 - .4 * ease(lt / 3)), (-.4, 2.9, WZ), 34), 'night', sun=(.3, .6, .7), shake=.02, lt=lt)
@@ -226,7 +276,7 @@ def _(u, t, T_):
     c = cut(t, k1, k2, k3); lt = t - [0, k1, k2, k3][c]
     if c < 3:
         pull = min(1, lt / .9)
-        S = sc(((-.6 + .2 * c + .3 * lt, 2.4, 5.6), (-.2, 2.3, WZ), 42), 'night', sun=(.3, .6, .7))
+        S = sc(((-.6 + .2 * c + .6 * ML.ease_in_out_sine(lt / 2.5), 2.4, 5.6), (-.2, 2.3, WZ), 42), 'night', sun=(.3, .6, .7))
         bedroom(S); advent(S, -.4, 2.6, opened=tuple(range(c + 1)), glow=1.0, t=t)
         start = [V(.8, .8, .6), V(1.2, 0, .4), V(.6, .75, .9)][c]
         end = V(-1.0 + .6 * c, 3.7, WZ + .3)
@@ -249,7 +299,7 @@ def _(u, t, T_):
     c = cut(t, k1, k2); lt = t - [0, k1, k2][c]
     n = min(24, int(lt * 9) + 1) if c == 0 else (25 if c else 24)
     if c < 2:
-        S = sc(((1.0 - .3 * lt, 2.6, 7.0), (.3, 2.4, -.6), 42), 'night', sun=(.3, .6, .7))
+        S = sc(((1.0 - .6 * ML.ease_in_out_sine(lt / 2.5), 2.6, 7.0), (.3, 2.4, -.6), 42), 'night', sun=(.3, .6, .7))
         bedroom(S); advent(S, 0, 2.6, opened=(0, 1, 2), glow=.6, t=t)
         ch(S, 'otto', (1.0, 0, .9), -.5, FLASH_P(t), 'focus' if c == 0 else 'shock'); flashlight(S, (1.0, 0, .9), -.5)
         img = creepy(out(S, ground_room()), .25)
@@ -280,7 +330,7 @@ def _(u, t, T_):
     k1 = W_('s08', 'eleven', d=1.8) - .1; k2 = W_('s08', 'the', d=3.2) - .1; k3 = W_('s08', 'even', d=5.0) - .1
     c = cut(t, k1, k2, k3); lt = t - [0, k1, k2, k3][c]
     if c < 2:
-        S = sc(((-1.0 + .2 * c, 2.3, -5.0 + .3 * lt), (0, 2.1, 0), 42), 'night', sun=(.3, .6, .7))
+        S = sc(((-1.0 + .2 * c, 2.3, -5.0 + .6 * ML.ease_in_out_sine(lt / 2.5)), (0, 2.1, 0), 42), 'night', sun=(.3, .6, .7))
         window_wall(S, 0, -.6, '#3a3f7a', win=(0, 2.3, 1.1, .95))
         S.rs.box(V(0, 3, 3.0), V(4, 3, .1), _m('#2a2f5a', .3))
         ch(S, 'otto', (-.35, .2, .7), PI, C.idle(t), 'worry'); ch(S, 'mia', (.4, .2, .8), PI, C.idle(t + 1), 'worry')
@@ -313,18 +363,19 @@ def _(u, t, T_):
         return clock_hud12(img, '12:00', t)
     base = V(0, 1.9, WZ + .2)
     if c == 1:
-        S = sc(((3.8 - .3 * lt, 2.6, 6.8), (-.2, 1.9, .2), 46), 'night', sun=(.3, .6, .7))
+        S = sc(((3.8 - .6 * ML.ease_in_out_sine(lt / 2.5), 2.6, 6.8), (-.2, 1.9, .2), 46), 'night', sun=(.3, .6, .7))
         bedroom(S); advent(S, 0, 2.6, opened=tuple(range(20)), person_k=1, glow=1.0, t=t)
         tinsel_hand(S, base, V(-.6, 1.6, 2.2), k=min(1, lt / 2.0), t=t)
         ch(S, 'otto', (1.5, 0, 1.4), -.6, C.shock_pose(t), 'shock')
         img = creepy(out(S, ground_room()), .35)
         img = hole_glow(img, S, 0, 1.6, k=.9)
         return BT(img, 'TINSEL HAND', lt, y=.12, fs=90, col=(200, 230, 255), rot=-4, shake=1)
-    S = sc(((-3.8, 2.4, 7.2 - .3 * lt), (-.6, 1.6, 1.2), 44), 'night', sun=(.3, .6, .7), shake=.02, lt=lt)
+    S = sc(((-3.8, 2.4, 7.2 - .6 * ML.ease_in_out_sine(lt / 2.5)), (-.6, 1.6, 1.2), 44), 'night', sun=(.3, .6, .7), shake=.02, lt=lt)
     bedroom(S); advent(S, 0, 2.6, opened=tuple(range(20)), person_k=1, glow=1.0, t=t)
     tinsel_hand(S, base, V(-.9, 1.3, 2.4), k=1, t=t)
     ch(S, 'sis', (-1.7, 0, 2.6), .5, C.shock_pose(t), 'shock')
-    ch(S, 'otto', (-.5, 0, 2.0), -.4, dict(armL=(-1.4, -.6, .2), armR=(-1.4, .6, .2)), 'shout')
+    P, pz, yw = walkto(lt, .0, .8, (.6, 0, 1.6), (-.5, 0, 2.0))
+    ch(S, 'otto', P, yw if yw is not None else -.4, pz if yw is not None else dict(armL=(-1.4, -.6, .2), armR=(-1.4, .6, .2)), 'shout')
     img = creepy(out(S, ground_room()), .35)
     return BT(img, 'LOU!', lt, y=.12, fs=130, col=(255, 70, 70), rot=-5, shake=1)
 
@@ -338,14 +389,14 @@ def _(u, t, T_):
         S = sc(((3.8, 2.5, 7.4 - .4 * lt), (.3, 1.9, .6), 48), 'night', sun=(.3, .6, .7))
         bedroom(S); advent(S, 0, 2.6, opened=tuple(range(20)), person_k=1, glow=1.0, t=t)
         tinsel_hand(S, base, tip, t=t)
-        ch(S, 'otto', (1.8, 0, 1.6), -1.0, THROW(min(1, lt / .6)), 'shout')
+        ch(S, 'otto', (2.5, 0, 1.5), -1.1, THROW(min(1, lt / .6)), 'shout')
         k = min(1, max(0, (lt - .5) / 1.0))
         if k > 0:
-            P = V(1.0, 2.2, 1.4) + (V(-.3, 1.75, 1.2) - V(1.0, 2.2, 1.4)) * k
-            for i in range(6): S.rs.ell(P + V(-.15 * i, .05 * math.sin(i + t * 9), 0), V(.12, .09, .09), _m('#e63946' if i % 2 else '#f4f0e6', .3))
+            P = V(1.7, 2.2, 1.4) + (V(-.3, 1.75, 1.2) - V(1.7, 2.2, 1.4)) * k
+            knit_tube(S, [P + V(.11 * i, .12 * math.sin(i * .9 + t * 12), .05 * math.cos(i + t * 7)) for i in range(12)], .08)
         img = creepy(out(S, ground_room()), .3)
         return BT(img, 'MAGIC SCARF', lt, y=.12, fs=90, col=(255, 230, 60), rot=-3)
-    S = sc((((-.2 + .8 * math.sin(lt * .6)), 2.0, 3.6 - .3 * lt), (-.2, 1.8, .8), 40), 'night', sun=(.3, .6, .7), shake=.02 if c == 1 else 0, lt=lt)
+    S = sc((((-.2 + .8 * math.sin(lt * .6)), 2.2, 5.0 - .6 * ML.ease_in_out_sine(lt / 2.5)), (-.2, 1.8, .8), 40), 'night', sun=(.3, .6, .7), shake=.02 if c == 1 else 0, lt=lt)
     bedroom(S); advent(S, 0, 2.6, opened=tuple(range(20)), person_k=1, glow=1.0, t=t)
     tinsel_hand(S, base, tip, t=t if c == 1 else 0, wrap=min(1, lt / 1.8) if c == 1 else 1.0)
     img = creepy(out(S, ground_room()), .25)
@@ -364,9 +415,10 @@ def _(u, t, T_):
         img = out(S, ground_room())
         if lt < .2: img = flashw(img, .5)
         return BT(img, 'SLAM!', lt, y=.12, fs=120, col=(255, 255, 255), rot=-5, shake=1)
-    S = sc(((1.6 - .3 * lt, 2.6, 6.8), (.1, 2.4, -.8), 44), 'night', sun=(.3, .6, .7))
+    S = sc(((1.6 - .6 * ML.ease_in_out_sine(lt / 2.5), 2.6, 6.8), (.1, 2.4, -.8), 44), 'night', sun=(.3, .6, .7))
     bedroom(S); advent(S, 0, 2.6, bows=min(12, int(lt * 6) + 1), dark=False, t=t)
-    ch(S, 'otto', (1.4, 0, .7), -.4, dict(C.idle(t), armL=(-.1, .4, .3), armR=(-.1, .4, .3)), 'happy')
+    sw = math.sin(lt * 6)
+    ch(S, 'otto', (1.4, 0, .7), -.4, dict(C.idle(t), armL=(-1.2 - .4 * sw, .3, .3), armR=(-1.2 + .4 * sw, .3, .3)) if lt < 2.2 else dict(C.idle(t), armL=(-.1, .4, .3), armR=(-.1, .4, .3)), 'focus' if lt < 2.2 else 'happy')
     img = out(S, ground_room())
     return stamp(img, 'SAFE', t - ks, y=.15, fs=120, col=(60, 200, 90)) if t > ks else img
 
@@ -376,11 +428,12 @@ def _(u, t, T_):
     k1 = W_('s12', 'with', d=3.0) - .1
     c = cut(t, k1); lt = t - [0, k1][c]
     if c == 0:
-        S = sc(((-.4 + .3 * lt, 2.7, 7.6 - .3 * lt), (.3, 1.5, -.6), 44), 'morning', sun=(.3, .6, .7))
+        S = sc(((-.4 + .6 * ML.ease_in_out_sine(lt / 2.5), 2.7, 7.6 - .6 * ML.ease_in_out_sine(lt / 2.5)), (.3, 1.5, -.6), 44), 'morning', sun=(.3, .6, .7))
         S.rs.box(V(0, 3, -2.6), V(6, 3, .1), _m('#f2d8a8', .3))
         tree(S, -.4, -1.4)
         gift(S, (.6, 0, -.6), .3, '#4ea8de'); gift(S, (-1.3, 0, -.4), .22, '#e63946'); gift(S, (.2, 0, .1), .4, '#2a9d8f')
-        ch(S, 'otto', (1.4, 0, .5), -.7, C.idle(t), 'happy')
+        P, pz, yw = walkto(lt, .0, 2.0, (2.9, 0, .7), (1.4, 0, .5))
+        ch(S, 'otto', P, yw if yw is not None else -.7, pz, 'happy')
         img = xmas(out(S, ground_room('#c89a6a')), .12)
         return BT(img, 'ALL BACK?', lt, y=.12, fs=96, col=(255, 230, 60), rot=-3)
     S = sc(((.7, 2.0, 3.4 - .4 * ease(lt / 2)), (.3, .6, 0), 40), 'morning', sun=(.3, .6, .7))
@@ -401,7 +454,9 @@ def _(u, t, T_):
     # single new little door on the bare wall
     S.rs.box(V(.3, 2.4, WZ + .02), V(.3, .38, .02), _m('#020306', .0, .6))
     S.rs.box(V(.3 - .25 * min(1, lt / 2) * c, 2.4, WZ + .08 + .2 * c * min(1, lt / 2)), V(.3 * (1 - .6 * c * min(1, lt / 2)), .38, .03), _m('#8e2a2a', .35))
-    if c: ch(S, 'mia', (-.9, 0, .3), .4, C.idle(t), 'neutral')
+    if c:
+        P, pz, yw = walkto(lt, .0, 2.0, (-2.6, 0, .6), (-.9, 0, .3))
+        ch(S, 'mia', P, yw if yw is not None else .4, pz, 'neutral')
     img = creepy(out(S, ground_room('#3a2a40')), .3)
     img = hole_glow(img, S, .3, 2.4, k=.6 + .3 * math.sin(t * 3) ** 2)
     if c == 0: return BT(img, 'DOOR 26', lt, y=.12, fs=110, col=(255, 70, 70), rot=-4, shake=1)

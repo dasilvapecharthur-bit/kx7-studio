@@ -82,4 +82,4 @@ Use eps/ep11 as the template (script.py + *shots_body.py).
   - ep9 Shadows: posted 27/11.
   - ep10 Echo: cancelled, left as a draft.
   - ep11 Mirror: scheduled for 28/11 02:00.
-  - ep12 Advent (first AI-image episode, 95.7 s): rendered 28/11 morning, in kx7-media as v20261129.mp4, sent to Arthur for review. Publish it for 29/11 02:00 once he OKs it; the 17:30 run of 28/11 should not make another episode for 29/11.
+  - ep12 Advent 3D (95.6 s, 3D engine + camera float + walks + knitted scarves): rendered 28/11 morning, in kx7-media as v20261129.mp4, sent to Arthur for review. (The AI-image version was rejected.) Publish it for 29/11 02:00 once he OKs it; the 17:30 run of 28/11 should not make another episode for 29/11.
