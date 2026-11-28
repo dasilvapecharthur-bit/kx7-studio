@@ -75,7 +75,60 @@ def at(t):
     en = SHOTS[i + 1]['t'] if i + 1 < len(SHOTS) else DUR
     return i, t - SHOTS[i]['t'], en - SHOTS[i]['t']
 
+# ------------------------------------------------------------------ captions
+# Word-pop captions burned in (no external subs.py needed). Chunks of <= 3 words,
+# white with thick black stroke, current word pops; keywords from shots.json "keys" in yellow.
+from PIL import Image, ImageDraw, ImageFont
+_FONT = '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+_F = {s: ImageFont.truetype(_FONT, s) for s in range(30, 80, 2)}
+_tj = json.load(open(os.path.join(EP, 'timing.json')))
+try:   # punctuation from script.py (same tokenizer as align5.py) so chunks break at sentence ends
+    import re as _re; from script import TXT as _TXT
+    _P = [m.group(3).replace('"', '') for m in _re.finditer(r"\[(s\d+)\]|([A-Za-z0-9'\-]+)([,.:?!\"]*)|(\"+)", _TXT) if m.group(2)]
+    if len(_P) == len(_tj['words']):
+        for w, p_ in zip(_tj['words'], _P): w['p'] = p_
+except Exception: pass
+_W = [w for w in _tj['words'] if w['t0'] is not None]
+KEYS = set(k.lower() for k in _cfg.get('keys', []))
+SUBS_Y = float(_cfg.get('subs_y', .80))
+_CH = []; _c = []
+for i_, w in enumerate(_W):
+    _c.append(w)
+    nxt = _W[i_ + 1] if i_ + 1 < len(_W) else None
+    pause = nxt is None or nxt['t0'] - w['t1'] > .18 or nxt.get('shot')   # sentence/shot boundary
+    if len(_c) == 3 or sum(len(x['w']) for x in _c) > 13 or w.get('p') or pause:
+        _CH.append(_c); _c = []
+if _c: _CH.append(_c)
+
+def caption(img, t):
+    ch = None
+    for c in _CH:
+        if c[0]['t0'] - .05 <= t <= c[-1]['t1'] + .15: ch = c; break
+    if ch is None: return img
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    words = [w['w'].upper() for w in ch]
+    cur = max([k for k, w in enumerate(ch) if w['t0'] <= t + .02] or [0])
+    base = 62
+    while True:   # shrink until the line fits inside the frame
+        sizes = [base + 8 if k == cur else base for k in range(len(ch))]
+        ws = [d.textlength(words[k], font=_F[sizes[k]]) for k in range(len(ch))]
+        gap = 16
+        if sum(ws) + gap * (len(ch) - 1) <= W - 70 or base <= 32: break
+        base -= 4
+    x = (W - sum(ws) - gap * (len(ch) - 1)) / 2; y = H * SUBS_Y
+    for k in range(len(ch)):
+        key = ch[k]['w'].lower().strip("'") in KEYS
+        col = (255, 214, 40) if key else (255, 255, 255)
+        f = _F[sizes[k]]
+        d.text((x, y - (6 if k == cur else 0)), words[k], font=f, fill=col, stroke_width=8, stroke_fill=(0, 0, 0), anchor='ls')
+        x += ws[k] + gap
+    return np.asarray(im)
+
 def frame(t):
+    img = _frame(t)
+    return caption(img, t) if _cfg.get('captions', True) and not (t > DUR - .4 and t > 5) else img
+
+def _frame(t):
     if t > DUR - .4 and t > 5: t = 0.02   # loop: end on the opening frame
     i, lt, T = at(t)
     s = SHOTS[i]

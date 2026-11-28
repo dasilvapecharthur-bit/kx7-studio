@@ -1,0 +1,16 @@
+{"keys":["midnight","gift","except","mine","takes","twenty-five","person","countdown","silent","tinsel","lou","present","safe","playing","twenty-six","mia's","take","perfect"],
+"shots":[
+{"id":"s01","t":0.0,"img":"img/i01.png","move":"push"},
+{"id":"s02","t":10.39,"img":"img/i02.png","move":"panR"},
+{"id":"s03","t":14.9,"img":"img/i02.png","move":"pull"},
+{"id":"s04","t":18.92,"img":"img/i03.png","move":"push"},
+{"id":"s05","t":27.44,"img":"img/i03.png","move":"down"},
+{"id":"s06","t":36.55,"img":"img/i04.png","move":"up","shake":0.15},
+{"id":"s07","t":45.69,"img":"img/i05.png","move":"push"},
+{"id":"s08","t":50.82,"img":"img/i06.png","move":"push"},
+{"id":"s09","t":58.28,"img":"img/i07.png","move":"push","shake":0.4,"cut":"flash"},
+{"id":"s10","t":66.15,"img":"img/i08.png","move":"drift","shake":0.3,"cut":"hard"},
+{"id":"s11","t":73.85,"img":"img/i09.png","move":"up"},
+{"id":"s12","t":79.52,"img":"img/i09.png","move":"push"},
+{"id":"s13","t":85.64,"img":"img/i10.png","move":"push","cut":"hard"},
+{"id":"s14","t":90.09,"img":"img/i01.png","move":"pull"}]}
