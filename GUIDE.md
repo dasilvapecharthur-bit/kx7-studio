@@ -24,8 +24,8 @@ Use eps/ep11 as the template (script.py + *shots_body.py).
 
 ## Budget (never exceed)
 - **ElevenLabs:** check `account_get_usage` before each generation.
-  - Max 2,500 credits per episode: 1 voice take (generations_count 1), reuse existing plates.
-  - Below 10K left: voice only. Below 3K: stop and tell Arthur.
+  - Max 6,000 credits per episode (Arthur 28/11): 1 voice take + ~12 AI images (generations_count 1, no retries).
+  - Below 6K left: stop and tell Arthur (he can connect another ElevenLabs account; then copy the Otto reference image and the voice to it).
   - Resets on the 24th of each month.
 - **Claude usage:** weekly limit resets Thursday 14:00.
   - No extra agents and no reviewer agent.
