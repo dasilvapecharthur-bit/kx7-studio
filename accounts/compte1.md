@@ -1,0 +1,14 @@
+# Compte 1 — verybounce (current)
+
+- Claude account: Arthur's main account.
+- Series: **"In this town…"** (Otto, Lou, Mia, Mrs. Pepper, Mister Bob). Christmas horror for now.
+- TikTok: @verybounce — vidIQ id `_000YD6irhYJ53XIGSxg4ir7IjZTYnsgc16d`
+- YouTube: "verybounce" (@verybouncee) — vidIQ id `UC1oyyoQlP6sLE_lyCL2YNyA`
+- Publish: every day at **02:00 Paris**, both platforms.
+- Media file name in kx7-media: `vAAAAMMJJ.mp4`
+- Daily reminder: send_later **17:30 Paris** → "KX7 daily compte1: produis l'épisode du soir selon START.md + accounts/compte1.md, envoie à Arthur vidéo + description, programme 02:00, puis reprogramme ce rappel demain 17h30 Paris."
+- ElevenLabs: voice `fBD19tfE58bkETeiwUoC`, flow `cfqX8gXBpojNSqYUdce7`, max 6,000 credits/episode.
+
+## Episode log
+- ep11 Mirror — 28/11 02:00.
+- ep12 Advent 3D — ready 28/11, waiting for Arthur's OK, slot 29/11 02:00.
