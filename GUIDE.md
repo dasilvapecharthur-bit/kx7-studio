@@ -17,6 +17,7 @@ Use eps/ep11 as the template (script.py + *shots_body.py).
 - One episode per day, published at **02:00 Paris** on TikTok and YouTube Shorts. Never ask Arthur anything before posting.
 - Send Arthur only the video and a copy-paste description.
 - NEVER fusion or simulation videos (they get demonetised and banned).
+- Themes (Arthur 28/11): Christmas horror. Minimum length 1:30 (90 s). Arthur wants to see each video before noon.
 - Length over 60 s; long is fine. The weak point is like rate (2–6 %, target 8 % or more).
 - Horror at the level of "Shadows" (ep9) works well. Arthur disliked Echo (ep10).
 - Mia is Otto's best friend, NOT his sister. His sister is Lou (cast 'sis').
@@ -85,3 +86,4 @@ Use eps/ep11 as the template (script.py + *shots_body.py).
   - ep9 Shadows: posted 27/11.
   - ep10 Echo: cancelled, left as a draft.
   - ep11 Mirror: scheduled for 28/11 02:00.
+  - ep12 Advent (first AI-image episode, 95.7 s): rendered 28/11 morning, in kx7-media as v20261129.mp4, sent to Arthur for review. Publish it for 29/11 02:00 once he OKs it; the 17:30 run of 28/11 should not make another episode for 29/11.
