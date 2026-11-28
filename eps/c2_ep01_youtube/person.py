@@ -97,6 +97,11 @@ CAST = {
  'jawed': dict(skin='#d9ac94', hair='#5e3a26', top='#1e2742', pants='#16181f', shoes='#1a1a20', glasses=True, hairstyle='curly', detail='crew', beard='goatee', bcol='#3a2418', h=.99, w=.98, jaw=1.0, seed=5),
  'ceo':   dict(skin='#eec5a2', hair='#9a9aa2', top='#24262e', pants='#24262e', shoes='#101014', glasses=True, hairstyle='slick', beard=None, tie='#c8282a', h=1.03, w=1.06, jaw=1.08, seed=41),
  'girl':  dict(skin='#f0c6a0', hair='#6a3418', top='#5a2a48', pants='#22223a', shoes='#e8e8ea', glasses=False, hairstyle='long', beard=None, h=.93, w=.9, jaw=.9, seed=3),
+ 'otto':  dict(skin='#e2b293', hair='#5a3a22', top='#8a4a30', pants='#1c1f2a', shoes='#2a2420', glasses='round', hairstyle='wavy', detail='hoodie', beard=None, hat='beanie', hatcol='#2f7a4e', pomcol='#d8782a', h=.84, w=.92, jaw=.92, seed=31),
+ 'mia':   dict(skin='#e8bf9c', hair='#2a1a18', top='#6a3a5a', pants='#22223a', shoes='#e8e8ea', glasses=False, hairstyle='long', beard=None, h=.86, w=.88, jaw=.9, seed=3),
+ 'lou':   dict(skin='#f0c6a0', hair='#c89a4a', top='#5a6a9a', pants='#4a3a6a', shoes='#d8d8dc', glasses=False, hairstyle='spiky', beard=None, h=.62, w=.8, jaw=.88, seed=14),
+ 'pepper': dict(skin='#eec5a2', hair='#a8a8b0', top='#7a3040', pants='#2a2a34', shoes='#14141a', glasses=True, hairstyle='wavy', beard=None, h=.98, w=1.04, jaw=1.0, seed=52),
+ 'bob':   dict(skin='#d8a888', hair='#8a8a92', top='#34405e', pants='#1c1f2a', shoes='#2a2420', glasses=False, hairstyle='slick', detail='crew', beard='full', bcol='#9a9aa2', h=1.04, w=1.08, jaw=1.08, seed=63),
  'arthur': dict(skin='#e9b99c', hair='#3b2618', top='#7b7d82', pants='#23252c', shoes='#1c1c20', glasses=False, hairstyle='curly', detail='polo', beard='full', bcol='#3b2618', h=1.0, w=1.02, jaw=1.04, seed=17),
  'kid':   dict(skin='#d7a07a', hair='#3a2416', top='#6a5a1a', pants='#2a3050', shoes='#a83a3a', glasses=False, hairstyle='spiky', beard=None, h=.78, w=.88, jaw=.9, seed=8),
 }
@@ -388,7 +393,17 @@ def person(S, nm, pos, yaw=0.0, P=None, mouth=0.0, blink=0.0, look=(0, 0), smile
         feat(0, -.19, (.022, .02, .007), c['bcol'], .006, .05)                          # soul patch / goatee
         for sx in (-1, 1): feat(sx * .045, -.135, (.007, .02, .006), c['bcol'], .005, .05)
     # glasses: thick black rectangular frames
-    if c.get('glasses'):
+    if c.get('glasses') == 'round':
+        g = M('#121216', .55)
+        fz = max(front_z(hshp, sx * .085, ey)[0] for sx in (-1, 1)) + .022
+        for sx in (-1, 1):
+            cx = sx * .088
+            for a in range(10):
+                ang = a * 2 * math.pi / 10
+                S.rs.pbox(Hd((cx + math.cos(ang) * .06, ey + .003 + math.sin(ang) * .06, fz)), V(.026, .012, .012) * hs, g, Rh @ Rz(ang + math.pi / 2))
+            S.rs.pbox(Hd((sx * HX * .98, ey + .035, fz * .35 - .02)), V(.008, .01, fz * .6) * hs, g, Rh)
+        S.rs.pbox(Hd((0, ey + .03, fz)), V(.03, .008, .01) * hs, g, Rh)
+    elif c.get('glasses'):
         g = M('#121216', .55)
         _, nn = front_z(hshp, 0, ey)
         fz = max(front_z(hshp, sx * .085, ey)[0] for sx in (-1, 1)) + .022
@@ -398,8 +413,17 @@ def person(S, nm, pos, yaw=0.0, P=None, mouth=0.0, blink=0.0, look=(0, 0), smile
                 S.rs.pbox(Hd((px, py, fz)), V(hx, hy, .012) * hs, g, Rh)
             S.rs.pbox(Hd((sx * HX * .98, ey + .035, fz * .35 - .02)), V(.008, .01, fz * .6) * hs, g, Rh)   # temple arm
         S.rs.pbox(Hd((0, ey + .03, fz)), V(.03, .008, .01) * hs, g, Rh)
-    # hair
-    for p, shp, col in hair_clumps(nm, c, hshp, hpts):
+    # hat (beanie): faceted dome + folded rim + pompom
+    if c.get('hat'):
+        ring0 = [(x, z) for (x, y, z) in hpts if abs(y - HY * .24) < .01]
+        dome = [(x * 1.12, y * 1.12 + .02, z * 1.12) for (x, y, z) in hpts if y > .1]
+        top = max(y for (x, y, z) in hpts) * 1.12 + .05
+        dome += [(0, top, 0)]
+        S.rs.cvx(hc, hull(np.array(dome, f32) * hs), M(c['hatcol'], .06), Rh)
+        rim = [(x * 1.2, yy, z * 1.2) for (x, z) in ring0 for yy in (.135, .215)]
+        S.rs.cvx(hc, hull(np.array(rim, f32) * hs), M(shade(c['hatcol'], .78), .06), Rh)
+        S.rs.cvx(hc + Rh @ V(0, (top + .09) * hs, 0), blob(random.Random(5), .11 * hs, 12), M(c['pomcol'], .06), Rh)
+    for p, shp, col in (hair_clumps(nm, c, hshp, hpts) if not c.get('hat') else hair_clumps(nm, c, hshp, hpts)[:0]):
         if hs != 1.0:
             shp = Shape(shp.N, shp.d * hs, shp.V * hs); p = p * hs
         S.rs.cvx(hc + Rh @ p, shp, M(col, .05), Rh)

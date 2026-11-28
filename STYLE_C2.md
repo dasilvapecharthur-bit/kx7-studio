@@ -80,3 +80,9 @@ Word by word, white with a dark stroke, **keywords in yellow**, small pop, at th
 2. What fixed it: **one agent dedicated to characters, shots and panels, and one agent dedicated only to sets**. Both crop-and-compare against the reference again and again, and test a single character close-up next to the reference before rolling it out.
 3. Arthur then asked for: more motion, more different shots, more detailed characters while staying in the style, a more explosive intro, his own music, and captions like his Black Friday video.
 4. Render: ~2.1 s/frame at RSCALE .75 → ~75 min for 90 s on 2 CPUs. **Keep the session alive** with foreground sleep loops, because background jobs die when the turn ends. Re-run run_c2.sh if segments are missing (it resumes).
+
+## 12. Compte 1 (In this town) in this style — done 29/11 (ep12 "Advent calendar")
+- Sources: `eps/ep12_c2/` (cshots.py = 14 shots, ~50 sub-shots). New in the template: `person.py` now has `hat='beanie'` (hatcol, pomcol), `glasses='round'`, and the CAST entries otto, mia, lou, pepper, bob. `town.py` = Christmas sets (`xmas_room` with the giant advent calendar + door 25, `xmas_street` with snowy houses, lights, tree), `tinsel_hand`, `scarf_wrap`, `town_ground`.
+- Title: Ed announcer "[excited][shouting] IN THIS TOWN?!" (34 credits), title_words.json = [0.08, 0.42, 0.79]. Narration voice reused from ep12_3d (no new narration credits). Music: compte 1 track `assets/bg_music.mp3`.
+- Panels at the top of close-ups: anchor the holo on `HT(nm, p)` (above the head), not the head centre, or the panel hides the eyes. `cuc()` close-ups use ty=.32 so there is room above the head.
+- Gotcha: `pipeline/c2_new_ep.sh` runs two seds that can turn `/home/claude/c2e12` into `/home/claude/c2e122` in grender.py/shadow.py. After running it: `sed -i 's#/home/claude/c2e122#/home/claude/c2e12#g' *.py *.sh`.
