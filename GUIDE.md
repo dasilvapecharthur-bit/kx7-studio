@@ -4,6 +4,7 @@ Arthur speaks French. Reply in short, terse French (3–6 words per sentence, no
 Goal: live off TikTok @verybounce and YouTube "verybounce" (@verybouncee).
 
 ## Restore the layout (first message)
+Run `bash restore.sh` (recreates v3, ep3/ep4/ep8 libs, subs, music, plates). Template episode: eps/ep11_full. Read PROMPT.md.
 ```
 cd /home/claude && git clone <kx7-studio> kx7-studio
 cp -r kx7-studio/engine /home/claude/v3
