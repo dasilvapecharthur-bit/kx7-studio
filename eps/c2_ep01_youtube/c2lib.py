@@ -4,9 +4,20 @@ sys.path.insert(0, '/home/claude/c2e1')
 from shadow import *
 from gtalib import _m
 import r3
+import cvx
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 PI = math.pi
+_out0 = out
+def big_no_cast(S, lim=2.2):
+    """big set pieces (walls, window frame, plates) don't cast shadows: the warm key on faces is never blocked by the set"""
+    if not hasattr(S.rs, 'no_cast'): S.rs.no_cast = set()
+    for p in S.rs.prims:
+        if p[0] == 'box' and float(np.max(p[3])) > lim: S.rs.no_cast.add(id(p))
+        elif p[0] == 'cvx' and float(np.ptp(p[3].V, 0).max()) > 2 * lim: S.rs.no_cast.add(id(p))
+def out(S, gfn=None, **kw):
+    big_no_cast(S)
+    return _out0(S, gfn, **kw)
 f32 = np.float32
 FB = '/usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf'
 def lerp(a, b, t): return a + (b - a) * t
@@ -17,126 +28,11 @@ def back(t, s=1.7):
     t = cl(t); t -= 1; return t * t * ((s + 1) * t + s) + 1
 
 # ------------------------------------------------------------------ blocky character
-CAST2 = {
- 'chad':  dict(skin='#e9b48f', hair='#b07a3c', top='#3d6fd8', pants='#2b2f45', shoes='#1c1c22', glasses=False, curls=False, h=1.0, w=1.0, stub=False),
- 'steve': dict(skin='#e8c09a', hair='#15151a', top='#e04a3a', pants='#30303a', shoes='#f2f2f2', glasses=False, curls=False, spiky=True, h=.97, w=.96),
- 'jawed': dict(skin='#c99068', hair='#2a1a12', top='#2f9e6a', pants='#3a3a48', shoes='#22222a', glasses=True, curls=True, h=.99, w=.95),
- 'ceo':   dict(skin='#f0c8a4', hair='#8a8a90', top='#20232e', pants='#20232e', shoes='#101014', glasses=True, curls=False, tie='#e8402a', h=1.03, w=1.05),
- 'girl':  dict(skin='#f3c9a2', hair='#7a3e1e', top='#ff6f9e', pants='#3a3a68', shoes='#ffffff', glasses=False, long=True, h=.93, w=.9),
- 'kid':   dict(skin='#d7a07a', hair='#3a2416', top='#ffcf33', pants='#3a4a8a', shoes='#ff4a4a', glasses=False, h=.78, w=.88),
-}
+from person import person, CAST as CAST2, shade as _pshade
+def blocky(S, nm, pos, yaw=0.0, P=None, **kw):
+    """kept for compatibility: low-poly faceted person (see person.py)"""
+    return person(S, nm, pos, yaw, P, **kw)
 def M(c, gl=.12, em=0.): return _m(c, gl, em)
-def Rx_(a): return Rx(a)
-def Rz_(a): return Rz(a)
-
-def _limb(S, J, R, L, hw, hd, col, Yw):
-    """box limb hanging from joint J (world), local rotation R, length L"""
-    Rt = Yw @ R
-    c = J + Rt @ V(0, -L / 2, 0)
-    S.rs.box(c, V(hw, L / 2, hd), M(col), Rt)
-    return J + Rt @ V(0, -L, 0), Rt
-
-def blocky(S, nm, pos, yaw=0.0, P=None, mouth=0.0, blink=0.0, look=(0, 0), smile=0.0, brow=0.0, eyes='normal'):
-    """P: pose dict: armL/armR=(pitch, roll, elbow), legL/legR=(pitch, knee), head=(pitch,yaw,roll), torso=(pitch,roll), bob"""
-    c = CAST2[nm]; P = P or {}
-    sc = c.get('h', 1.0); wd = c.get('w', 1.0)
-    Yw = Ry(yaw)
-    O = V(*pos) + V(0, P.get('bob', 0.0), 0)
-    def W(p): return O + Yw @ (V(*p) * sc)
-    # legs
-    hipy = .92
-    for sx, key in ((-1, 'legL'), (1, 'legR')):
-        pit, kn = P.get(key, (0.0, 0.0))
-        J = W((sx * .17 * wd, hipy, 0))
-        K, Rk = _limb(S, J, Rx(pit), .46 * sc, .13 * sc * wd, .15 * sc, c['pants'], Yw)
-        F, Rf = _limb(S, K, Rx(pit) @ Rx(-kn), .44 * sc, .125 * sc * wd, .14 * sc, c['pants'], Yw)
-        S.rs.box(F + (Yw @ Rx(pit - kn)) @ V(0, .06 * sc, .07 * sc), V(.14 * sc * wd, .07 * sc, .21 * sc), M(c['shoes'], .3), Yw @ Rx(pit - kn))
-    tp, tr = P.get('torso', (0.0, 0.0))
-    Rt = Yw @ Rx(tp) @ Rz(tr)
-    hip = W((0, hipy, 0))
-    ch_ = hip + Rt @ V(0, .5 * sc, 0)
-    S.rs.box(ch_, V(.4 * sc * wd, .5 * sc, .23 * sc), M(c['top'], .1), Rt)
-    if c.get('tie'):
-        S.rs.box(ch_ + Rt @ V(0, .1 * sc, .235 * sc), V(.06 * sc, .3 * sc, .01), M(c['tie'], .3), Rt)
-        S.rs.box(ch_ + Rt @ V(0, .38 * sc, .235 * sc), V(.12 * sc, .1 * sc, .012), M('#f4f4f4', .2), Rt)
-    # arms
-    for sx, key in ((-1, 'armL'), (1, 'armR')):
-        a = P.get(key, (0.0, .08, .15))
-        pit, rol, elb = a[0], a[1], a[2]
-        J = hip + Rt @ V(sx * .49 * sc * wd, .9 * sc, 0)
-        Rl = Rt @ Rx(-pit) @ Rz(sx * rol)
-        E = J + Rl @ V(0, -.36 * sc, 0)
-        S.rs.box(J + Rl @ V(0, -.18 * sc, 0), V(.11 * sc, .2 * sc, .12 * sc), M(c['top'], .1), Rl)
-        Rf = Rl @ Rx(-elb)
-        Hn = E + Rf @ V(0, -.34 * sc, 0)
-        S.rs.box(E + Rf @ V(0, -.15 * sc, 0), V(.1 * sc, .17 * sc, .11 * sc), M(c['skin'], .1), Rf)
-        S.rs.box(Hn, V(.1 * sc, .09 * sc, .1 * sc), M(c['skin'], .1), Rf)
-    # head
-    hp, hy, hr = P.get('head', (0.0, 0.0, 0.0))
-    Rh = Rt @ Ry(hy) @ Rx(hp) @ Rz(hr)
-    neck = hip + Rt @ V(0, 1.0 * sc, 0)
-    S.rs.box(neck + Rt @ V(0, .05 * sc, 0), V(.12 * sc, .08 * sc, .12 * sc), M(c['skin']), Rt)
-    hc = neck + Rh @ V(0, .42 * sc, 0)
-    hs = sc * 1.0
-    def Hd(p): return hc + Rh @ (V(*p) * hs)
-    S.rs.box(hc, V(.36, .38, .33) * hs, M(c['skin'], .08), Rh)
-    S.rs.box(Hd((0, -.05, .34)), V(.05, .07, .04) * hs, M(c['skin'], .08), Rh)   # nose
-    for sx in (-1, 1): S.rs.box(Hd((sx * .37, -.02, 0)), V(.04, .09, .07) * hs, M(c['skin'], .08), Rh)   # ears
-    # eyes
-    op = cl(1 - blink)
-    ink = '#121018'
-    for sx in (-1, 1):
-        ex_ = sx * .15 + look[0] * .03
-        if eyes == 'wide':
-            S.rs.box(Hd((sx * .15, .06, .335)), V(.085, .09, .01) * hs, M('#ffffff', .3), Rh)
-            S.rs.box(Hd((ex_, .05 + look[1] * .02, .345)), V(.04, .045 * max(op, .15), .01) * hs, M(ink, .4), Rh)
-        else:
-            S.rs.box(Hd((ex_, .05 + look[1] * .02, .335)), V(.05, .06 * max(op, .12), .012) * hs, M(ink, .4), Rh)
-        # brows
-        S.rs.box(Hd((sx * .15, .2 + brow * .03, .335)), V(.085, .022, .015) * hs, M(c['hair'], .1), Rh @ Rz(sx * brow * .25))
-    # mouth
-    mo = cl(mouth)
-    if mo > .06:
-        S.rs.box(Hd((0, -.2, .333)), V(.1 + .03 * mo, .025 + .07 * mo, .012) * hs, M('#5a1420', .2), Rh)
-        S.rs.box(Hd((0, -.2 - .05 * mo, .336)), V(.07, .02 * mo, .01) * hs, M('#e06070', .2), Rh)
-    else:
-        w = .11 + .03 * smile
-        S.rs.box(Hd((0, -.2, .333)), V(w, .018, .012) * hs, M('#5a1420', .2), Rh)
-        if smile > .2:
-            for sx in (-1, 1): S.rs.box(Hd((sx * w, -.18, .333)), V(.025, .03, .012) * hs, M('#5a1420', .2), Rh)
-    # glasses (chunky square frames)
-    if c.get('glasses'):
-        g = '#141418'
-        for sx in (-1, 1):
-            cx_ = sx * .16
-            S.rs.box(Hd((cx_, .17, .355)), V(.13, .025, .02) * hs, M(g, .5), Rh)
-            S.rs.box(Hd((cx_, -.06, .355)), V(.13, .025, .02) * hs, M(g, .5), Rh)
-            S.rs.box(Hd((cx_ - .11, .055, .355)), V(.025, .1, .02) * hs, M(g, .5), Rh)
-            S.rs.box(Hd((cx_ + .11, .055, .355)), V(.025, .1, .02) * hs, M(g, .5), Rh)
-            S.rs.box(Hd((sx * .335, .12, .18)), V(.018, .02, .17) * hs, M(g, .5), Rh)
-        S.rs.box(Hd((0, .1, .355)), V(.04, .02, .02) * hs, M(g, .5), Rh)
-    # hair
-    hcol = c['hair']
-    S.rs.box(Hd((0, .43, -.02)), V(.39, .09, .37), M(hcol, .1), Rh)
-    S.rs.box(Hd((0, .2, -.33)), V(.38, .25, .06), M(hcol, .1), Rh)
-    for sx in (-1, 1): S.rs.box(Hd((sx * .37, .25, -.08)), V(.04, .17, .26), M(hcol, .1), Rh)
-    S.rs.box(Hd((0, .36, .3)), V(.37, .05, .07), M(hcol, .1), Rh)
-    rng = random.Random(sum(map(ord, nm)))
-    if c.get('curls'):
-        for i in range(16):
-            p = (rng.uniform(-.34, .34), rng.uniform(.42, .6), rng.uniform(-.34, .28))
-            s = rng.uniform(.08, .13)
-            S.rs.box(Hd(p), V(s, s, s), M(_shade(hcol, rng.uniform(.85, 1.2)), .1), Rh @ Ry(rng.uniform(0, 1.5)) @ Rx(rng.uniform(0, 1)))
-    elif c.get('spiky'):
-        for i in range(9):
-            p = (rng.uniform(-.3, .3), .55, rng.uniform(-.3, .25))
-            S.rs.box(Hd(p), V(.07, .1, .07), M(hcol, .1), Rh @ Rz(rng.uniform(-.5, .5)) @ Rx(rng.uniform(-.4, .2)))
-    else:
-        S.rs.box(Hd((-.1, .52, .2)), V(.27, .07, .16), M(hcol, .1), Rh @ Rz(.15))
-    if c.get('long'):
-        S.rs.box(Hd((0, -.1, -.3)), V(.4, .45, .09), M(hcol, .1), Rh)
-        for sx in (-1, 1): S.rs.box(Hd((sx * .4, -.05, -.08)), V(.05, .38, .2), M(hcol, .1), Rh)
-    return dict(head=hc, hand_r=None)
 
 def _shade(h, k):
     c = r3.hexc(h) * k; c = np.clip(c, 0, 1)
@@ -196,10 +92,15 @@ def talkp(t, ph=0.0):
     p = dict(TALK); p['armR'] = (.8 + .25 * s, .25 + .1 * s2, 1.1 + .3 * s); p['head'] = (.05 * s2, .08 * s, .04 * s); return p
 
 # ------------------------------------------------------------------ sets
-NIGHT = dict(sky=('#070b22', '#1a2558'), sun=(.35, .75, .45), sun_col='#ffd2a8', amb_col='#5a6ab8', fog=0.0, fogc='#0a1030')
+NIGHT = dict(sky=('#070b22', '#1a2558'), sun=(-.62, .5, .6), sun_col='#ffd2a8', amb_col='#5a6ab8', fog=0.0, fogc='#0a1030')
 def night_scene(cam, env=None, roll=0.0, shake=0.0, lt=0.0):
     S = sc(cam, env or NIGHT, roll=roll, shake=shake, lt=lt)
+    if (env or NIGHT) is NIGHT: night_light(S)
     return S
+def night_light(S):
+    S.L.sun_col = r3.hexc('#ffd8b8') * 1.25        # warm key (desk lamp / city glow)
+    S.L.fill = r3.hexc('#4a5aa8') * .55            # cool navy ambient
+    S.L.bounce = r3.hexc('#2a3060') * .35
 
 _IMG = {}
 def pimg(name):
@@ -243,81 +144,270 @@ def office(S, t, city='city', lamp=1.0, desk=True, pizza=True):
     S.rs.box(V(-3.15, 1.68, -1.45), V(.18, .08, .12), M('#ffd27a', .2, 1.2 * lamp), Rz(.4))
 
 def floor_office():
-    return plaza_fn('#20264a', '#1c2244', '#20264a', ext=1000, size=1.2)
+    a = r3.hexc('#151a30'); b = r3.hexc('#12172b'); out_ = r3.hexc('#050816')
+    def f(x, z):
+        k = (np.floor(x / .45 + np.floor(z / 2.2) * .5) % 2 == 0)      # dark wood planks
+        col = np.where(k[:, None], a[None], b[None])
+        return np.where((z < -3.05)[:, None], out_[None], col).astype(np.float32)
+    return f
 
-# ------------------------------------------------------------------ 2D: holographic UI panels
-_F = {}
-def font(sz):
-    if sz not in _F: _F[sz] = ImageFont.truetype(FB, sz)
-    return _F[sz]
-CYAN = (90, 230, 255)
+# ------------------------------------------------------------------ 2D: holographic UI (reference look)
+# dark translucent navy cards, thin bright cyan border + soft glow, Montserrat ExtraBold labels,
+# capsule waveform bars, chips row under the caption, light beam from the panel down to its subject.
+from PIL import ImageFilter
+_FV = {}
+MONT = '/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf'
+INTER = {'reg': '/usr/share/fonts/opentype/inter/Inter-Regular.otf', 'med': '/usr/share/fonts/opentype/inter/Inter-Medium.otf',
+         'semi': '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', 'bold': '/usr/share/fonts/opentype/inter/Inter-Bold.otf'}
+def fnt(sz, w='xb'):
+    """w: xb/black/bold (Montserrat) or reg/med/semi (Inter)"""
+    sz = max(4, int(round(sz))); key = (sz, w)
+    if key not in _FV:
+        if w in INTER and w != 'bold':
+            _FV[key] = ImageFont.truetype(INTER[w], sz)
+        else:
+            f = ImageFont.truetype(MONT, sz); f.set_variation_by_name({'xb': 'ExtraBold', 'black': 'Black', 'bold': 'Bold', 'semib': 'SemiBold'}.get(w, 'ExtraBold')); _FV[key] = f
+    return _FV[key]
+def font(sz): return fnt(sz, 'xb')
+CYAN = (94, 226, 255); CYAN2 = (170, 244, 255)
+NAVY = (7, 14, 32)
+GRN = (64, 220, 120); RED = (255, 72, 88); PINK = (255, 96, 170); YEL = (255, 206, 64); ORG = (255, 140, 60); WHT = (255, 255, 255)
+SS2 = 2      # panel supersampling
+
+class Painter:
+    """draw panel content in 1x coords; renders at SS2x"""
+    def __init__(s, im, w, h, t=0.0):
+        s.im = im; s.d = ImageDraw.Draw(im, 'RGBA'); s.w = w; s.h = h; s.k = SS2; s.t = t
+    def _b(s, b): return tuple(v * s.k for v in b)
+    def text(s, x, y, txt, sz, col=WHT, anchor='la', w='xb', a=255):
+        s.d.text((x * s.k, y * s.k), txt, font=fnt(sz * s.k, w), fill=tuple(col[:3]) + (a,), anchor=anchor)
+    def tlen(s, txt, sz, w='xb'): return s.d.textlength(txt, font=fnt(sz * s.k, w)) / s.k
+    def rr(s, b, r=8, fill=None, ol=None, wd=1.5):
+        s.d.rounded_rectangle(s._b(b), int(r * s.k), fill=fill, outline=ol, width=max(1, int(wd * s.k)))
+    def rect(s, b, fill): s.d.rectangle(s._b(b), fill=fill)
+    def ell(s, b, fill=None, ol=None, wd=1): s.d.ellipse(s._b(b), fill=fill, outline=ol, width=max(1, int(wd * s.k)))
+    def poly(s, pts, fill): s.d.polygon([(x * s.k, y * s.k) for x, y in pts], fill=fill)
+    def line(s, pts, fill, wd=2): s.d.line([(x * s.k, y * s.k) for x, y in pts], fill=fill, width=max(1, int(wd * s.k)), joint='curve')
+    # ---- building blocks of the reference panels
+    def label(s, x, y, txt, col=CYAN, sz=13): s.text(x, y, txt.upper(), sz, col, 'lm', 'xb')
+    def header(s, txt, col=CYAN, right=None, rcol=None, y=22, icon=True):
+        x = 20
+        if icon:
+            s.ell((x, y - 5, x + 10, y + 5), fill=col + (255,)); x += 18
+        s.label(x, y, txt, col, 13)
+        if right:
+            tw = s.tlen(right, 12, 'xb') + 20
+            s.rr((s.w - 20 - tw, y - 11, s.w - 20, y + 11), 6, fill=(255, 255, 255, 18), ol=(rcol or col) + (200,), wd=1.2)
+            s.text(s.w - 20 - tw / 2, y, right, 12, rcol or col, 'mm', 'xb')
+        s.rect((20, y + 18, s.w - 20, y + 19), (94, 226, 255, 50))
+    def wave(s, x0, yc, x1, hh, col=CYAN, seed=0, live=1.0, n=None, dots=True):
+        n = n or int((x1 - x0) / 9)
+        rng = random.Random(seed)
+        for i in range(n):
+            x = x0 + i * (x1 - x0) / n
+            base = .35 + .65 * abs(math.sin(i * 1.7 + seed) * math.sin(i * .53 + seed * 2))
+            a = base * (.55 + .45 * abs(math.sin(s.t * 9 * live + i * 1.3))) if live else base
+            if dots and rng.random() < .18 and live < .5:
+                s.ell((x + 1, yc - 1.6, x + 4.2, yc + 1.6), fill=col + (230,)); continue
+            hgt = max(2.2, a * hh)
+            s.rr((x, yc - hgt, x + 4.4, yc + hgt), 2.2, fill=col + (255,))
+    def wrow(s, y, label, col=CYAN, live=1.0, seed=0, hh=24):
+        s.rr((20, y, s.w - 20, y + hh * 2 + 10), 9, fill=(255, 255, 255, 8), ol=col + (230,), wd=1.6)
+        s.label(36, y + hh + 5, label, col, 13)
+        s.wave(150, y + hh + 5, s.w - 40, hh * .62, col, seed, live)
+    def row(s, y, a, b='', col=CYAN, icon=None, hgt=30, bold=False):
+        s.rr((20, y, s.w - 20, y + hgt), 6, fill=(255, 255, 255, 10), ol=(255, 255, 255, 30), wd=1)
+        x = 32
+        if icon: s.rr((x, y + hgt / 2 - 5, x + 12, y + hgt / 2 + 5), 2, fill=icon + (255,)); x += 22
+        s.text(x, y + hgt / 2, a, 14, WHT, 'lm', 'semi' if not bold else 'xb')
+        if b: s.text(s.w - 32, y + hgt / 2, b, 14, col, 'rm', 'xb')
+    def pill(s, x, y, txt, col=CYAN, sz=14, fill=(255, 255, 255, 14)):
+        tw = s.tlen(txt, sz, 'xb')
+        s.rr((x, y, x + tw + 22, y + sz + 14), 8, fill=fill, ol=col + (255,), wd=1.8)
+        s.text(x + 11, y + (sz + 14) / 2, txt, sz, WHT, 'lm', 'xb')
+        return tw + 30
+    def big(s, x, y, txt, sz=64, col=WHT, anchor='mm', glow=None):
+        s.text(x, y, txt, sz, col, anchor, 'xb')
+
+def _rr_mask(W, H, b, r, fill=True, wd=2, k=1):
+    m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m)
+    if fill: d.rounded_rectangle(b, r, fill=255)
+    else: d.rounded_rectangle(b, r, outline=255, width=wd)
+    return m
+
+def _comp(img, rgba, x0, y0):
+    """alpha-composite a float RGBA patch (0..1) onto uint8 img at x0,y0 (clipped)"""
+    H, W = img.shape[:2]; h, w = rgba.shape[:2]
+    xa, ya = max(0, x0), max(0, y0); xb, yb = min(W, x0 + w), min(H, y0 + h)
+    if xb <= xa or yb <= ya: return img
+    p = rgba[ya - y0:yb - y0, xa - x0:xb - x0]
+    dst = img[ya:yb, xa:xb].astype(np.float32)
+    a = p[..., 3:4]
+    img[ya:yb, xa:xb] = np.clip(dst * (1 - a) + p[..., :3] * 255 * a, 0, 255).astype(np.uint8)
+    return img
+def _add(img, rgb, x0, y0):
+    H, W = img.shape[:2]; h, w = rgb.shape[:2]
+    xa, ya = max(0, x0), max(0, y0); xb, yb = min(W, x0 + w), min(H, y0 + h)
+    if xb <= xa or yb <= ya: return img
+    img[ya:yb, xa:xb] = np.clip(img[ya:yb, xa:xb].astype(np.float32) + rgb[ya - y0:yb - y0, xa - x0:xb - x0], 0, 255).astype(np.uint8)
+    return img
+
+def beam_cone(img, top_l, top_r, bot, col=CYAN, k=1.0, t=0.0, bw=26):
+    """light cone from the panel bottom edge down to the subject (additive, gradient + dust)"""
+    if k <= .01: return img
+    H, W = img.shape[:2]
+    x0 = int(max(0, min(top_l[0], bot[0] - bw) - 20)); x1 = int(min(W, max(top_r[0], bot[0] + bw) + 20))
+    y0 = int(max(0, top_l[1])); y1 = int(min(H, bot[1] + 10))
+    if x1 <= x0 or y1 <= y0 + 4: return img
+    m = Image.new('L', (x1 - x0, y1 - y0), 0); d = ImageDraw.Draw(m)
+    d.polygon([(top_l[0] - x0, top_l[1] - y0), (top_r[0] - x0, top_r[1] - y0), (bot[0] + bw - x0, bot[1] - y0), (bot[0] - bw - x0, bot[1] - y0)], fill=255)
+    m = np.asarray(m.filter(ImageFilter.GaussianBlur(4)), np.float32) / 255
+    yy = np.linspace(0, 1, y1 - y0, dtype=np.float32)[:, None]
+    g = (1 - yy) ** 1.6 * .55 + .08
+    a = m * g * k
+    c = np.array(col, np.float32) * .55 + 255 * .45
+    rgb = a[..., None] * c[None, None] * .9
+    # dust motes rising in the beam
+    rng = random.Random(7)
+    for i in range(26):
+        u = rng.random(); v = (rng.random() - t * .25 * rng.uniform(.5, 1.5)) % 1
+        yy_ = int(v * (y1 - y0 - 1)); xx_ = int(u * (x1 - x0 - 1))
+        if m[yy_, xx_] > .5:
+            r_ = rng.choice((1, 1, 2))
+            rgb[max(0, yy_ - r_):yy_ + r_, max(0, xx_ - r_):xx_ + r_] += 150 * k * (1 - v * .6)
+    return _add(img, rgb, x0, y0)
+
+def card(img, x0, y0, w, h, draw_fn=None, col=CYAN, k=1.0, t=0.0, fill=NAVY, falpha=.86, r=14, glow=1.0, wd=2.2, u=1.0):
+    """the reference panel: glow + translucent navy fill + thin bright border + content"""
+    if k <= .01 or w < 6 or h < 6: return img
+    H, W = img.shape[:2]
+    pad = 26
+    PW, PH = int(w) + 2 * pad, int(h) + 2 * pad
+    K = SS2
+    # glow (blurred border), additive
+    gm = _rr_mask(PW, PH, (pad, pad, pad + w, pad + h), r, False, 6)
+    gm = np.asarray(gm.filter(ImageFilter.GaussianBlur(9)), np.float32) / 255
+    img = _add(img, gm[..., None] * np.array(col, np.float32)[None, None] * .85 * glow * k, int(x0) - pad, int(y0) - pad)
+    pan = Image.new('RGBA', (int(w * K), int(h * K)), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(pan)
+    pd.rounded_rectangle((0, 0, w * K - 1, h * K - 1), r * K, fill=fill + (int(255 * falpha),))
+    if draw_fn is not None:
+        lay = Image.new('RGBA', pan.size, (0, 0, 0, 0))
+        P = Painter(lay, w / u, h / u, t); P.k = K * u
+        draw_fn(P)
+        pan = Image.alpha_composite(pan, lay)
+    # border on top
+    bl = Image.new('RGBA', pan.size, (0, 0, 0, 0)); bd = ImageDraw.Draw(bl)
+    bd.rounded_rectangle((0, 0, w * K - 1, h * K - 1), r * K, outline=tuple(int(c * .45 + 255 * .55) for c in col) + (255,), width=int(wd * K))
+    pan = Image.alpha_composite(pan, bl)
+    pan = pan.resize((int(w), int(h)), Image.LANCZOS)
+    a = np.asarray(pan, np.float32) / 255
+    a[..., 3] *= cl(k * 1.5)
+    return _comp(img, a, int(x0), int(y0))
+
 def projp(S, P):
     x, y, d = proj(S, P)
     return x, y, d
-def holo(img, S, anchor, draw_fn, size=(420, 260), k=1.0, dy=-60, beam=True, col=CYAN, center=None):
-    """panel floating above a 3D anchor point with a light beam down to it. draw_fn(draw, w, h) paints content."""
+TOP_SAFE = 215     # captions (y~92) + chips row (y~165) live above this
+def holo(img, S, anchor, draw_fn, size=(600, 300), k=1.0, dy=-50, beam_=True, col=CYAN, center=None, top=None, beam=None, t=None):
+    """reference panel floating above a 3D anchor (or at a screen position), light beam down to the anchor.
+    draw_fn(P) paints content with a Painter in panel coords (size)."""
+    if beam is not None: beam_ = beam
     if k <= .01: return img
+    t = CUR_T[0] if t is None else t
     H, W = img.shape[:2]
-    if center is None:
+    ax = ay = None
+    if anchor is not None:
+        anchor = (anchor[0], anchor[1] + HOLO_DY, anchor[2])
         ax, ay, d = projp(S, V(*anchor))
-        if d <= 0: return img
-        cx, cy = ax, ay + dy - size[1] / 2
+        if d <= 0: ax = ay = None
+    U = 1.15
+    w0, h0 = min(size[0] * U, W - 40), size[1] * U
+    if center is not None:
+        cx, cy = center[0] * W, center[1] * H
+    elif ax is not None:
+        cx, cy = W / 2, ay + dy - h0 / 2
     else:
-        cx, cy = center[0] * W, center[1] * H; ax, ay = cx, cy + size[1] / 2 + 140
+        cx, cy = W / 2, TOP_SAFE + h0 / 2
+    if top is not None: cy = top + h0 / 2
     s = back(k) if k < 1 else 1.0
-    w, h = int(size[0] * max(s, .05)), int(size[1] * max(s, .05))
-    cx = cl(cx, w / 2 + 14, W - w / 2 - 14); cy = cl(cy, h / 2 + 215, H - h / 2 - 10)
-    x0, y0 = int(cx - w / 2), int(cy - h / 2)
-    base = Image.fromarray(img).convert('RGBA')
-    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(lay)
-    a = int(255 * cl(k * 2))
-    if beam and center is None:
-        bw = w * .42
-        poly = [(cx - bw / 2, y0 + h), (cx + bw / 2, y0 + h), (ax + 26, ay), (ax - 26, ay)]
-        bl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(bl)
-        bd.polygon(poly, fill=col + (int(70 * a / 255),))
-        bl = bl.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(6))
-        lay = Image.alpha_composite(lay, bl); dr = ImageDraw.Draw(lay)
-    # glow
-    gl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(gl)
-    gd.rounded_rectangle((x0 - 4, y0 - 4, x0 + w + 4, y0 + h + 4), 22, outline=col + (int(200 * a / 255),), width=10)
-    gl = gl.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(9))
-    lay = Image.alpha_composite(lay, gl); dr = ImageDraw.Draw(lay)
-    dr.rounded_rectangle((x0, y0, x0 + w, y0 + h), 18, fill=(8, 16, 40, int(225 * a / 255)), outline=col + (a,), width=4)
-    if s > .6 and draw_fn:
-        pan = Image.new('RGBA', (size[0], size[1]), (0, 0, 0, 0)); pd = ImageDraw.Draw(pan)
-        draw_fn(pd, size[0], size[1], pan)
-        pan = pan.resize((w, h))
-        if a < 255:
-            al = np.array(pan)[..., 3].astype(np.float32) * a / 255; pa = np.array(pan); pa[..., 3] = al.astype(np.uint8); pan = Image.fromarray(pa)
-        lay.alpha_composite(pan, (x0, y0))
-    base = Image.alpha_composite(base, lay)
-    return np.array(base.convert('RGB'))
+    w, h = w0 * max(s, .05), h0 * max(s, .05)
+    cx = cl(cx, w / 2 + 12, W - w / 2 - 12); cy = cl(cy, h / 2 + TOP_SAFE, H - h / 2 - 10)
+    x0, y0 = cx - w / 2, cy - h / 2
+    if beam_ and ax is not None and ay > y0 + h + 20:
+        img = beam_cone(img, (cx - w * .36, y0 + h - 2), (cx + w * .36, y0 + h - 2), (ax, ay), col, cl(k * 1.5), t)
+    if s < .6:
+        return card(img, x0, y0, w, h, None, col, k, t)
+    if (w, h) != (w0, h0):
+        # draw at full size then scale (pop animation)
+        tmp = np.zeros((int(h0) + 2, int(w0) + 2, 3), np.uint8)
+        return card(img, x0, y0, w, h, (lambda P: _scaled(P, draw_fn, w / w0)), col, k, t, u=U)
+    return card(img, x0, y0, w, h, draw_fn, col, k, t, u=U)
+def _scaled(P, fn, s):
+    big = Image.new('RGBA', (int(P.w / s * P.k), int(P.h / s * P.k)), (0, 0, 0, 0))
+    Q = Painter(big, P.w / s, P.h / s, P.t); Q.k = P.k; fn(Q)
+    P.im.alpha_composite(big.resize(P.im.size, Image.LANCZOS))
+CUR_T = [0.0]
+HOLO_DY = .15
 
-def ctext(d, xy, txt, sz, col=(255, 255, 255), anchor='mm', stroke=0, scol=(0, 0, 0)):
-    d.text(xy, txt, font=font(sz), fill=col, anchor=anchor, stroke_width=stroke, stroke_fill=scol)
-def chip(d, x, y, txt, col=(90, 230, 120), sz=22):
-    f = font(sz); tw = d.textlength(txt, font=f)
-    d.rounded_rectangle((x, y, x + tw + 44, y + sz + 18), 10, fill=(8, 16, 40, 230), outline=col + (255,), width=3)
-    d.ellipse((x + 10, y + 9 + sz * .1, x + 10 + sz * .8, y + 9 + sz * .9), fill=col + (255,))
-    d.text((x + 34, y + 9), txt, font=f, fill=(255, 255, 255, 255))
-    return tw + 54
-def chips(img, items, y=.112):
-    """row of badges at the top (under captions)"""
-    pil = Image.fromarray(img).convert('RGBA'); d = ImageDraw.Draw(pil)
-    f = font(22); tot = sum(d.textlength(t, font=f) + 54 for t, c in items) - 10
-    x = (720 - tot) / 2
-    for t, c in items: x += chip(d, x, y * 1280, t, c)
-    return np.array(pil.convert('RGB'))
-def bubble(img, S, anchor, txt, k=1.0, sz=30, col=CYAN, dy=-40):
+def chips(img, items, y=.128, k=1.0):
+    """row of badges under the caption: dark fill, coloured border + glow, round icon (check / number), heavy caps"""
+    if not items: return img
+    H, W = img.shape[:2]
+    sz = 17; hgt = 36; gap = 10
+    tmp = ImageDraw.Draw(Image.new('L', (4, 4)))
+    ws = [tmp.textlength(t.upper(), font=fnt(sz, 'xb')) + 58 for t, c in items]
+    tot = sum(ws) + gap * (len(ws) - 1)
+    x = (W - tot) / 2; yy = y * H
+    for i, ((t, c), w) in enumerate(zip(items, ws)):
+        kk = cl(k * 3 - i * .4) if k < 1 else 1.0
+        if kk <= 0: continue
+        def dr(P, t=t, c=c, i=i):
+            P.ell((10, hgt / 2 - 10, 30, hgt / 2 + 10), fill=c + (255,))
+            if c in (GRN,):
+                P.line([(14.5, hgt / 2), (18.5, hgt / 2 + 4), (25.5, hgt / 2 - 4)], (8, 30, 16, 255), 2.6)
+            else:
+                P.text(20, hgt / 2 + .5, str(i + 1), 12, NAVY, 'mm', 'black')
+            P.text(38, hgt / 2 + 1, t.upper(), sz, WHT, 'lm', 'xb')
+        img = card(img, x, yy - (1 - back(kk)) * 10, w, hgt, dr, c, kk, r=9, glow=.75, wd=2.0, falpha=.9)
+        x += w + gap
+    return img
+
+def bubble(img, S, anchor, txt, k=1.0, sz=26, col=CYAN, dy=-40, who=None, wave_=False, w=None):
+    """speech bubble like the reference: small header (who), bold white text, cyan border + glow, tail to the speaker"""
     if k <= .01: return img
     ax, ay, d0 = projp(S, V(*anchor))
     if d0 <= 0: return img
-    pil = Image.fromarray(img).convert('RGBA'); lay = Image.new('RGBA', pil.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    s = back(k); f = font(int(sz * max(s, .1)))
-    lines = txt.split('\n'); tw = max(d.textlength(l, font=f) for l in lines); th = len(lines) * sz * 1.2 * s
-    x0 = cl(ax - tw / 2 - 18, 10, 710 - tw - 36); y0 = ay + dy - th - 30
-    d.rounded_rectangle((x0, y0, x0 + tw + 36, y0 + th + 24), 14, fill=(8, 16, 40, 235), outline=col + (255,), width=3)
-    d.polygon([(ax - 12, y0 + th + 22), (ax + 12, y0 + th + 22), (ax, y0 + th + 44)], fill=col + (255,))
-    for i, l in enumerate(lines): d.text((x0 + 18, y0 + 12 + i * sz * 1.2 * s), l, font=f, fill=(255, 255, 255, 255))
-    return np.array(Image.alpha_composite(pil, lay).convert('RGB'))
+    H, W = img.shape[:2]
+    lines = txt.split('\n') if txt else []
+    tmp = ImageDraw.Draw(Image.new('L', (4, 4)))
+    tw = max([tmp.textlength(l, font=fnt(sz, 'xb')) for l in lines] + [0])
+    bw = w or max(tw + 36, 220 if wave_ else 120)
+    bh = (len(lines) * sz * 1.2 + 22 if lines else 0) + (22 if who else 0) + (40 if wave_ else 0) + 6
+    s = back(k)
+    x0 = cl(ax - bw * .5, 12, W - bw - 12); y0 = max(TOP_SAFE, ay + dy - bh - 26)
+    # tail
+    tl = Image.new('L', (W, H), 0); ImageDraw.Draw(tl).line([(ax, ay + dy - 4), (cl(ax, x0 + 30, x0 + bw - 30), y0 + bh)], fill=255, width=3)
+    tl = np.asarray(tl, np.float32)[..., None] / 255 * cl(k * 1.5)
+    img = np.clip(img.astype(np.float32) + tl * np.array(CYAN2, np.float32)[None, None] * .9, 0, 255).astype(np.uint8)
+    def dr(P):
+        y = 12
+        if who: P.label(18, y + 6, who, col, 12); y += 20
+        if wave_: P.wave(70 if not who else 18, y + 14, bw - 18, 14, col, 3, 1.0); y += 34
+        for i, l in enumerate(lines): P.text(18, y + i * sz * 1.2, l, sz, WHT, 'la', 'xb')
+    sw, sh = bw * max(s, .05), bh * max(s, .05)
+    if s < .97:
+        return card(img, x0 + (bw - sw) / 2, y0 + (bh - sh), sw, sh, None, col, k, r=12)
+    return card(img, x0, y0, bw, bh, dr, col, k, r=12)
+
+def tag(img, x, y, txt, col=CYAN, sz=20, k=1.0, light=False):
+    """standalone label card (e.g. 'ELEVENLABS : 22 $/MOIS' style)"""
+    tmp = ImageDraw.Draw(Image.new('L', (4, 4)))
+    tw = tmp.textlength(txt, font=fnt(sz, 'xb'))
+    w, h = tw + 32, sz + 24
+    s = back(k) if k < 1 else 1.0
+    def dr(P): P.text(16, h / 2 + 1, txt, sz, (20, 20, 30) if light else WHT, 'lm', 'xb')
+    return card(img, x - w * s / 2, y - h * s / 2, w * s, h * s, dr if s > .95 else None, col, k, r=10, fill=(245, 245, 250) if light else NAVY, falpha=.96 if light else .88)
+
+def ctext(d, xy, txt, sz, col=(255, 255, 255), anchor='mm', stroke=0, scol=(0, 0, 0)):
+    d.text(xy, txt, font=font(sz), fill=col, anchor=anchor, stroke_width=stroke, stroke_fill=scol)

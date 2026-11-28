@@ -162,7 +162,13 @@ if __name__ == '__main__':
         if tr in ('whip', 'whipL'): put(t - .12, whoosh(.3), .4)
         else: put(t - .02, punch(), .3)
     # TITLE: whoosh + bass hit + zoom
-    put(0, whoosh(.3), .8); put(.0, riser(.28), .5); put(.27, sub_boom(1.4), 1.0); put(.28, punch(), .8); put(.3, shimmer(), .3)
+    import json, os
+    tw = json.load(open('/home/claude/c2e1/title_words.json')) if os.path.exists('/home/claude/c2e1/title_words.json') else [.05, .35, .75, 1.3]
+    if isinstance(tw, dict): tw = tw.get('TITLE_T', tw.get('times', list(tw.values())[0]))
+    put(0, riser(max(.1, tw[0])), .4)
+    for i, t0 in enumerate(tw):
+        put(t0 - .01, sub_boom(.9 if i < len(tw) - 1 else 1.6), 1.0); put(t0, punch(), .9); put(t0 - .08, whoosh(.18), .35)
+    put(tw[-1] + .02, shimmer(), .3)
     pops = [('s01', .2), ('s02', .15), ('s04', .1), ('s05', .1), ('s06', .05), ('s07', .05), ('s08', .05), ('s11', .05), ('s13', .05), ('s15', .1), ('s16', 0), ('s12', 0)]
     for n, d in pops: put(S(n) + d, pop(), .5)
     put(W('s01', 'flopped', 4.3), sting(), .5); put(W('s01', 'flopped', 4.3), sub_boom(.6), .5)

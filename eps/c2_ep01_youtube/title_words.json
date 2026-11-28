@@ -1,0 +1,1 @@
+{"source": "title.wav", "method": "RMS + voice-band (250-3500 Hz) energy and spectral-flux onsets, 5 ms hop", "words": [{"w": "HOW", "t": 0.06}, {"w": "WAS", "t": 0.28}, {"w": "YOUTUBE", "t": 0.63}, {"w": "CREATED?", "t": 1.15}], "TITLE_T": [0.06, 0.28, 0.63, 1.15]}
