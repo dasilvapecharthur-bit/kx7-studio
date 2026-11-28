@@ -7,6 +7,9 @@ This vault/repo is Arthur's video studio. Any Claude account that reads this fil
 - Goal: earn a living from animated TikTok + YouTube Shorts.
 - Product: one **3D animated story** per day ("In this town…", hero Otto), English narration, ≥ 90 s, currently **Christmas horror**.
 
+## STYLE (Arthur 29/11 — applies to ALL accounts)
+- The approved visual style is now **[[STYLE_C2]]** (low-poly faceted characters, night city sets, holo panels, slam title intro, word-by-word captions). Read STYLE_C2.md + the images in `style_c2/` and reuse the code in `eps/c2_ep01_youtube/`. Each account keeps its own concept/story but uses this style. This replaces the older "3D engine Otto" look and the hard rule below about style.
+
 ## Which account am I? → open your file
 - Arthur tells you in the first message which file is yours: [[accounts/compte1]] or [[accounts/compte2]].
 - That file has YOUR channels, schedule and series. Never post to another account's channels.
