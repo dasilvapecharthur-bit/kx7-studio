@@ -1,6 +1,6 @@
 # Compte 2 — Episode 1 "How was YouTube created?" — brief (Arthur, 28/11 evening)
 
-STATUS: script written (script.txt), NOT produced yet. Blocker: downloads from elevenlabsusercontent.com were refused by the network (Arthur is adding it in claude.ai Settings > Capabilities).
+STATUS (28/11 night): PRODUCED by compte 2. Network to elevenlabsusercontent.com works now. Sent to Arthur for review, NOT published.
 
 ## Arthur's choices (do not ask again)
 - Length ~1:30.
@@ -19,3 +19,11 @@ STATUS: script written (script.txt), NOT produced yet. Blocker: downloads from e
 
 ## Facts checked
 - Founders Chad Hurley, Steve Chen, Jawed Karim, ex-PayPal. Domain youtube.com 14 Feb 2005. Started as dating site "Tune In, Hook Up"; offered women on Craigslist $20 to post dating videos, no takers. First office above a pizzeria in San Mateo. "Me at the zoo" 23 Apr 2005, 19 s, San Diego Zoo, "really, really, really long trunks". Google bought it 9 Oct 2006 for $1.65B in stock; never made a profit. >1M views/day by Sept 2005 (Entrepreneur 2006).
+
+## How it was made (compte 2 method — reuse for every episode)
+- Work dir /home/claude/c2e1 (copy of eps/ep11_full + the files of this folder). Sources here: c2lib.py (blocky low-poly chars `blocky()`, CAST2, poses, office/night city set, `holo()` panels with cyan beam, `chips()`, `bubble()`), cshots.py (one function per shot s00..s17), gsfx_c2.py, finish_c2.sh, subs_c2.py (SUBS_FS size, captions at TOP SUBS_Y .072).
+- City backdrop = procedural (mkcity.py -> plates/city.png), zoo/elephant/pizzeria = 3D boxes. No AI images used.
+- Voices: title = Ed dHd5gvgSOzSfduK4CvEg (1 take, title.wav, trimmed, +0.17 s), narration = fBD19tfE58bkETeiwUoC eleven_v4 1 take -> prep_voice.py 1.08 -> align5.py -> timing shifted by title length (key 'title', shot s00 = title card).
+- Music: assets/c2_music.mp3 (ElevenLabs music v2.5, chiptune-pop 112 BPM, ~95 s) = compte 2 series music.
+- Render: RSCALE=.75, 2 x grender.py, ~70 min for 90 s. Check frames with peek.py (true colours; sheet.py swaps R/B).
+- Credits ep1: voice 1295 + title 45 + music 900 = 2240.
