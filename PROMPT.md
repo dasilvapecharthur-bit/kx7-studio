@@ -5,6 +5,10 @@ Tu reprends le studio vidéo d'Arthur. Lis TOUT ce message avant d'agir.
 2. `bash /home/claude/kx7-studio/restore.sh` → doit afficher RESTORED. Ça recrée EXACTEMENT l'arborescence d'origine : /home/claude/v3 (moteur 3D), /home/claude/ep3, ep4, ep8 (libs), /home/claude/subs/subs.py (sous-titres), /home/claude/assets/bg_music.mp3, plates dans ep9/plates et ep10/plates, /home/claude/kx7-media (dépôt public de diffusion).
 3. Lis GUIDE.md puis lessons.md en entier. Ils font foi.
 
+## Choix d'Arthur du 28/11 (à respecter)
+- Thème : horreur de Noël. Durée minimum 1:30 (90 s). Arthur veut voir chaque vidéo avant midi.
+- Style FINAL : moteur 3D animé (ci-dessous). Le style « images IA + aishots.py » est abandonné.
+
 ## 1. Ce qu'est une vidéo (le point qui a raté)
 Une vidéo N'EST PAS un diaporama d'images IA avec zoom. INTERDIT : images fixes, Ken Burns, slideshow, sous-titres ffmpeg drawtext basiques.
 Une vidéo EST un **rendu 3D procédural animé image par image** (30 fps, 720×1280, rendu à RSCALE .75) avec le moteur maison :
@@ -21,7 +25,7 @@ mkdir /home/claude/epN && cp /home/claude/kx7-studio/eps/ep11_full/* /home/claud
 cd /home/claude/epN && sed -i "s#/home/claude/ep11#/home/claude/epN#g" *.py *.sh
 ```
 Puis :
-1. **script.py** : nouvelle histoire, marqueurs [s01]…[sNN], ~200–330 mots, 1re ligne « In this town, … except me. », twist final + question en commentaire. Horreur niveau « Shadows » (ep9) ou absurde drôle. JAMAIS fusion/simulation.
+1. **script.py** : nouvelle histoire, marqueurs [s01]…[sNN], ~340–380 mots (≥ 90 s), 1re ligne « In this town, … except me. », twist final + question en commentaire. Horreur niveau « Shadows » (ep9) ou absurde drôle. JAMAIS fusion/simulation.
 2. **Voix** : vérifier account_get_usage. creative_generate_speech, voice fBD19tfE58bkETeiwUoC, eleven_v4, generations_count 1 (UNE prise). creative_get_generations → URL signée → curl -o voice_raw.mp3. `python3 prep_voice.py 1.15` puis `python3 align5.py` → timing.json (mots t0/t1 + débuts de plans).
 3. **Plans** : réécrire mshots_body.py (garder la structure : une fonction par plan sNN avec caméra animée, staging des persos, poses par mot via wt(shot, mot), stickers). Réutiliser helpers9.py (gday, actor, ch, done, countdown, comment_bubble, night_set, poses WAVE/SPEECH/PUSH/EAT) et shadow.py (strong_sun, plate9, eyes2d, lamp_post…).
    `cat cshots_head.py helpers9.py extra11.py mshots_body.py cshots_tail.py > cshots.py`
