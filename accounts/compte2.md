@@ -44,6 +44,8 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 
 ## Episode log (cont.)
 - Ep2 "How was LEGO created?" (29/11, 14:00 slot): sources eps/c2_ep02_lego (lego_sets.py = workshop, village, factory, shop, warehouse, brick city, fire FX; new CAST ole/godtfred/karl/godtfred_adult/shop/kristine/worker in person.py). Media kx7-media/c2_v20261129b.mp4. Scheduled 14:00 TikTok + YouTube.
+- Ep3 "How was Coca-Cola created?" (29/11, bonus 19:00, first with characters v2): sources eps/c2_ep03_cocacola (coke_sets.py + 11 CAST entries). Media kx7-media/c2_v20261129c.mp4. Scheduled 19:00 TikTok + YouTube.
+- vidIQ free plan = 3 YouTube uploads/day (resets 09:00 Paris): 2 daily slots fit; a bonus video uses the 3rd.
 
 ## TOPIC QUEUE (check when done) — Arthur's list (29/11). One topic per episode, in this order. Title/caption always "How Was X Created?". Arthur is NOT keen on Post-it: never do it.
 - [x] YouTube (ep1, 29/11 01:00)
