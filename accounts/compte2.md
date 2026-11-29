@@ -51,7 +51,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [x] YouTube (ep1, 29/11 01:00)
 - [x] LEGO (ep2, 29/11 14:00)
 - [x] (ep3, 29/11 extra 19:00 slot, made in chat) Coca-Cola (a pharmacist's headache tonic -> world's best-known drink; New Coke 1985 near-disaster)
-- [ ] McDonald's (the brothers' Speedee system 1948, Ray Kroc)
+- [x] McDonald's (ep4, 30/11 01:00) (the brothers' Speedee system 1948, Ray Kroc)
 - [ ] Nutella (WWII cocoa shortage, Pietro Ferrero's 'Giandujot' paste)
 - [ ] Red Bull (Thai Krating Daeng + Dietrich Mateschitz)
 - [ ] Potato chips (George Crum legend, Saratoga)
