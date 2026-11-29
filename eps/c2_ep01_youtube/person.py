@@ -428,3 +428,14 @@ def person(S, nm, pos, yaw=0.0, P=None, mouth=0.0, blink=0.0, look=(0, 0), smile
             shp = Shape(shp.N, shp.d * hs, shp.V * hs); p = p * hs
         S.rs.cvx(hc + Rh @ p, shp, M(col, .05), Rh)
     return dict(head=hc, hand_r=hands['armR'][0], hand_l=hands['armL'][0], R_r=hands['armR'][1], R_l=hands['armL'][1])
+
+# ---- Origin Story ep2 (LEGO) cast
+CAST.update({
+ 'ole':      dict(skin='#e4b494', hair='#a08a6a', top='#5a4a36', pants='#2a2420', shoes='#3a2618', glasses=True, hairstyle='slick', detail='crew', beard='full', bcol='#9a8468', h=1.0, w=1.04, jaw=1.06, seed=71),
+ 'godtfred': dict(skin='#f0c8a4', hair='#6a4a2a', top='#4a5a7a', pants='#3a3028', shoes='#2a2018', glasses=False, hairstyle='wavy', beard=None, h=.7, w=.82, jaw=.86, seed=72),
+ 'karl':     dict(skin='#ecc09c', hair='#c09a5a', top='#7a3a34', pants='#2a2a3a', shoes='#2a2018', glasses=False, hairstyle='spiky', beard=None, h=.68, w=.8, jaw=.86, seed=73),
+ 'godtfred_adult': dict(skin='#ecc09c', hair='#2a1e16', top='#2e3448', pants='#22252e', shoes='#141418', glasses=False, hairstyle='slick', beard=None, tie='#8a2a2a', h=1.02, w=1.0, jaw=1.02, seed=74),
+ 'shop':     dict(skin='#dcae8e', hair='#5a5a60', top='#6a3a2a', pants='#2a2a30', shoes='#1a1a1e', glasses=True, hairstyle='slick', detail='polo', beard='stubble', bcol='#5a5a60', h=.98, w=1.1, jaw=1.08, seed=75),
+ 'kristine': dict(skin='#f0c8a8', hair='#8a5a32', top='#4a3a5a', pants='#2a2430', shoes='#2a1e1a', glasses=False, hairstyle='long', beard=None, h=.94, w=.9, jaw=.9, seed=76),
+ 'worker':   dict(skin='#d8a888', hair='#3a2a1e', top='#3a4a5a', pants='#2a2a30', shoes='#1e1a16', glasses=False, hairstyle='spiky', detail='crew', beard='stubble', bcol='#3a2a1e', h=.98, w=1.04, jaw=1.04, seed=77),
+})

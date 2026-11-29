@@ -35,12 +35,15 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 5. Shots: rewrite cshots.py shot functions for the new story (reuse c2lib/person/sets_c2 helpers; new characters per episode = new CAST entries in person.py; ~50 sub-shots, camera always moving, panels/chips on keywords). Check with `RSCALE=.5 python3 peek.py t1 t2 ...` (true colours) — 1-2 peeks per shot max. Fix framing.
 6. Render: `nohup ./run_c2.sh &` (renders, gsfx_c2.py, finish_c2.sh -> /mnt/user-data/outputs/<name>.mp4; set OUT name + SUBS_KEYS in finish_c2.sh). ~75 min on 2 CPUs. KEEP THE SESSION ALIVE with foreground `sleep 590` loops until finish.log has ALLDONE (background jobs die when the turn ends). If segments are missing, re-run run_c2.sh (it resumes).
 7. Publish: copy MP4 to /home/claude/kx7-media/c2_vYYYYMMDD.mp4, commit, `git -c push.negotiate=true push`; vidiq_video_upload(url=https://raw.githubusercontent.com/dasilvapecharthur-bit/kx7-media/main/c2_vYYYYMMDD.mp4); vidiq_social_post_draft_create with publishAt = the slot time (YYYY-MM-DDT14:00:00+01:00 for the midday slot, next day T01:00:00+01:00 for the night slot):
-   - TikTok `_0009bvvMqisI9C5xulZpq2V_OYf09TfVpX3` ("origin story" = clip2r6x): PUBLIC_TO_EVERYONE, allowComment true, isAiGenerated false, musicUsageConfirmed true. SHORT caption (one line + 4 hashtags, Arthur 29/11: long captions = too long).
-   - YouTube `UCqqJkP5K4augomO4VEZRyKQ` (abraca_edit): public, title "How Was X Created? <emoji> #shorts", short description + #shorts.
-   Arthur gave standing approval (29/11) for these daily 14:00 and 01:00 postings, then vidiq_social_post_publish; check vidiq_social_post_status.
+   - TikTok `_0009bvvMqisI9C5xulZpq2V_OYf09TfVpX3` ("origin story" = clip2r6x): PUBLIC_TO_EVERYONE, allowComment true, isAiGenerated false, musicUsageConfirmed true. Caption = EXACTLY "How was X created? <emoji> #originstory #x #history #funfacts" (Arthur 29/11: simple, no story sentence).
+   - YouTube `UCqqJkP5K4augomO4VEZRyKQ` (abraca_edit): public, title "How Was X Created? <emoji> #shorts", description "How was X created? <emoji>" + newline + "#shorts #originstory #x #history #funfacts".
+   Arthur 29/11: "ne me demande pas la permission pour programmer, fais-le seul" = standing approval: draft then vidiq_social_post_publish directly, never ask; check vidiq_social_post_status.
 8. Send Arthur the MP4 (SendUserFile) + 1 short line. Log the episode below. Commit + push kx7-studio.
 - vidIQ for compte 2 is now the account arpechsnkrs6@gmail.com (29/11), connected to TikTok "origin story" + YouTube abraca_edit. (Old vidIQ arpech50 holds verybounce: never use it.) Free plan: 3 YouTube uploads/day.
 - Budget per episode: ~1,400 ElevenLabs credits (voice + title). Music reused.
+
+## Episode log (cont.)
+- Ep2 "How was LEGO created?" (29/11, 14:00 slot): sources eps/c2_ep02_lego (lego_sets.py = workshop, village, factory, shop, warehouse, brick city, fire FX; new CAST ole/godtfred/karl/godtfred_adult/shop/kristine/worker in person.py). Media kx7-media/c2_v20261129b.mp4. Scheduled 14:00 TikTok + YouTube.
 
 ## TOPIC QUEUE (check when done)
 - [x] YouTube (ep1, 29/11)
