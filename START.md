@@ -47,3 +47,7 @@ This vault/repo is Arthur's video studio. Any Claude account that reads this fil
 | `eps/` | finished episodes (ep11_full = template, ep12_3d = Advent) |
 | `engine/`, `deps/`, `pipeline/` | 3D engine + libs (restored by restore.sh) |
 | `kx7-media` repo | public MP4s used for vidIQ upload |
+
+
+## STYLE RULE (Arthur, 29/11 night) — overrides older style notes (GUIDE.md "AI cartoon images" etc.)
+Every episode of every account uses the low-poly night style: read `STYLE_C2.md` and look at all images in `style_c2/` first. Compte 1 ("In this town"): copy `eps/ep12_c2/` (cshots.py, town.py; person.py has beanie/scarf/coat details). Arthur's extra rules for compte 1: a SMALL SNOWY VILLAGE (never a city or an apartment building), cottages with a village view, Christmas HORROR mood (dark, moon, bare trees, flickering lights, dutch-angle camera), characters must feel alive (head turns, eyes, brows, gestures) and detailed (scarf, buttons, mittens, boots), one cut about every 1.7 s, title announced by Ed ("IN THIS TOWN?!"). Arthur approves nothing in advance: after 29/11 he said "poste pour 4h" for ep12; for later episodes follow accounts/compte1.md.

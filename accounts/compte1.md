@@ -12,3 +12,5 @@
 ## Episode log
 - ep11 Mirror — 28/11 02:00.
 - ep12 Advent 3D — ready 28/11, waiting for Arthur's OK, slot 29/11 02:00.
+
+- 29/11 night: ep12 REDONE in the STYLE_C2 look (village + horror, source eps/ep12_c2), Arthur asked to post it at 04:00 Paris on TikTok + YouTube (standing request for that episode). The earlier 3D-engine ep12 (ep12_3d) is replaced.
