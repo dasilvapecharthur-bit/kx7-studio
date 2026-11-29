@@ -1,6 +1,6 @@
 """In This Town — Christmas sets in the low-poly night-city style (reuses sets_c2 primitives)."""
 import sys, math, random
-sys.path.insert(0, '/home/claude/c2e12')
+sys.path.insert(0, '/home/claude/c2e13')
 from sets_c2 import *
 import sets_c2 as SX
 from sets_c2 import _hash, _shade
@@ -182,7 +182,7 @@ def stocking(S, p, col='#d84a4a'):
     box(S, (p[0], p[1] + .3, p[2]), (.14, .06, .035), '#f4f4f4', .2)
 
 # ---------------------------------------------------------------- room (Otto's living room)
-def xmas_room(S, t=0.0, open_n=3, d25=0.0, glow=0.0, blink=True, lamp=1.0, hand=None):
+def xmas_room(S, t=0.0, open_n=3, d25=0.0, glow=0.0, blink=True, lamp=1.0, hand=None, cal=True):
     village_outside(S, t)
     wc = '#33231c'; wc2 = '#2a1c16'
     def shell():
@@ -201,7 +201,7 @@ def xmas_room(S, t=0.0, open_n=3, d25=0.0, glow=0.0, blink=True, lamp=1.0, hand=
         for x in (-1.5, 1.5): box(S, (x, 4.2, -2.92), (.08, 3.3, .1), mc, .45)
         box(S, (0, 4.6, -2.92), (4.6, .07, .1), mc, .45)
     nc(S, shell)
-    calendar(S, open_n, d25, glow)
+    if cal: calendar(S, open_n, d25, glow)
     fairy_lights(S, -4.4, 4.4, 7.35, -2.7, t, blink=blink)
     fairy_lights(S, -8.6, -4.7, 6.9, -2.7, t, n=12, blink=blink, seed=3)
     xtree(S, (6.2, 0, -.9), 1.15, t, blink)
@@ -286,7 +286,7 @@ def _house(S, x, z, w, h, col, seed, t, lights=True, blink=True, door_col='#8a3a
             on = 1.0 if not blink else (.3 + .7 * (math.sin(t * 3.4 + i * 1.4 + seed) > -.3))
             S.rs.ell(V(xx, h - .12, z + d / 2 + .08), V(.06, .06, .06), M(col, .3, 1.6 * on))
 
-def xmas_street(S, t=0.0, blink=True, win_otto=1.0, otto_glow=0.0, d26=0.0):
+def xmas_street(S, t=0.0, blink=True, win_otto=1.0, otto_glow=0.0, d26=0.0, snow_default=True):
     village_outside(S, t)
     def row():
         _house(S, -9.5, -4.0, 5.0, 4.2, '#26325e', 3, t, blink=blink)       # Mrs. Pepper
@@ -299,7 +299,7 @@ def xmas_street(S, t=0.0, blink=True, win_otto=1.0, otto_glow=0.0, d26=0.0):
         xtree(S, (x, 0, z), s, t, blink)
     for x, z in ((-6.0, 1.3), (1.8, 1.3), (9.6, 1.3)): street_lamp2(S, x, z, 5.0, 1.0, 1.0)
     # snowman
-    for (x, z) in ((3.2, 0.3),):
+    for (x, z) in (((3.2, 0.3),) if snow_default else ()):
         S.rs.ell(V(x, .45, z), V(.5, .45, .5), M('#eef2ff', .1)); S.rs.ell(V(x, 1.15, z), V(.38, .36, .38), M('#eef2ff', .1)); S.rs.ell(V(x, 1.7, z), V(.28, .27, .28), M('#eef2ff', .1))
         S.rs.cap(V(x, 1.7, z + .25), V(x, 1.68, z + .6), .04, M('#ff8a2a', .2))
     for x in (-8.0, -1.0, 6.0): box(S, (x, .35, -1.2), (1.4, .35, .06), '#6a4a3a', .2)
@@ -329,3 +329,86 @@ def town_ground(t=0.0):
         g += np.exp(-((x + 2.4) ** 2 / 6 + (z + 1.0) ** 2 / 3)) * .7   # Otto's lit window
         return (col * (1 + g[:, None] * warm[None] * .8)).astype(np.float32)
     return f
+
+# ---------------------------------------------------------------- snowmen (ep13)
+SNW = '#eef2ff'
+def snowman(S, x, z, yaw=0.0, hat=None, scarf=None, eyes=0.0, s=1.0, arms=0.0, step=0.0, build=1.0, melt=0.0, face=1.0):
+    """low-poly snowman. yaw 0 faces +z. build 0..1 (balls then face), melt 0..1 (squash to puddle mound), arms 0..1 (raise wide)."""
+    s = s * 1.6
+    c = math.cos(yaw); sn_ = math.sin(yaw)
+    def R(dx, dz): return (x + dx * c + dz * sn_, z - dx * sn_ + dz * c)
+    bob = .035 * abs(math.sin(step * 5.5)) if step else 0.0
+    k = 1.0 - .82 * melt
+    ysq = lambda y: y * k
+    sw = V(x, 0, z)
+    b1 = cl(build * 3); b2 = cl(build * 3 - 1); b3 = cl(build * 3 - 2); fc = face if b3 > .95 else 0.0
+    if b1 > 0: S.rs.ell(V(x, (.45 * b1 + bob) * s * k, z), V(.5 * s * (1 + .5 * melt), .45 * s * b1 * k, .5 * s * (1 + .5 * melt)), M(SNW, .1))
+    if melt > .05:
+        S.rs.ell(V(x, .02, z), V(.9 * s * melt + .3, .02, .9 * s * melt + .3), M('#27305a', .6))
+    if b2 > 0: S.rs.ell(V(x, (1.15 * s) * k + bob, z), V(.38 * s * (1 + .4 * melt), .36 * s * b2 * k, .38 * s * (1 + .4 * melt)), M(SNW, .1))
+    hy = 1.7 * s * k + bob
+    if b3 > 0: S.rs.ell(V(x, hy, z), V(.28 * s * (1 + .3 * melt), .27 * s * b3 * k, .28 * s * (1 + .3 * melt)), M(SNW, .1))
+    if fc > 0:
+        for sx in ((-1, 1) if fc > .3 else ()):
+            ex, ez = R(sx * .1 * s, .24 * s)
+            col = M('#ff8a2a', .1, 2.2 * eyes) if eyes > .02 else M('#0c0c12', .1)
+            S.rs.ell(V(ex, hy + .07 * s * k, ez), V(.05 * s, .05 * s * k, .04 * s), col)
+        n0 = R(0, .26 * s); n1 = R(0, .62 * s * (1 - .4 * melt))
+        if fc > .55: S.rs.cap(V(n0[0], hy - .02 * s * k, n0[1]), V(n1[0], hy - .06 * s * k, n1[1]), .045 * s, M('#ff7a1a', .2))
+        for i in (range(5) if fc > .8 else ()):
+            a = (i - 2) * .33; px, pz_ = R(math.sin(a) * .16 * s, .25 * s * math.cos(a) + .0)
+            S.rs.ell(V(px, hy - (.12 - .05 * math.cos(a * 2)) * s * k, pz_), V(.022 * s, .022 * s * k, .02 * s), M('#12121a', .1))
+    if b2 > .5:
+        for j in range(3):
+            bx, bz = R(0, (.36 - .02 * j) * s); S.rs.ell(V(bx, (1.2 - .28 * j) * s * k + bob, bz), V(.03 * s, .03 * s, .02 * s), M('#12121a', .1))
+        for sx in (-1, 1):
+            a0 = R(sx * .32 * s, 0); up = 1.0 + arms * .55; out_ = .95 + arms * .35
+            a1 = R(sx * out_ * s, .0)
+            S.rs.cap(V(a0[0], 1.2 * s * k + bob, a0[1]), V(a1[0], (1.2 + up * .3 - .05 + arms * .55) * s * k + bob, a1[1]), .028 * s, M('#3a2418', .1))
+            f1 = R(sx * (out_ + .25) * s, .05); S.rs.cap(V(a1[0], (1.2 + up * .3 + arms * .55 - .05) * s * k + bob, a1[1]), V(f1[0], (1.2 + up * .3 + arms * .55 + .18) * s * k + bob, f1[1]), .02 * s, M('#3a2418', .1))
+    if scarf and b2 > .9:
+        S.rs.ell(V(x, hy - .27 * s * k, z), V(.34 * s, .075 * s, .34 * s), M(scarf, .15))
+        tx, tz = R(.2 * s, .27 * s)
+        S.rs.cap(V(tx, hy - .3 * s * k, tz), V(tx + .02, hy - .72 * s * k, tz + .02), .06 * s, M(scarf, .15))
+    if hat and b3 > .9:
+        hh = hy + .26 * s * k
+        if hat == 'top':
+            S.rs.cap(V(x, hh, z), V(x, hh + .03, z), .34 * s, M('#14141c', .2))
+            S.rs.cap(V(x, hh + .03, z), V(x, hh + .5 * s, z), .21 * s, M('#14141c', .2))
+            S.rs.cap(V(x, hh + .08 * s, z), V(x, hh + .17 * s, z), .22 * s, M('#a02020', .2))
+        else:
+            S.rs.ell(V(x, hh, z), V(.27 * s, .13 * s, .27 * s), M(hat, .2))
+
+# 12 crowd snowmen: (home x, home z, hat, scarf, size)
+SN_CROWD = [(-13.4, .5, None, None, 1.0), (-11.4, -1.0, None, '#d84a4a', 1.0), (-9.0, .8, None, '#d84a4a', 1.05), (-7.0, -.6, None, None, .95),
+            (-4.8, .9, None, '#3a8a4a', 1.0), (.2, .7, None, None, 1.0), (1.8, -.5, None, '#e8c040', .95), (3.6, .6, 'top', None, 1.1),
+            (6.2, -.8, 'top', None, 1.05), (8.6, .7, None, '#4a7ad8', 1.0), (11.0, -.6, None, None, .95), (12.8, .8, None, None, .55)]
+def _target(i):
+    a = -1.25 + 2.5 * i / 11.0
+    return (-2.4 + 3.4 * math.sin(a), -2.2 + 2.0 * math.cos(a) - .4 * (i % 2))
+def crowd_pos(i, prog, t):
+    hx, hz = SN_CROWD[i][0], SN_CROWD[i][1]; tx, tz = _target(i)
+    p = cl(prog * 1.0 - .02 * (i % 4)); p = p * p * (3 - 2 * p)
+    return hx + (tx - hx) * p, hz + (tz - hz) * p, (math.sin(t * 5.5 + i) if 0 < p < 1 else 0)
+def snow_crowd(S, t, prog, eyes=0.0, gone=0.0, face=None):
+    for i, (hx, hz, hat, sc, s) in enumerate(SN_CROWD):
+        x, z, st = crowd_pos(i, prog, t)
+        if gone > 0:
+            S.rs.ell(V(x, .02, z), V(.55 * s, .02, .55 * s), M('#27305a', .7))
+            if sc: S.rs.ell(V(x + .3, .08, z + .15), V(.55, .06, .4), M(sc, .15))
+            if hat == 'top': S.rs.cap(V(x - .1, .03, z + .2), V(x - .1, .6, z + .2), .32, M('#14141c', .2))
+            continue
+        yaw = face if face is not None else math.atan2(-2.4 - x, -2.7 - z)
+        snowman(S, x, z, yaw, hat, sc, eyes, s, 0.0, st if prog > 0 else 0.0)
+def snow_street(S, t=0.0, prog=0.0, eyes=0.0, gone=0.0, mine=None, face=None, **kw):
+    """xmas_street without its stock snowman, plus the 12 crowd snowmen (+ Otto's own, mine=dict(x,z,yaw,arms,build,melt,step))."""
+    xmas_street(S, t, snow_default=False, **kw)
+    snow_crowd(S, t, prog, eyes, gone, face)
+    if mine: snowman(S, mine.get('x', -.8), mine.get('z', -.4), mine.get('yaw', 0.0), 'top' if False else '#2f7a4e', '#d8782a', mine.get('eyes', 0.0), 1.05, mine.get('arms', 0.0), mine.get('step', 0.0), mine.get('build', 1.0), mine.get('melt', 0.0), mine.get('face', 1.0))
+def win_snow(S, t, prog, eyes=0.0, mine=None):
+    """snowmen seen through the room window (outside z<-3): far (prog 0) -> against the glass (prog 1)"""
+    for i, (hx, hz, hat, sc, s) in enumerate(SN_CROWD):
+        x = -5.2 + 10.4 * ((i * 5) % 12) / 11.0 * .9 + .3; z0 = -9.0 - (i % 3) * 1.5; z1 = -4.3 - (i % 3) * .5
+        p = cl(prog - .02 * (i % 4)); p = p * p * (3 - 2 * p); z = z0 + (z1 - z0) * p
+        snowman(S, x, z, 0.0, hat, sc, eyes, s * 1.15, 0.0, math.sin(t * 5.5 + i) if 0 < p < 1 else 0)
+    if mine: snowman(S, -.6, mine.get('z', -6.0), mine.get('yaw', math.pi), '#2f7a4e', '#d8782a', mine.get('eyes', 0), 1.2, mine.get('arms', 0))
