@@ -191,6 +191,12 @@ if __name__ == '__main__':
     put(W('s12', 'back', 1.0), chime(), .4); put(W('s12', 'tag', 3.5), sting(), .5)
     put(W('s13', 'Door', 1.9), sting(), .55); put(W('s13', 'Door', 1.9), sub_boom(.8), .5)
     put(W('s14', 'comment', 2.0), pop(), .5)
+    def heart(a=1.0):
+        n_ = int(.5 * SR); tt_ = np.arange(n_) / SR
+        return (np.sin(2 * np.pi * 52 * tt_) * np.exp(-tt_ * 22) + .6 * np.sin(2 * np.pi * 48 * (tt_ - .17).clip(0)) * np.exp(-(tt_ - .17).clip(0) * 24) * (tt_ > .17)) * a
+    for t_ in np.arange(S('s05'), S('s11') + 3, .95): put(t_, heart(), .5)
+    for t_ in np.arange(S('s08'), S('s09') + 3, .7): put(t_, heart(), .35)
+    put(S('s04'), hum(S('s05') - S('s04')), .5)
     trk = trk[:int(DUR * SR) + SR // 2]
     trk = trk / max(1e-6, np.abs(trk).max()) * .85
     pcm = (np.stack([trk, trk], 1) * 32767).astype(np.int16)

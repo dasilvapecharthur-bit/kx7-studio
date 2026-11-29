@@ -81,7 +81,12 @@ def guy(S, nm, pos=None, yaw=None, P=None, talk=False, ph=None, idle_amp=1.0, **
     pos = pos or FOUND[nm]
     if yaw is None: yaw = {'chad': .25, 'steve': 0.0, 'jawed': -.25}.get(nm, 0.0)
     ph = PH.get(nm, 0) if ph is None else ph
-    base = padd(P if P is not None else REST, idle(CUR[0], ph, idle_amp))
+    t = CUR[0]
+    life = pz(head=(.07 * math.sin(t * 1.3 + ph), .18 * math.sin(t * .8 + ph * 1.7), .06 * math.sin(t * 1.1 + ph)),
+              torso=(.035 * math.sin(t * 1.7 + ph), .06 * math.sin(t * .9 + ph)))
+    base = padd(padd(P if P is not None else REST, idle(t, ph, idle_amp * 1.7)), life)
+    kw.setdefault('look', (.9 * math.sin(t * 1.1 + ph), .4 * math.sin(t * .7 + ph * 2)))
+    if talk: kw.setdefault('brow', .4 * max(0, math.sin(t * 2.6 + ph)))
     mo = kw.pop('mouth', None)
     if mo is None: mo = mouth(1.25) if talk else 0.0
     bl = kw.pop('blink', None)
@@ -214,15 +219,32 @@ def sn(img, t, n=70, k=1.0):
         r = 1 + 2.2 * h3
         cv2.circle(lay, (int(x), int(y)), int(r + .5), (235, 240, 255), -1, cv2.LINE_AA)
     return cv2.addWeighted(img, 1 - .55 * k, lay, .55 * k, 0)
+def hscene(c, street_=False, roll=0.0, shake=0.0):
+    S = night_scene(c, TW.HSTREET if street_ else TW.HORROR, roll=roll, shake=shake, lt=CUR[0]); TW.horror_light(S, street_); return S
+ROLL = [0.0]
 def room(c, lt, shake=0.0, **kw):
-    S = scene(c, shake=shake); TW.xmas_room(S, lt, **kw); return S
+    S = hscene(c, False, ROLL[0], shake); TW.xmas_room(S, lt, **kw); return S
 def street(c, lt, shake=0.0, **kw):
-    S = SX.scene2(c, SX.NIGHT_STREET, shake=shake, lt=lt); TW.xmas_street(S, lt, **kw); return S
+    S = hscene(c, True, ROLL[0], shake); TW.xmas_street(S, lt, **kw); return S
+_VG = {}
+def grade(img, t, dark=1.0):
+    H, W = img.shape[:2]
+    if 'v' not in _VG:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); r = np.sqrt(((xx - W / 2) / (W * .62)) ** 2 + ((yy - H / 2) / (H * .62)) ** 2)
+        _VG['v'] = np.clip(1.15 - .55 * r ** 2.2, .35, 1.0)[..., None]
+    f = img.astype(np.float32)
+    g = f.mean(2, keepdims=True); f = g + (f - g) * .88                  # slight desaturation
+    f = f * np.array([.94, 1.0, 1.08], np.float32)                      # cold tint
+    fl = 1.0 - (.14 if (math.sin(t * 53) * math.sin(t * 17.3) > .82) else 0.0)
+    f = f * _VG['v'] * fl * dark
+    f += np.random.RandomState(int(t * 30) % 97).randn(H, W, 1).astype(np.float32) * 3.0
+    return np.clip(f, 0, 255).astype(np.uint8)
 def fin_room(S, dof=(7.5, .07), snow=0.0):
-    img = sat(out(S, TW.room_floor(CUR[0]), dof=dof), 1.06)
-    return sn(img, CUR[0], 40, snow) if snow else img
+    img = sat(out(S, TW.room_floor(CUR[0]), dof=dof), 1.04)
+    img = sn(img, CUR[0], 40, snow) if snow else img
+    return grade(img, CUR[0])
 def fin_street(S, dof=(11, .06)):
-    return sn(sat(out(S, TW.town_ground(CUR[0]), dof=dof), 1.06), CUR[0], 80)
+    return grade(sn(sat(out(S, TW.town_ground(CUR[0]), dof=dof), 1.04), CUR[0], 80), CUR[0])
 def cuc(nm, p, k, a0, a1, d0=1.8, d1=1.5, h=.1, fov=36, ty=.32, pb=None):
     c = HC(nm, p); s_ = HS[nm]
     return cam(k, orbit(c, d0 * 1.15 * s_, a0, a1, h * s_, 0, fov, ty * s_)[:3], orbit(c, d1 * 1.15 * s_, a0, a1, h * s_, 1, fov - 2, ty * s_)[:3], pb=pb)
@@ -673,8 +695,14 @@ def s11(u, lt, Tn):
 @shot('s12')
 def s12(u, lt, Tn):
     tw = Wd('s12', 'Wrapped', 2.5) - .2; tg = Wd('s12', 'tag', 3.5) - .25
-    i, st, sd = sub(lt, [0, tw, tg])
+    i, st, sd = sub(lt, [0, tw, tg, tg + 1.5])
     k = st / sd
+    if i == 3:
+        p = (3.6, 0, 1.4)
+        c = cuc('otto', p, k, .3, .1, 1.7, 1.35)
+        S = room(c, lt, blink=True); who(S, 'otto', p, -.2, P=gest(st, [(0, REST), (.1, SHOCK)]), eyes='wide', mouth=.5)
+        img = fin_room(S)
+        return holo(img, S, HT('otto', p), pan_big('OTTO', 'WHO DID THIS?', None, RED, WHT, 'CREEPY', RED, 40), (480, 140), k=st / .3, col=RED)
     if i == 0:
         c = cam(k, ((2.0, 3.0, 9.4), (4.4, 1.4, 0), 48), ((3.2, 2.7, 7.4), (4.8, 1.3, 0), 44), pb=1.0)
         S = room(c, lt, blink=True)
@@ -703,8 +731,12 @@ def s12(u, lt, Tn):
 @shot('s13')
 def s13(u, lt, Tn):
     td = Wd('s13', 'Door', 1.9) - .2; tm = Wd('s13', 'Mia', 3.2) - .3
-    i, st, sd = sub(lt, [0, tm])
+    i, st, sd = sub(lt, [0, td - .4, tm])
     k = st / sd
+    if i == 1:
+        c = cam(k, ((5.9, 2.6, 4.6), (5.2, 2.1, -2.6), 34), ((5.4, 2.4, 3.2), (5.2, 2.1, -2.6), 26), pb=1.0)
+        S = street(c, lt, d26=1.0, blink=False); img = fin_street(S, (4.0, .05))
+        return holo(img, S, (5.2, 3.9, -2.6), pan_big('DOOR', '26', 'on the wall', PINK, PINK, 'NEW', PINK, 90), (380, 190), k=st / .25, col=PINK)
     if i == 0:
         c = cam(k, ((7.2, 2.8, 8.2), (5.2, 2.3, -3), 44), ((6.0, 2.5, 4.8), (5.2, 2.2, -3), 32), pb=1.0)
         S = street(c, lt, d26=ease(cl((st - .6) / .8)), blink=False)
@@ -721,10 +753,14 @@ def s13(u, lt, Tn):
 # ------------------------------------------------------------------ s14 CTA
 @shot('s14')
 def s14(u, lt, Tn):
-    tc = Wd('s14', 'comment', 2.0) - .25
-    i, st, sd = sub(lt, [0, tc])
+    tc = Wd('s14', 'comment', 3.6) - .25
+    i, st, sd = sub(lt, [0, 1.8, tc])
     k = st / sd
     p = (-3.0, 0, 1.2)
+    if i == 1:
+        c = cam(k, ((-4.6, 2.8, 6.4), (-6.75, 2.4, -2.6), 40), ((-6.0, 2.6, 4.4), (-6.75, 2.4, -2.6), 32), pb=1.0)
+        S = room(c, lt, open_n=3, glow=.6, blink=False); img = fin_room(S)
+        return chips(img, [('TONIGHT', RED), ('YOUR DOOR', YEL)], k=st / .3)
     if i == 0:
         c = cuc('otto', p, k, .2, .05, 1.8, 1.45)
         S = room(c, lt, open_n=3, blink=True)
@@ -759,6 +795,7 @@ def frame(t):
     CUR[0] = t; CL.CUR_T[0] = t
     n, lt, T_ = at(t)
     CUR_TN[0] = T_
+    ROLL[0] = {'s04': .04, 's05': .05, 's06': .06, 's07': .04, 's08': .04, 's09': .07, 's10': .05, 's11': .05, 's12': .04, 's13': .06}.get(n, 0.0) * (1 if int(lt * 1.2) % 2 == 0 else -1)
     img = SH[n](min(lt / T_, 1.0), lt, T_)
     tr = TRANS.get(n)
     if tr and lt < TR_LEN[tr]:

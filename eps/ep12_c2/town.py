@@ -56,6 +56,86 @@ def calendar(S, open_n=3, d25=0.0, glow=0.0):
 
 def door25_pos(): return (CAL[0], CAL[1] - 2.3 + 1.0 + .35 * 0, CAL[2] + .1)
 
+
+# ---------------------------------------------------------------- horror envs + village backdrop
+HORROR = dict(sky=('#03040a', '#161c3a'), sun=(-.55, .45, .65), sun_col='#ffb878', amb_col='#34407a', fog=0.0, fogc='#0a1030')
+HSTREET = dict(sky=('#03040a', '#1a2246'), sun=(.4, .55, .7), sun_col='#9fb4ff', amb_col='#34407a', fog=0.0, fogc='#0a1030')
+def horror_light(S, street=False):
+    if street:
+        S.L.sun_col = r3.hexc('#9fb4ff') * .95; S.L.fill = r3.hexc('#3a4a8a') * .6; S.L.bounce = r3.hexc('#1a2040') * .35
+    else:
+        S.L.sun_col = r3.hexc('#ffb070') * 1.1; S.L.fill = r3.hexc('#33407a') * .42; S.L.bounce = r3.hexc('#40201a') * .35
+
+def _cottage(S, x, z, w, h, col, seed, t, lit=.5, chimney=True, smoke=True, yaw=0.0):
+    d = w * .8
+    building(S, (x, h / 2, z), (w / 2, h / 2, d / 2), col, seed=seed, t=t, p=lit, cell=(.8, .9), shade=.5, wk=.9, roof='#d8e0f4', blink=.0)
+    pts = [(-w / 2 - .2, 0, -d / 2 - .2), (w / 2 + .2, 0, -d / 2 - .2), (-w / 2 - .2, 0, d / 2 + .2), (w / 2 + .2, 0, d / 2 + .2), (0, h * .55, -d / 2 - .1), (0, h * .55, d / 2 + .1)]
+    S.rs.cvx(V(x, h, z), cvx.hull(pts), M('#3a2a2e', .1), np.eye(3, dtype=f32))
+    S.rs.cvx(V(x, h + .06, z), cvx.hull([(a * .96, b * .98, c) for (a, b, c) in pts]), M('#dfe6fa', .15), np.eye(3, dtype=f32))
+    if chimney:
+        box(S, (x + w * .25, h + h * .5, z), (.18, .4, .18), '#2a2428', .1)
+        if smoke:
+            for k in range(5):
+                u = ((t * .35 + k * .2) % 1.0)
+                S.rs.ell(V(x + w * .25 + .25 * u, h + h * .9 + 1.6 * u, z), V(.2 + .3 * u, .2 + .3 * u, .2 + .3 * u), M('#8a90a8', .1, .25 * (1 - u)))
+
+def _pine(S, x, z, s=1.0, snow=True):
+    S.rs.cap(V(x, 0, z), V(x, .8 * s, z), .12 * s, M('#2a1c14', .1))
+    for i, (r, y0, hh) in enumerate(((1.1, .6, 1.2), (.85, 1.4, 1.1), (.6, 2.2, 1.0), (.35, 2.9, .9))):
+        pts = [(r * s * math.cos(a * math.pi / 3 + i), 0, r * s * math.sin(a * math.pi / 3 + i)) for a in range(6)] + [(0, hh * s, 0)]
+        S.rs.cvx(V(x, y0 * s, z), cvx.hull(pts), M(['#143a2a', '#1a4630', '#12362a', '#18402e'][i], .1), np.eye(3, dtype=f32))
+        if snow:
+            pts2 = [(a * .62, b * .5 + .22 * s, c * .62) for (a, b, c) in pts[:-1]] + [(0, hh * s * .8, 0)]
+            S.rs.cvx(V(x, y0 * s + .1, z), cvx.hull(pts2), M('#dfe6fa', .1), np.eye(3, dtype=f32))
+
+def _bare_tree(S, x, z, s=1.0, seed=1):
+    rng = random.Random(seed)
+    S.rs.cap(V(x, 0, z), V(x, 2.2 * s, z), .13 * s, M('#1a1418', .1))
+    for k in range(7):
+        a = rng.uniform(0, 6.28); y0 = rng.uniform(1.2, 2.0) * s; L = rng.uniform(.9, 1.5) * s
+        e = V(x + math.cos(a) * L, y0 + rng.uniform(.5, 1.1) * s, z + math.sin(a) * L)
+        S.rs.cap(V(x, y0, z), e, .05 * s, M('#1a1418', .1))
+        S.rs.cap(e, e + V(math.cos(a + .6) * .5, .4, math.sin(a + .6) * .5) * s, .03 * s, M('#1a1418', .1))
+
+def village_outside(S, t=0.0, z0=-14.0):
+    """small snowy village seen from a cottage window: moon, stars, hills, cottages with smoke, church, pines, bare trees. no_cast."""
+    rng = random.Random(7)
+    def _draw():
+        S.rs.ell(V(-9, 30, -105), V(7, 7, .6), M('#f4f0e0', 0, 1.25))          # full moon
+        S.rs.ell(V(-9, 30, -106), V(13, 13, .5), M('#8a9ad8', 0, .22))        # halo
+        for k in range(110):
+            S.rs.ell(V(rng.uniform(-90, 90), rng.uniform(9, 62), -108), V(.18, .18, .1) * rng.uniform(.6, 1.4), M('#ffffff', 0, rng.uniform(.5, 1.2) * (1 if math.sin(t * 2 + k) > -.8 else .3)))
+        # snowy hills
+        for i, (x, y, z, rx, ry) in enumerate(((-30, -4, -70, 40, 9), (35, -6, -80, 46, 11), (0, -8, -95, 70, 14), (-60, -5, -60, 26, 8))):
+            S.rs.ell(V(x, y, z), V(rx, ry, 18), M('#3a4672' if i % 2 else '#323d68', .1))
+        # distant village rows
+        x = -34
+        while x < 34:
+            w = rng.uniform(2.6, 4.0); h = rng.uniform(1.8, 2.8); z = rng.uniform(-48, -34)
+            _cottage(S, x + w / 2, z, w, h, rng.choice(('#2a2c4a', '#30284a', '#26304e')), rng.random() * 40, t, lit=.55, smoke=(rng.random() < .5))
+            x += w + rng.uniform(1.5, 4.5)
+        # church with steeple + cross
+        cx, cz = 7.0, -52
+        building(S, (cx, 3.0, cz), (3.0, 3.0, 4.0), '#2c2a4a', seed=3.0, t=t, p=.3, cell=(1.2, 1.4), shade=.5, wk=.8, roof='#dfe6fa', blink=.0)
+        box(S, (cx - 2.2, 7.0, cz + 3.0), (.9, 4.0, .9), '#2c2a4a')
+        S.rs.cvx(V(cx - 2.2, 11.0, cz + 3.0), cvx.hull([(-1.1, 0, -1.1), (1.1, 0, -1.1), (-1.1, 0, 1.1), (1.1, 0, 1.1), (0, 3.6, 0)]), M('#3a2a3a', .1), np.eye(3, dtype=f32))
+        box(S, (cx - 2.2, 15.2, cz + 3.0), (.06, .5, .06), '#c8c8d8', .5); box(S, (cx - 2.2, 15.4, cz + 3.0), (.3, .06, .06), '#c8c8d8', .5)
+        box(S, (cx - 2.2, 9.5, cz + 3.95), (.35, .6, .04), '#ffcf70', .2, 1.3)    # lit belfry window
+        # nearer cottages + pines + bare trees
+        for (x, z, w, h, col, sd) in ((-12, -22, 3.4, 2.4, '#2a2c50', 1.0), (-3.5, -26, 3.0, 2.2, '#30284c', 2.0), (6.5, -24, 3.6, 2.5, '#262e52', 3.0), (14, -28, 3.0, 2.2, '#2c2850', 4.0), (-20, -30, 3.2, 2.3, '#282c4c', 5.0)):
+            _cottage(S, x, z, w, h, col, sd, t, lit=.7)
+        for (x, z, s_) in ((-8, -20, 1.5), (1, -19, 1.2), (10, -21, 1.7), (-16, -24, 1.3), (17, -23, 1.4), (-25, -26, 1.6), (22, -30, 1.8)): _pine(S, x, z, s_)
+        for (x, z, s_, sd) in ((-5.5, -17, 1.3, 1), (4, -16, 1.5, 2), (12, -18, 1.2, 3)): _bare_tree(S, x, z, s_, sd)
+        # fence + lamp posts
+        for i in range(24): box(S, (-14 + i * 1.25, .45, -13.5), (.05, .45, .05), '#3a2a22')
+        box(S, (0, .7, -13.5), (15, .04, .03), '#3a2a22'); box(S, (0, .35, -13.5), (15, .04, .03), '#3a2a22')
+        for lx in (-10, 3, 13):
+            S.rs.cap(V(lx, 0, -15), V(lx, 3.2, -15), .06, M('#1a1a22', .4)); S.rs.ell(V(lx, 3.3, -15), V(.2, .26, .2), M('#ffc880', .1, 1.4 if math.sin(t * 7 + lx) > -.9 else .35))
+        # crows on the fence (static silhouettes)
+        for (x) in (-4.2, -3.7, 6.5):
+            S.rs.ell(V(x, 1.05, -13.5), V(.16, .13, .22), M('#0a0a10', .1)); S.rs.ell(V(x, 1.22, -13.35), V(.08, .08, .08), M('#0a0a10', .1))
+    nc(S, _draw)
+
 # ---------------------------------------------------------------- tree / presents / lights
 def xtree(S, p, s=1.0, t=0.0, blink=True):
     O = V(*p)
@@ -103,13 +183,16 @@ def stocking(S, p, col='#d84a4a'):
 
 # ---------------------------------------------------------------- room (Otto's living room)
 def xmas_room(S, t=0.0, open_n=3, d25=0.0, glow=0.0, blink=True, lamp=1.0, hand=None):
-    city_outside(S, t)
-    wc = '#1e2448'; wc2 = '#161c3c'
+    village_outside(S, t)
+    wc = '#33231c'; wc2 = '#2a1c16'
     def shell():
         box(S, (0, .45, -3), (9, .45, .15), wc); box(S, (0, 9.25, -3), (9, 1.75, .15), wc)
-        box(S, (-6.75, 5, -3), (2.25, 5, .15), '#2a1a30'); box(S, (6.75, 5, -3), (2.25, 5, .15), wc)
+        box(S, (-6.75, 5, -3), (2.25, 5, .15), '#2a1820'); box(S, (6.75, 5, -3), (2.25, 5, .15), wc)
+        for bx in (-6, -2, 2, 6): box(S, (bx, 10.2, 1.5), (.18, .25, 4.7), '#1a100c')   # ceiling beams
+        for pz_ in range(0, 10): box(S, (-6.75, .9 + pz_ * 1.0, -2.8), (2.25, .012, .02), '#1a100c')
+        box(S, (0, 5.0, -2.9), (.1, .1, .1), '#33231c')
         box(S, (-9, 5, 2), (.15, 5, 5.2), wc2); box(S, (9, 5, 2), (.15, 5, 5.2), wc2)
-        box(S, (0, 10.6, 2), (9.2, .15, 5.2), '#121832')
+        box(S, (0, 10.6, 2), (9.2, .15, 5.2), '#181210')
         box(S, (0, .12, -2.83), (9, .12, .03), '#0e1228', .3); box(S, (0, 10.35, -2.83), (9, .1, .05), '#0e1228', .3)
         mc = '#0b0e20'
         box(S, (0, .93, -2.72), (4.75, .06, .3), '#2a3054', .3)
@@ -125,13 +208,31 @@ def xmas_room(S, t=0.0, open_n=3, d25=0.0, glow=0.0, blink=True, lamp=1.0, hand=
     presents(S, (5.2, 0, .6), 5)
     sofa(S, (0, 0, -1.6), 0.0)
     plant(S, (-4.2, 0, -2.2), 1.2, seed=2)
-    stocking(S, (3.4, 3.3, -2.76)); stocking(S, (3.9, 3.3, -2.76), '#3a8a4a'); stocking(S, (4.4, 3.3, -2.76), '#e8c040')
-    box(S, (3.9, 3.0, -2.78), (1.2, .06, .08), '#4a2a1a', .2)
+    # fireplace (stone) with flickering fire + stockings on the mantle
+    box(S, (7.0, 1.2, -2.6), (1.5, 1.2, .35), '#4a3a38', .15); box(S, (7.0, 2.55, -2.6), (1.7, .12, .45), '#3a2a22', .2)
+    box(S, (7.0, .85, -2.22), (.8, .7, .04), '#0a0606', .1)
+    for j, (dx, hh) in enumerate(((-.3, .5), (0, .75), (.3, .45))):
+        fl = .75 + .25 * math.sin(t * 9 + j * 2.1) * math.sin(t * 5.3 + j)
+        S.rs.ell(V(7.0 + dx, .6 + hh * fl * .4, -2.15), V(.16, hh * fl * .5, .08), M('#ff8a2a', .1, 1.6))
+        S.rs.ell(V(7.0 + dx, .52 + hh * fl * .2, -2.12), V(.09, hh * fl * .3, .05), M('#ffe070', .1, 1.8))
+    for j, c0 in enumerate(('#d84a4a', '#3a8a4a', '#e8c040')): stocking(S, (6.3 + j * .7, 2.2, -2.3), c0)
+    box(S, (4.1, 3.0, -2.78), (.5, .5, .04), '#2a1a14', .2)
     mug(S, (-2.2, .6, -2.2), '#f2f2f2'); box(S, (-2.2, .28, -2.2), (.5, .28, .3), '#3a2a22', .2)
     wall_clock2(S, (-2.4, 6.6, -2.85), 0, 11, 59 if t < 1e9 else 0)
     ceiling_lamp(S, (1.5, 10.5, .5), lamp, 2.2)
 
-def room_floor(t=0.0): return office_floor2(t)
+def room_floor(t=0.0):
+    base = office_floor2(t)
+    sn_a = r3.hexc('#323e6c'); sn_b = r3.hexc('#2a3560')
+    def f(x, z):
+        col = base(x, z)
+        out = z < -3.05
+        n = _hash(np.floor(x * 2.0), np.floor(z * 2.0), 3.0)
+        sc_ = np.where((n > .5)[:, None], sn_a[None], sn_b[None]) * (.9 + .25 * _hash(np.floor(x * 9), np.floor(z * 9), 5.0))[:, None]
+        sp = (_hash(np.floor(x * 11), np.floor(z * 11), 9.0) > .985)
+        sc_ = np.where(sp[:, None], np.array([1.4, 1.5, 1.8], np.float32)[None], sc_)
+        return np.where(out[:, None], sc_, col).astype(np.float32)
+    return f
 
 # ---------------------------------------------------------------- tinsel hand + scarf helpers
 def tinsel_hand(S, base, tip, t, reach=1.0, wave=.18, fingers=True):
@@ -186,7 +287,7 @@ def _house(S, x, z, w, h, col, seed, t, lights=True, blink=True, door_col='#8a3a
             S.rs.ell(V(xx, h - .12, z + d / 2 + .08), V(.06, .06, .06), M(col, .3, 1.6 * on))
 
 def xmas_street(S, t=0.0, blink=True, win_otto=1.0, otto_glow=0.0, d26=0.0):
-    city_outside(S, t, z0=-26.0, wide=1.2)
+    village_outside(S, t)
     def row():
         _house(S, -9.5, -4.0, 5.0, 4.2, '#26325e', 3, t, blink=blink)       # Mrs. Pepper
         _house(S, -2.4, -4.0, 5.2, 4.6, '#2c2a58', 5, t, blink=blink, door_col='#2a5a8a')   # Otto
