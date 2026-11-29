@@ -19,25 +19,25 @@
   - YouTube → vidIQ (`vidiq_video_upload`, `draft_create`, `publish`), platformAccountId above.
   - TikTok → Windsor `create_video_post` on `clip2r6x` (vidIQ TikTok is taken by verybounce). Not tested yet: test with episode 1 and note the result here.
   - Windsor stays on dasilvapecharthur@gmail.com (trial plan); it does not know the YouTube channel yet (not needed).
-- Publish: every day at **01:00 Paris** (Arthur 29/11).
+- Publish: every day at **14:00 and 01:00 Paris** (Arthur 29/11).
 - Media file name in kx7-media: `c2_vAAAAMMJJ.mp4`
 - Daily reminder: send_later **17:30 Paris** (not created yet).
 - ElevenLabs: its own account (separate credits from compte 1), Creator plan reported active, ~131,000 credits/month, free for 3 months (student offer). Arthur allows using it for images at the start. Still 1 voice take per episode, budget in GUIDE. Keep vidIQ spending at zero credits: free actions only, no paid vidIQ plan (Arthur's wish).
 - Voice/Otto reference image: not reused (new series).
 
 ## DAILY PRODUCTION (compte 2) — follow exactly
-Arthur 29/11: ONE NEW VIDEO EVERY DAY, posted at **01:00 Paris** on TikTok + YouTube, fully automatic (he does not review before posting). Reply to him in very short French.
+Arthur 29/11: TWO NEW VIDEOS EVERY DAY: one posted at **14:00 Paris** (task starts 10:32) and one at **01:00 Paris** (task starts 20:33), on TikTok + YouTube, fully automatic (he does not review before posting). Reply to him in very short French.
 Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly faceted people (person.py), sets_c2.py, holo panels, word-by-word captions bottom (SUBS_Y .80, size 64, keywords yellow), Arthur's music assets/c2_music.mp3, title read by Ed with words slamming in one by one + BOOM.
 1. Setup: add_repo kx7-studio (push) + clone + `bash restore.sh`; add_repo kx7-media (push) + clone to /home/claude/kx7-media. `bash pipeline/c2_new_ep.sh NN` (NN = next episode number) -> /home/claude/c2eNN.
-2. Topic: take the first unchecked line of the TOPIC QUEUE below; research true facts (WebSearch, 2-4 searches); check the box when done.
+2. Topic: take the first unchecked line of the TOPIC QUEUE below and CLAIM IT IMMEDIATELY (check the box + add the date/slot, commit + push kx7-studio before anything else, so the other daily slot never takes the same topic); research true facts (WebSearch, 2-4 searches).
 3. Script: script.py TXT with [s01]..[s17] markers, ~220 words, English, funny, TRUE facts, structure like ep1 (hook -> people -> struggle -> twist/big moment -> ending + "What should we explain next? Tell me in the comments.").
 4. Voices (ElevenLabs, account_get_usage first, 1 take each, generations_count 1): title "[excited][shouting] HOW WAS X CREATED?!" voice dHd5gvgSOzSfduK4CvEg eleven_v4 -> title_raw.mp3 -> trim to title.wav (see BRIEF); narration voice fBD19tfE58bkETeiwUoC eleven_v4 -> raw.mp3; `python3 prep_voice.py 1.08`, `python3 align5.py`, then shift timing by the title length + 0.17 s exactly like ep1 (BRIEF.md) and measure TITLE_T word onsets of title.wav -> title_words.json + TITLE_T in cshots.py. Download ElevenLabs files with curl from the signed URL (works).
 5. Shots: rewrite cshots.py shot functions for the new story (reuse c2lib/person/sets_c2 helpers; new characters per episode = new CAST entries in person.py; ~50 sub-shots, camera always moving, panels/chips on keywords). Check with `RSCALE=.5 python3 peek.py t1 t2 ...` (true colours) — 1-2 peeks per shot max. Fix framing.
 6. Render: `nohup ./run_c2.sh &` (renders, gsfx_c2.py, finish_c2.sh -> /mnt/user-data/outputs/<name>.mp4; set OUT name + SUBS_KEYS in finish_c2.sh). ~75 min on 2 CPUs. KEEP THE SESSION ALIVE with foreground `sleep 590` loops until finish.log has ALLDONE (background jobs die when the turn ends). If segments are missing, re-run run_c2.sh (it resumes).
-7. Publish: copy MP4 to /home/claude/kx7-media/c2_vYYYYMMDD.mp4, commit, `git -c push.negotiate=true push`; vidiq_video_upload(url=https://raw.githubusercontent.com/dasilvapecharthur-bit/kx7-media/main/c2_vYYYYMMDD.mp4); vidiq_social_post_draft_create with publishAt YYYY-MM-DDT01:00:00+01:00:
+7. Publish: copy MP4 to /home/claude/kx7-media/c2_vYYYYMMDD.mp4, commit, `git -c push.negotiate=true push`; vidiq_video_upload(url=https://raw.githubusercontent.com/dasilvapecharthur-bit/kx7-media/main/c2_vYYYYMMDD.mp4); vidiq_social_post_draft_create with publishAt = the slot time (YYYY-MM-DDT14:00:00+01:00 for the midday slot, next day T01:00:00+01:00 for the night slot):
    - TikTok `_0009bvvMqisI9C5xulZpq2V_OYf09TfVpX3` ("origin story" = clip2r6x): PUBLIC_TO_EVERYONE, allowComment true, isAiGenerated false, musicUsageConfirmed true. SHORT caption (one line + 4 hashtags, Arthur 29/11: long captions = too long).
    - YouTube `UCqqJkP5K4augomO4VEZRyKQ` (abraca_edit): public, title "How Was X Created? <emoji> #shorts", short description + #shorts.
-   Arthur gave standing approval (29/11) for this daily 01:00 posting, then vidiq_social_post_publish; check vidiq_social_post_status.
+   Arthur gave standing approval (29/11) for these daily 14:00 and 01:00 postings, then vidiq_social_post_publish; check vidiq_social_post_status.
 8. Send Arthur the MP4 (SendUserFile) + 1 short line. Log the episode below. Commit + push kx7-studio.
 - vidIQ for compte 2 is now the account arpechsnkrs6@gmail.com (29/11), connected to TikTok "origin story" + YouTube abraca_edit. (Old vidIQ arpech50 holds verybounce: never use it.) Free plan: 3 YouTube uploads/day.
 - Budget per episode: ~1,400 ElevenLabs credits (voice + title). Music reused.
@@ -45,7 +45,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 ## TOPIC QUEUE (check when done)
 - [x] YouTube (ep1, 29/11)
 - [ ] Post-it notes (failed super glue)
-- [ ] LEGO (wooden toys, fire)
+- [x] LEGO (ep2, 29/11 14:00 slot)
 - [ ] Coca-Cola (pharmacist's medicine)
 - [ ] The microwave oven (melted chocolate bar)
 - [ ] Play-Doh (wallpaper cleaner)
