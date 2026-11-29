@@ -14,4 +14,6 @@ ffmpeg -v error -y -i voice.mp3 -stream_loop -1 -i $M -i sfx.wav -filter_complex
 [2:a]aresample=48000,atrim=0:$D,volume=0.5[fx];\
 [v][md][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.84,volume=-1.2dB[out]" -map "[out]" -c:a aac -b:a 192k mix.m4a
 ffmpeg -v error -y -i cap.mp4 -i mix.m4a -map 0:v -map 1:a -c:v copy -c:a copy -shortest -movflags +faststart $OUT
+# HQ copy for YouTube (Arthur 29/11: 720p looked bad after YouTube compression) -> 1440x2560, max 7 Mbps (< 100 MB for GitHub)
+ffmpeg -v error -y -i $OUT -vf "scale=1440:2560:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" -c:v libx264 -preset slow -crf 18 -maxrate 7M -bufsize 14M -profile:v high -pix_fmt yuv420p -r 30 -movflags +faststart -c:a aac -b:a 256k -ar 48000 ${OUT%.mp4}_hq.mp4
 echo FINAL READY $OUT
