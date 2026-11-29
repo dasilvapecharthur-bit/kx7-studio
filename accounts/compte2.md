@@ -45,23 +45,54 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 ## Episode log (cont.)
 - Ep2 "How was LEGO created?" (29/11, 14:00 slot): sources eps/c2_ep02_lego (lego_sets.py = workshop, village, factory, shop, warehouse, brick city, fire FX; new CAST ole/godtfred/karl/godtfred_adult/shop/kristine/worker in person.py). Media kx7-media/c2_v20261129b.mp4. Scheduled 14:00 TikTok + YouTube.
 
-## TOPIC QUEUE (check when done)
-- [x] YouTube (ep1, 29/11)
-- [ ] Post-it notes (failed super glue)
-- [x] LEGO (ep2, 29/11 14:00 slot)
-- [ ] Coca-Cola (pharmacist's medicine)
-- [ ] The microwave oven (melted chocolate bar)
-- [ ] Play-Doh (wallpaper cleaner)
-- [ ] Super Glue (accident twice)
-- [ ] Velcro (dog + burrs)
-- [ ] The Popsicle (11-year-old left soda outside)
-- [ ] Bubble Wrap (failed wallpaper)
-- [ ] Potato chips (angry customer)
-- [ ] The Slinky (navy spring falls)
-- [ ] Instagram (Burbn check-in app)
-- [ ] Nintendo (playing cards 1889)
-- [ ] The chocolate chip cookie
-- [ ] Monopoly (The Landlord's Game)
+## TOPIC QUEUE (check when done) — Arthur's list (29/11). One topic per episode, in this order. Title/caption always "How Was X Created?". Arthur is NOT keen on Post-it: never do it.
+- [x] YouTube (ep1, 29/11 01:00)
+- [x] LEGO (ep2, 29/11 14:00)
+- [ ] Coca-Cola (a pharmacist's headache tonic -> world's best-known drink; New Coke 1985 near-disaster)
+- [ ] McDonald's (the brothers' Speedee system 1948, Ray Kroc)
+- [ ] Nutella (WWII cocoa shortage, Pietro Ferrero's 'Giandujot' paste)
+- [ ] Red Bull (Thai Krating Daeng + Dietrich Mateschitz)
+- [ ] Potato chips (George Crum legend, Saratoga)
+- [ ] Chocolate (Aztec drink for kings -> chocolate bar for everyone)
+- [ ] Pepsi (Brad's Drink, the Pepsi Challenge vs Coca-Cola)
+- [ ] Ferrero (Rocher, Kinder, family empire)
+- [ ] Starbucks (3 friends selling beans in Seattle -> Howard Schultz)
+- [ ] Chewing gum (spruce resin, chicle, Wrigley's free gum giveaway)
+- [ ] Ketchup (Chinese fish sauce 'ke-tsiap' -> Heinz)
+- [ ] Magnum ice cream (1989 Belgium)
+- [ ] Sushi (fermented fish preservation -> Edo fast food -> world)
+- [ ] Pizza (Naples street food -> Queen Margherita -> world)
+- [ ] Instant noodles (Momofuku Ando, 1958, backyard shed)
+- [ ] Oreo (1912, copied Hydrox, best-selling cookie)
+- [ ] Haribo (Hans Riegel, one sack of sugar, a copper kettle, the dancing bear)
+- [ ] Fanta (born in Nazi-era Germany when Coca-Cola syrup was cut off — tell it factually)
+- [ ] Soda / fizzy drinks (Joseph Priestley carbonated water)
+- [ ] Breakfast cereal (Kellogg brothers' sanatorium accident)
+- [ ] Popcorn at the movies (Depression, cinemas banned it first)
+- [ ] Kinder chocolate / Kinder Surprise
+- [ ] Bottled water market
+- [ ] Frozen pizza (Rose Totino)
+- [ ] Hamburger
+- [ ] Champagne (a 'mistake' wine that exploded bottles)
+- [ ] Energy drinks
+- [ ] Barbie (Ruth Handler, Bild Lilli)
+- [ ] Pokémon (Satoshi Tajiri, bug collecting)
+- [ ] Minecraft (Notch, made in 6 days, sold for $2.5B)
+- [ ] Disney (Oswald stolen -> Mickey on a train)
+- [ ] Netflix (DVD by mail, $40 late fee, Blockbuster laughed)
+- [ ] TikTok (Musical.ly + Douyin)
+- [ ] Apple iPhone
+- [ ] Amazon (garage bookstore, 'Relentless.com')
+- [ ] Sneakers / sneaker collecting
+- [ ] Jeans (Levi Strauss + Jacob Davis rivets)
+- [ ] Perfume luxury (Chanel No.5)
+- [ ] Tattoos going mainstream
+- [ ] Video games bigger than movies
+- [ ] Pokémon cards fortunes
+- [ ] Beanie Babies millionaires
+- [ ] Vending machines (Hero of Alexandria holy water machine)
+- [ ] Shopping malls
+- [ ] Logos as powerful as brands
 
 ## Still open
 1. Final series name (check YouTube/TikTok availability by hand: search the name in the Channels tab).
