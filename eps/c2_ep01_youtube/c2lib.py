@@ -39,31 +39,55 @@ def _shade(h, k):
     return '#%02x%02x%02x' % tuple(int(x * 255) for x in c)
 
 # ------------------------------------------------------------------ poses
-REST = dict(armL=(0.0, .1, .15), armR=(0.0, .1, .15), legL=(0., 0.), legR=(0., 0.), head=(0., 0., 0.), torso=(0., 0.), bob=0.)
+REST = dict(armL=(0.04, .15, .28), armR=(0.04, .15, .28), legL=(0., 0.), legR=(0., 0.), head=(0., 0., 0.), torso=(0., 0.), bob=0.)
+# v2 optional keys (person.py): neutral values used when mixing / adding poses
+REST2 = dict(handL='relax', handR='relax', wristL=(0., 0.), wristR=(0., 0.), shrug=0., twist=0., squash=0., lean=(0., 0.),
+             footL=(0., 0.), footR=(0., 0.), hair=(0., 0.), grip=0.)
+def _rv(key): return REST.get(key, REST2.get(key))
+def _hp(v):
+    from person import hand_params
+    return hand_params(v)
 def pz(**k):
     d = dict(REST); d.update(k); return d
 def pmix(a, b, k):
     o = {}
     for key in set(a) | set(b):
-        x = a.get(key, REST.get(key)); y = b.get(key, REST.get(key))
-        if isinstance(x, tuple): o[key] = tuple(lerp(p, q, k) for p, q in zip(x, y))
+        x = a.get(key, _rv(key)); y = b.get(key, _rv(key))
+        if x is None or y is None: o[key] = y if x is None else x; continue
+        if key in ('handL', 'handR'):
+            if isinstance(x, str) and x == y: o[key] = x; continue
+            x = _hp(x); y = _hp(y)
+        if isinstance(x, tuple) or isinstance(y, tuple):
+            if not isinstance(x, tuple): x = (x, x)
+            if not isinstance(y, tuple): y = (y, y)
+            o[key] = tuple(lerp(p, q, k) for p, q in zip(x, y))
         else: o[key] = lerp(x, y, k)
     return o
 def padd(a, b):
     o = dict(a)
     for key, v in b.items():
-        x = o.get(key, REST.get(key))
-        o[key] = tuple(p + q for p, q in zip(x, v)) if isinstance(v, tuple) else x + v
+        x = o.get(key, _rv(key))
+        if isinstance(v, str) or isinstance(x, str) or x is None: o[key] = v; continue
+        if isinstance(v, tuple) or isinstance(x, tuple):
+            if not isinstance(x, tuple): x = (x, x)
+            if not isinstance(v, tuple): v = (v, v)
+            o[key] = tuple(p + q for p, q in zip(x, v))
+        else: o[key] = x + v
     return o
 def idle(t, ph=0.0, amp=1.0):
     s = math.sin(t * 1.7 + ph); s2 = math.sin(t * .9 + ph * 2)
     return dict(bob=.012 * s * amp, torso=(.015 * s2 * amp, .012 * s * amp), head=(.03 * s2 * amp, .06 * math.sin(t * .6 + ph) * amp, .02 * s * amp),
-                armL=(.03 * s * amp, .02 * s2 * amp, .03 * s * amp), armR=(.03 * s2 * amp, .02 * s * amp, .03 * s2 * amp))
+                armL=(.03 * s * amp, .02 * s2 * amp, .03 * s * amp), armR=(.03 * s2 * amp, .02 * s * amp, .03 * s2 * amp),
+                shrug=.035 * s * amp, twist=.03 * math.sin(t * .7 + ph) * amp,
+                hair=(-.025 * math.cos(t * .6 + ph) * amp, -.015 * math.cos(t * .9 + ph * 2) * amp))
 def walkp(t, sp=1.0, amp=.5):
     p = t * 7.5 * sp
-    s = math.sin(p)
+    s = math.sin(p); c = math.cos(p)
     return dict(legL=(amp * s, max(0, -math.sin(p - .6)) * .7), legR=(-amp * s, max(0, math.sin(p - .6)) * .7),
-                armL=(-amp * .8 * s, .1, .3), armR=(amp * .8 * s, .1, .3), bob=abs(math.cos(p)) * .06 - .03, torso=(.06, .03 * s), head=(-.03, 0, .02 * s))
+                armL=(-amp * .8 * s, .12, .35 + .15 * max(0, -s)), armR=(amp * .8 * s, .12, .35 + .15 * max(0, s)),
+                bob=abs(c) * .06 - .03, torso=(.07, .03 * s), head=(-.03, -.05 * s, .02 * s), twist=-.12 * s * amp / .5,
+                footL=(.25 * max(0, -s), .35 * max(0, s)), footR=(.25 * max(0, s), .35 * max(0, -s)),
+                shrug=.04 * abs(c), hair=(.03 * s, -.05 * abs(c) + .02), lean=(.05 * amp, 0))
 def keyp(t, keys, f=3.0, z=.45):
     """springy keyed poses: keys [(t, pose)]; spring between targets"""
     from motionlib import spring
@@ -74,23 +98,92 @@ def keyp(t, keys, f=3.0, z=.45):
             k = spring(t - tk, f, z)
             cur = pmix(cur, pk, k) if k < 1.6 else pk
     return cur
-TALK = pz(armR=(.9, .25, 1.1), armL=(.2, .15, .3))
-SHRUG = pz(armL=(.5, .9, 1.4), armR=(.5, .9, 1.4), head=(0, 0, .12))
-POINT = pz(armR=(1.5, .05, .05))
-CHEER = pz(armL=(2.7, .3, .2), armR=(2.7, .3, .2), head=(-.25, 0, 0))
-FACEPALM = pz(armR=(1.7, -.25, 2.2), head=(.35, 0, 0), torso=(.12, 0))
-SHOCK = pz(armL=(1.0, .6, 1.6), armR=(1.0, .6, 1.6), head=(-.12, 0, 0), torso=(-.08, 0))
-SLUMP = pz(armL=(-.05, .02, .1), armR=(-.05, .02, .1), head=(.22, 0, 0), torso=(.15, 0))
-TYPE = pz(armL=(1.2, .05, .9), armR=(1.2, .05, .9), head=(.25, 0, 0), torso=(.12, 0))
-FILM = pz(armL=(1.45, .25, 1.6), armR=(1.45, -.05, 1.35), head=(.0, 0, 0))
-HOLD_UP = pz(armL=(2.2, .35, .9), armR=(2.2, .35, .9), head=(-.15, 0, 0))
-THINK = pz(armR=(1.3, -.2, 2.3), armL=(.7, .2, 1.6), head=(-.1, .2, .1))
-WAVE = pz(armR=(2.6, .5, .5))
-def wave(t): p = dict(WAVE); p['armR'] = (2.6, .5 + .35 * math.sin(t * 12), .5 + .3 * math.sin(t * 12)); return p
+# poses v2: same names, bigger silhouettes, asymmetry, a line of action, hands + shoulders + twist
+TALK = pz(armR=(.95, .3, 1.2), armL=(.25, .18, .45), handR='open', wristR=(-.3, .3), torso=(.04, .05), twist=.12, head=(-.04, -.08, .06), shrug=(0., .15))
+SHRUG = pz(armL=(.45, 1.0, 1.5), armR=(.45, 1.0, 1.5), handL='open', handR='open', wristL=(-.5, 0.), wristR=(-.5, 0.), head=(0, 0, .18), shrug=1.0, torso=(-.04, .06), lean=(-.03, 0.))
+POINT = pz(armR=(1.55, .08, .05), handR='point', armL=(.15, .2, .5), twist=-.28, torso=(.06, 0), lean=(.06, 0.), head=(-.05, -.12, 0), legR=(.15, .1), legL=(-.1, 0.))
+CHEER = pz(armL=(2.8, .4, .25), armR=(2.8, .4, .25), handL='fist', handR='fist', head=(-.3, 0, 0), torso=(-.1, 0), squash=-.06, shrug=.6)
+FACEPALM = pz(armR=(1.7, -.25, 2.2), handR='open', wristR=(.3, 0.), head=(.4, 0, .1), torso=(.18, .05), shrug=(.2, .5), armL=(.1, .15, .5))
+SHOCK = pz(armL=(1.05, .7, 1.6), armR=(1.05, .7, 1.6), handL='open', handR='open', head=(-.15, 0, 0), torso=(-.12, 0), shrug=.9, lean=(-.08, 0.), squash=-.04)
+SLUMP = pz(armL=(-.05, .02, .1), armR=(-.05, .02, .1), head=(.3, 0, .05), torso=(.22, 0), shrug=-.5, squash=.03)
+TYPE = pz(armL=(1.2, .05, .9), armR=(1.2, .05, .9), head=(.25, 0, 0), torso=(.12, 0), handL='flat', handR='flat', wristL=(.3, 0.), wristR=(.3, 0.), shrug=.2)
+FILM = pz(armL=(1.45, .25, 1.6), armR=(1.45, -.05, 1.35), head=(.0, 0, 0), handL='grab', handR='grab', twist=-.08, shrug=.25)
+HOLD_UP = pz(armL=(2.2, .35, .9), armR=(2.2, .35, .9), head=(-.2, 0, 0), handL='open', handR='open', wristL=(-.4, 0.), wristR=(-.4, 0.), shrug=.35, torso=(-.06, 0), squash=-.03)
+THINK = pz(armR=(1.3, -.2, 2.3), armL=(.7, .2, 1.6), head=(-.1, .2, .12), handR='fist', handL='relax', twist=.1, torso=(0, .06), shrug=(0., .2))
+WAVE = pz(armR=(2.6, .5, .5), handR='open', head=(0, 0, .1), shrug=(0., .3), torso=(0, -.06))
+THUMBS = pz(armR=(1.15, .25, 1.35), handR='thumbs', wristR=(0., -.3), head=(-.05, 0, .1), twist=.12, shrug=(0., .2))
+FISTPUMP = pz(armR=(1.9, .2, 2.2), handR='fist', armL=(.2, .2, .4), handL='fist', torso=(.08, -.08), twist=.2, squash=.05, legR=(.25, .45), head=(.08, 0, -.1))
+ARMS_CROSSED = pz(armL=(.9, -.35, 1.9), armR=(.95, -.35, 1.85), handL='relax', handR='relax', head=(-.08, 0, .06), shrug=.15, lean=(-.04, 0.))
+HANDS_HIPS = pz(armL=(.15, .85, 1.7), armR=(.15, .85, 1.7), handL='fist', handR='fist', wristL=(.6, 0.), wristR=(.6, 0.), head=(-.1, 0, .05), lean=(-.04, 0.))
+SCARED = pz(armL=(1.2, .3, 2.2), armR=(1.2, .3, 2.2), handL='open', handR='open', shrug=1.0, head=(.12, 0, 0), torso=(.1, 0), squash=.06, lean=(-.12, 0.), legL=(.1, .3), legR=(.1, .3))
+def wave(t):
+    p = dict(WAVE); s = math.sin(t * 12)
+    p['armR'] = (2.6, .5 + .35 * s, .5 + .3 * s); p['wristR'] = (0., .3 * math.sin(t * 12 - .8)); p['hair'] = (.02 * s, 0.); return p
 def talkp(t, ph=0.0):
     s = math.sin(t * 5 + ph); s2 = math.sin(t * 3.1 + ph)
-    p = dict(TALK); p['armR'] = (.8 + .25 * s, .25 + .1 * s2, 1.1 + .3 * s); p['head'] = (.05 * s2, .08 * s, .04 * s); return p
+    p = dict(TALK); p['armR'] = (.8 + .25 * s, .25 + .1 * s2, 1.1 + .3 * s); p['head'] = (.05 * s2, .08 * s, .04 * s)
+    p['wristR'] = (-.3 + .25 * math.sin(t * 5 + ph - .7), .3); p['twist'] = .12 + .06 * s2; p['shrug'] = (0., .12 + .1 * max(0, s))
+    p['hair'] = (.03 * s, .02 * s2); return p
 
+# ---- secondary motion helpers (v2)
+def bounce(t, f=2.0, amp=1.0, ph=0.0):
+    """happy hop / dance bounce: dict(bob, squash, legs) -> padd() onto a pose"""
+    h = abs(math.sin(math.pi * f * t + ph))
+    land = (1 - h) ** 4
+    return dict(bob=.14 * h * amp, squash=(.1 * land - .05 * h) * amp, legL=(0., .35 * land * amp), legR=(0., .35 * land * amp),
+                hair=(0., -.06 * math.cos(math.pi * f * t + ph) * amp), shrug=.2 * h * amp)
+def jump(t, t0, dur=.7, h=.7):
+    """anticipation crouch (t0-.2..t0) -> stretch in the air -> squash on landing (t0+dur) -> settle. padd() it."""
+    u = t - t0
+    if u < -.2 or u > dur + .35: return {}
+    if u < 0:
+        k = ease((u + .2) / .2)
+        return dict(bob=-.18 * k, squash=.14 * k, legL=(-.35 * k, .7 * k), legR=(-.35 * k, .7 * k), torso=(.18 * k, 0), shrug=-.3 * k, armL=(-.4 * k, .1, .3), armR=(-.4 * k, .1, .3))
+    if u < dur:
+        x = u / dur; y = 4 * x * (1 - x)
+        st = max(0., 1 - x * 2.5)
+        return dict(bob=h * y, squash=-.12 * st + .02 * (1 - st), legL=(.2 * y, .5 * y), legR=(-.1 * y, .8 * y), footL=(.5 * y, 0.), footR=(.5 * y, 0.),
+                    armL=(2.2 * st + .5, .4, .3), armR=(2.2 * st + .5, .4, .3), hair=(0., -.08 * (1 - y)), shrug=.6 * st)
+    k = spring(u - dur, 3.0, .35) if True else 1
+    w = 1 - min(1., k)
+    lnd = math.exp(-(u - dur) * 9)
+    return dict(bob=-.16 * lnd, squash=.16 * lnd, legL=(-.3 * lnd, .6 * lnd), legR=(-.3 * lnd, .6 * lnd), torso=(.15 * lnd, 0), hair=(0., .08 * lnd))
+def spring(dt, f=2.6, z=.38):
+    if dt <= 0: return 0.0
+    from motionlib import spring as _sp
+    return _sp(dt, f, z)
+def gesta(t, keys, f=2.8, z=.4, ant=.25, d=.16):
+    """like gest() but with ANTICIPATION: before each key the pose moves the other way (ant) for d seconds,
+    then springs (overshoot + settle). keys [(t, pose)]"""
+    cur = keys[0][1]
+    for tk, pk in keys[1:]:
+        if t >= tk:
+            cur = pmix(cur, pk, spring(t - tk, f, z))
+        elif t >= tk - d:
+            cur = pmix(cur, pk, -ant * math.sin(math.pi * .5 * (t - tk + d) / d))
+            break
+        else: break
+    return cur
+def follow(fn, t, lag=.07, k=1.0):
+    """overlap / follow-through: pose fn(t) whose forearms, wrists and hair trail behind the motion of fn.
+    fn: callable t -> pose (e.g. lambda u: gest(u, keys))"""
+    p = dict(fn(t)); q = fn(t - lag); q2 = fn(t - 2 * lag)
+    for a, w in (('armL', 'wristL'), ('armR', 'wristR')):
+        if a in p and a in q:
+            x, y = p[a], q[a]
+            p[a] = (x[0], x[1], x[2] + (y[2] - x[2]) * .6 * k + (y[0] - x[0]) * .25 * k)
+            wp = p.get(w, (0., 0.)); vel = (q2[a][0] - x[0]) if a in q2 else 0.
+            p[w] = (wp[0] + .5 * k * vel, wp[1])
+    hp = p.get('head', (0, 0, 0)); hq = q.get('head', (0, 0, 0)); tq = q.get('torso', (0, 0)); tp_ = p.get('torso', (0, 0))
+    bq = q.get('bob', 0.); bp = p.get('bob', 0.)
+    hr = p.get('hair', (0., 0.))
+    p['hair'] = (hr[0] + k * (2.0 * (hq[1] - hp[1]) + 1.5 * (hq[2] - hp[2]) + 1.0 * (tq[1] - tp_[1])),
+                 hr[1] + k * (1.2 * (hq[0] - hp[0]) + 2.5 * (bp - bq)))
+    return p
+def look_at(src, dst):
+    """head yaw/pitch to look from src (head pos) to dst (world point) for a character facing +z with yaw 0"""
+    dx, dy, dz = dst[0] - src[0], dst[1] - src[1], dst[2] - src[2]
+    return (-math.atan2(dy, math.hypot(dx, dz)) * .8, math.atan2(dx, dz) * .8, 0.)
 # ------------------------------------------------------------------ sets
 NIGHT = dict(sky=('#070b22', '#1a2558'), sun=(-.62, .5, .6), sun_col='#ffd2a8', amb_col='#5a6ab8', fog=0.0, fogc='#0a1030')
 def night_scene(cam, env=None, roll=0.0, shake=0.0, lt=0.0):
