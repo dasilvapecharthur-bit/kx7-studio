@@ -97,7 +97,6 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [ ] Perfume luxury (Chanel No.5)
 - [ ] Tattoos going mainstream
 - [ ] Video games bigger than movies
-- [ ] Pokémon cards fortunes
 - [ ] Beanie Babies millionaires
 - [ ] Vending machines (Hero of Alexandria holy water machine)
 - [ ] Shopping malls
