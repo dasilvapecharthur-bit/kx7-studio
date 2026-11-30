@@ -14,6 +14,7 @@ import c2lib as CL
 import r3, cvx
 import sets_c2 as SX
 import sets_v3 as V3
+import sets_v4 as V4R
 from sets_c2 import box, tbox, timg, nc, mat, _hash, _sign_img, tx_brick, tx_stripes, _shade, F_BLACK
 from sets_v3 import _cyl, pendant, pine, crate, power_pole
 import numpy as np
@@ -276,7 +277,7 @@ def lake_ext(S, t=0.0, crowd=0, sign="MOON'S LAKE HOUSE"):
     def house():
         box(S, O + V(0, 2.4, 0), V(5.2, 2.4, 2.2), '#ece6d8', .05)
         box(S, O + V(0, 6.2, 0), V(5.2, 1.4, 2.2), '#e4ded0', .05)
-        for sx in (-1, 1): box(S, O + V(sx * 2.7, 8.4, 0), V(2.9, .14, 2.6), '#3a5a4a', .1, R=Rz(-sx * .55))
+        V4R.gable_roof(S, tuple(O + V(0, 7.6, 0)), 5.2, 2.2, 2.4, '#3a5a4a', '#e4ded0')
         box(S, O + V(0, 4.9, 2.9), V(5.5, .1, .8), '#5a4a3a', .1)                       # veranda roof
         for k in range(8): S.rs.cap(O + V(-5.0 + k * 1.43, 0, 3.55), O + V(-5.0 + k * 1.43, 4.85, 3.55), .09, M('#f4f0e6', .2))
         box(S, O + V(0, .35, 2.9), V(5.5, .35, .8), '#6a5a4a', .1)

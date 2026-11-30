@@ -181,3 +181,5 @@ All files are in the template `eps/c2_ep01_youtube/` (so `c2_new_ep.sh` copies t
 4. **Light v4** is automatic (`light3.V4`: +26 % saturation, +30 % contrast, deeper ambient shadows, stronger AO contact shadows, stronger rim). `LIGHT4=0` = v3 look.
 5. **Announcer louder / hype**: run `python3 c2_audio.py "HOW WAS X CREATED"` instead of the manual step 4: it does prep_voice + align5 + title trim + TITLE FX (hard compression, presence + bass boost, drive, short stadium echo, loudnorm -13 LUFS vs narration -19) + concat + timing shift + title_words.json (check the onsets on a peek; fix by hand if a word slams early/late). Prompt for the announcer: `[shouting][very excited][hyped] HOW WAS X CREATED?!` (eleven_v4, voice dHd5gvgSOzSfduK4CvEg, 1 take).
 6. Budget: interactions cost ~0 (IK cached); v4 sets ~+10–20 % render time. Keep RSCALE 1.0; if a run is late, drop to RSCALE .85 rather than skipping the slot.
+
+7. **OURS QC (01/12):** every episode passes the OURS inspector (OURS.md, pipeline/qc_ours.py: automatic geometry check + frame sheets) before and after the render. Sets: roofs are closed gables (`sets_v4.gable_roof`), never two loose slabs.

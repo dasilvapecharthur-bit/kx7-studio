@@ -56,7 +56,7 @@ def detect_look(L):
 
 # v4 (Arthur 30/11 night: "mieux faire les ombres, plus de couleurs et plus de vivacité"): applied on top of every look.
 # LIGHT4=0 in the environment brings back the v3 values.
-V4 = dict(sat=1.26, con=1.3, amb=.8, key=1.08, wrap=.6, ao=1.8, rim=1.2)
+V4 = dict(sat=1.26, con=1.3, amb=.74, key=.95, wrap=.6, ao=1.8, rim=1.2)
 def _v4(r):
     if os.environ.get('LIGHT4', '1') == '0': return r
     r = dict(r)

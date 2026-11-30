@@ -343,8 +343,7 @@ def alpine(S, t=0.0, chalet=True, snow_trees=False):
         def ch():
             box(S, O + V(0, 1.6, 0), V(3.0, 1.6, 2.4), '#e8e0d0', .05)
             box(S, O + V(0, 3.9, 0), V(3.0, .7, 2.4), '#8a5430', .05)
-            for sx in (-1, 1):
-                box(S, O + V(sx * 1.7, 5.0, 0), V(1.9, .12, 2.8), '#5a3a22', .1, R=Rz(-sx * .62))
+            import sets_v4 as _V4; _V4.gable_roof(S, tuple(O + V(0, 4.6, 0)), 3.0, 2.4, 1.9, '#5a3a22', '#8a5430')
             box(S, O + V(0, 3.2, 2.5), V(2.8, .08, .35), '#6a4428', .2)                       # balcony
             for k in range(9): box(S, O + V(-2.6 + k * .65, 3.55, 2.8), V(.05, .3, .04), '#6a4428', .1)
             for k in range(6): box(S, O + V(-2.5 + k, 3.62, 2.75), V(.18, .12, .1), ('#e8322f', '#ff8ac0')[k % 2], .2)

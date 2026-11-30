@@ -87,6 +87,7 @@ def handshake(a, b, c, t, d=1.25, yaw=0.0):
     Pa = pz(handR='grab', armL=(.15, .2, .4), head=(-.05, 0, 0), twist=.1, lean=(.05, 0.))
     Pb = pz(handR='grab', armL=(.15, .2, .4), head=(-.05, 0, 0), twist=.1, lean=(.05, 0.))
     Pa = reach(a, tuple(pa), ya, Pa, 'r', meet); Pb = reach(b, tuple(pb), yb, Pb, 'r', meet + V(0, .03, 0))
+    Pa['_ia'] = 1.0; Pb['_ia'] = 1.0
     return [(a, tuple(pa), ya, Pa), (b, tuple(pb), yb, Pb)]
 def hug(a, b, c, t, yaw=0.0, d=.8):
     R = Ry(yaw); C = np.asarray(c, np.float32)
@@ -95,6 +96,7 @@ def hug(a, b, c, t, yaw=0.0, d=.8):
     ya = yaw + PI / 2 - .25; yb = yaw - PI / 2 + .25
     Pa = pz(armL=(1.35, .55, 1.5), armR=(1.6, .35, 1.7), handL='open', handR='open', head=(.05, -.55, .15), torso=(.05, sway), lean=(.08, 0.), shrug=.3)
     Pb = pz(armL=(1.6, .35, 1.7), armR=(1.35, .55, 1.5), handL='open', handR='open', head=(.05, .55, -.15), torso=(.05, -sway), lean=(.08, 0.), shrug=.3)
+    Pa['_ia'] = 1.0; Pb['_ia'] = 1.0
     return [(a, tuple(pa), ya, Pa), (b, tuple(pb), yb, Pb)]
 def high_five(a, b, c, t, t0=.4, yaw=0.0, d=1.2):
     R = Ry(yaw); C = np.asarray(c, np.float32)
@@ -106,6 +108,7 @@ def high_five(a, b, c, t, t0=.4, yaw=0.0, d=1.2):
     Pb = dict(Pa)
     Pa = pmix(Pa, reach(a, tuple(pa), ya, Pa, 'r', top), k) if k > 0 else Pa
     Pb = pmix(Pb, reach(b, tuple(pb), yb, Pb, 'r', top), k) if k > 0 else Pb
+    Pa['_ia'] = 1.0; Pb['_ia'] = 1.0
     return [(a, tuple(pa), ya, Pa), (b, tuple(pb), yb, Pb)]
 def high_five_flash(img, t, t0):
     """white burst at contact (2D, call after render)"""
@@ -118,6 +121,7 @@ def piggyback(carrier, rider, c, t, yaw=0.0):
     pr = C + R @ V(.38, 0, -.5)
     Pr = pz(legL=(-1.25, 1.35), legR=(-1.25, 1.35), armL=(1.25, -.2, 1.3), armR=(2.7 + .2 * math.sin(t * 9), .4, .4), handR='fist', handL='grab',
             torso=(.2, .06 * math.sin(t * 5)), head=(-.25, 0, .1), bob=.6 + bob, lean=(.1, 0.))
+    Pc['_ia'] = 1.0; Pr['_ia'] = 1.0
     return [(carrier, tuple(C), yaw, Pc), (rider, tuple(pr), yaw, Pr)]
 def shoulders(names, c, t, yaw=0.0, gap=1.0):
     """arms over each other's shoulders (IK onto the neighbour's far shoulder), swaying in rhythm"""
@@ -128,14 +132,14 @@ def shoulders(names, c, t, yaw=0.0, gap=1.0):
         P = pz(torso=(0, sw), lean=(0., sw * .6), head=(-.1, 0, -sw), handL='open', handR='open', armL=(2.6, .45, .4), armR=(2.6, .45, .4))
         if i < n - 1: P = reach(nm, tuple(ps[i]), yaw, P, 'r', ps[i + 1] + R @ V(.35, 2.38, -.12))
         if i > 0: P = reach(nm, tuple(ps[i]), yaw, P, 'l', ps[i - 1] + R @ V(-.35, 2.38, -.12))
-        res.append((nm, tuple(ps[i]), yaw, P))
+        P['_ia'] = 1.0; res.append((nm, tuple(ps[i]), yaw, P))
     return res
 def group_jump(names, c, t, t0, yaw=0.0, gap=1.15, h=1.0):
     n = len(names); C = np.asarray(c, np.float32); R = Ry(yaw); res = []
     for i, nm in enumerate(names):
         p = C + R @ V((i - (n - 1) / 2) * gap, 0, .2 * (i % 2))
         P = padd(pmix(REST, CHEER, ease(cl((t - t0 + .2) / .25))), jump(t, t0 + .06 * i, .75, h))
-        res.append((nm, tuple(p), yaw + (-.15 + .3 * i / max(1, n - 1)), P))
+        P['_ia'] = 1.0; res.append((nm, tuple(p), yaw + (-.15 + .3 * i / max(1, n - 1)), P))
     return res
 
 # ------------------------------------------------------------------ single-person emotional poses

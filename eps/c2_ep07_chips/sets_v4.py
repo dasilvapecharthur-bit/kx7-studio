@@ -76,6 +76,15 @@ def window_wall(S, z, openings, x0=-8.0, x1=8.0, h=9.0, col='#6a5a4a', tex=None,
                         box(S, (cx + sx * (w + .15 + j * .1), cy + .2, z + th + .25), (.07, hh + .3, .05), _shade(curtains, .85 + .1 * j), .05, R=Ry(.3 * j * sx))
                 box(S, (cx, cy + hh + .45, z + th + .25), (w + .5, .04, .04), '#3a3a40', .5)
     nc(S, wall)
+def gable_roof(S, c, w, d, h, col='#5a3a2e', wall='#e8dcc8', over=.35, th=.14):
+    """closed gable roof: two roof slabs that MEET at the ridge + filled triangular gable ends (no open/unfinished roof).
+    c = centre of the roof base (top of the walls), w = half width (x), d = half depth (z), h = ridge height above c."""
+    import cvx as _cv
+    cx, cy, cz = c
+    S.rs.cvx(V(cx, cy, cz), _cv.hull([(sx * w, 0, sz * d) for sx in (-1, 1) for sz in (-1, 1)] + [(0, h, sz * d) for sz in (-1, 1)]), M(wall, .05))
+    for sx in (-1, 1):
+        S.rs.cvx(V(cx, cy, cz), _cv.hull([(sx * (w + over), -over * h / w, sz * (d + over)) for sz in (-1, 1)] + [(0, h, sz * (d + over)) for sz in (-1, 1)] +
+                                          [(sx * (w + over), -over * h / w + th, sz * (d + over)) for sz in (-1, 1)] + [(0, h + th, sz * (d + over)) for sz in (-1, 1)]), M(col, .08))
 def tree_round(S, x, z, h=5.0, seed=1, col='#3f8a4a'):
     rng = random.Random(seed); O = V(x, 0, z)
     box(S, O + V(0, h * .25, 0), V(.16, h * .25, .16), '#6a4a2e', .1)
@@ -127,7 +136,7 @@ def outside_suburb(S, z0=-8.0, t=0.0, night=False):
             x = -14 + k * 7; z = z0 - 7.0 - (k % 2) * 1.5
             col = ('#e8dcc8', '#c8d8e0', '#e8c8a8', '#d8e4d0', '#f0e0d8')[k]
             box(S, (x, 2.0, z), (2.8, 2.0, 2.2), col, .05)
-            for sx in (-1, 1): box(S, (x + sx * 1.6, 4.6, z), (1.85, .1, 2.6), '#5a3a2e', .1, R=Rz(-sx * .6))
+            gable_roof(S, (x, 4.0, z), 2.8, 2.2, 1.9, '#5a3a2e', col)
             for wx in (-1.6, 1.6): box(S, (x + wx, 2.2, z + 2.22), (.45, .5, .03), '#ffe2a0' if night else '#8ab4d8', .5, em=.9 if night else .15)
             box(S, (x, 1.1, z + 2.22), (.45, 1.1, .03), '#6a3a2a', .2)
             for j in range(6): box(S, (x - 2.5 + j, .45, z + 3.6), (.05, .45, .04), '#f4f4f0', .1)

@@ -33,7 +33,7 @@ This vault/repo is Arthur's video studio. Any Claude account that reads this fil
 - Style = **3D engine animation** (eps/ep11_full, eps/ep12_3d). Never AI-image slideshows, never Ken Burns, never fusion/simulation videos.
 - Arthur sees every video before noon (send it with SendUserFile + description to copy).
 - ElevenLabs: 1 voice take per episode, no retries. Respect the budget in GUIDE.
-- Keep Claude usage low: no extra agents, 1 contact sheet, short answers.
+- Keep Claude usage low: short answers. Agents: only OURS (motion & objects QC, see OURS.md, compte 2 mandatory since 01/12).
 - After any change to the method, update these files and `git push` (Arthur's Obsidian syncs this repo every 10 min).
 - Two accounts must **never post the same video** (YouTube flags repeated content). Each account has its own series and stories.
 
