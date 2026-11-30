@@ -60,7 +60,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [x] McDonald's (ep4, 30/11 01:00) (the brothers' Speedee system 1948, Ray Kroc)
 - [x] Nutella (ep5, 30/11 14:00) (WWII cocoa shortage, Pietro Ferrero's 'Giandujot' paste)
 - [x] Red Bull (ep6, 30/11 21:00, made in chat) (Thai Krating Daeng + Dietrich Mateschitz)
-- [ ] Potato chips (George Crum legend, Saratoga)
+- [x] Potato chips (ep7, 01/12 01:00 slot, scheduled run) (George Crum legend, Saratoga)
 - [ ] Chocolate (Aztec drink for kings -> chocolate bar for everyone)
 - [ ] Pepsi (Brad's Drink, the Pepsi Challenge vs Coca-Cola)
 - [ ] Ferrero (Rocher, Kinder, family empire)
