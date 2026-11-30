@@ -22,7 +22,7 @@ Props: amber_bottle(S,p,s,label), crate(S,p,n), kettle(S,p,t), fan(S,p,t), penda
        peak(S,x,z,h,w), tuktuk(S,p,yaw,col), food_cart(S,p,yaw,t), power_pole(S,x,z), rotary_phone(S,p), typewriter(S,p)
 """
 import sys, math, random
-sys.path.insert(0, '/home/claude/c2e1')
+sys.path.insert(0, '/home/claude/c2e07')
 from c2lib import *
 import c2lib as CL
 import r3, cvx
@@ -371,7 +371,7 @@ def alpine_ground():
     return f
 
 # ====================================================================== 4. 1980s OFFICE (warm interior, Alps window)
-def office80(S, t=0.0, view='alps', lamp=1.0):
+def office80(S, t=0.0, view='alps', lamp=1.0, cans=True):
     def shell():
         wm = mat('#6a4428', .1, 0, tx_stripes, dict(cols=['#6a4428', '#5e3c22'], w=.28))
         for c, h in (((0, .8, -4.2), (8, .8, .15)), ((0, 7.8, -4.2), (8, 1.2, .15)), ((-5.8, 4.5, -4.2), (2.2, 4.5, .15)), ((5.8, 4.5, -4.2), (2.2, 4.5, .15))):
@@ -404,7 +404,7 @@ def office80(S, t=0.0, view='alps', lamp=1.0):
     typewriter(S, (.2, 1.27, -2.0), -.1)
     SX.papers(S, (1.3, 1.27, -1.8), 4)
     SX.mug(S, (1.8, 1.27, -2.2), '#f2f2f2')
-    for j in range(3):
+    for j in (range(3) if cans else ()):
         can_ = (1.0 + j * .18, 1.27, -2.35)
         S.rs.cvx(V(*can_), _cyl(.06, .2, 8), M(('#2a5ad8', '#c8ccd4', '#2a5ad8')[j], .7))
     SX.desk_lamp(S, (-1.9, 1.27, -2.3), .6, lamp)

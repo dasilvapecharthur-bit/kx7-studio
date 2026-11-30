@@ -156,3 +156,28 @@ How to use them:
 - `eps/c2_ep01_youtube/person.py` had been overwritten by the compte 1 version (v1 + coats, no `hand_params`), so a fresh `c2_new_ep.sh` work dir crashed on any v2 pose. It is now the v2 person.py from ep5, with all casts up to Nutella. Compte 1 keeps its own person.py with coats in `eps/ep13_c2/`.
 - `c2_new_ep.sh` no longer turns `c2e1` paths into `c2e1N` for episodes 10–19.
 - The template `run_c2.sh` now renders at RSCALE 1.0.
+
+## 15. v4 (Arthur 30/11 night) — more detail, characters touching each other, real windows, louder announcer
+Arthur: "encore plus de détails, plus de nouveaux décors très travaillés, de vraies fenêtres où on voit à travers; les personnages se serrent la main, se saluent, se font un câlin, l'un monte sur l'autre en rigolant; tristes = à genoux; réussite/vente = ils sautent de joie tous ensemble, se serrent les bras, des billets qui explosent derrière eux; dessine plus d'objets (le cuisinier ne doit pas remuer dans le vide); meilleures ombres, plus de couleurs et de vivacité; l'annonceur encore plus fort, qui casse les codes."
+See `style_c2/v4_interactions.png`, `style_c2/v4_sets_google.png`, `style_c2/v4_light_before_after.png` (top v3, bottom v4).
+All files are in the template `eps/c2_ep01_youtube/` (so `c2_new_ep.sh` copies them): `interact.py`, `sets_v4.py`, `light3.py` (v4), `c2_audio.py`, `person.py` (hats), `chip_sets.py`.
+
+**RULES FOR EVERY EPISODE FROM EP8**
+1. **Characters interact** (`import interact as I`). Every episode uses AT LEAST 4 different two-person/group moves, on the story beats:
+   meeting/deal = `I.handshake(a, b, c, t)`; reunion/love = `I.hug`; small win = `I.high_five(a, b, c, t, t0)` (+ `I.high_five_flash` at contact);
+   joking/teasing = `I.piggyback(carrier, rider, c, t)` (rider laughing); team spirit = `I.shoulders([...], c, t)`;
+   BIG success / sale / money = `I.group_jump([...], c, t, t0)` + `I.money_burst(S, c_behind, t, t0)` (bills exploding behind them) or `I.confetti`, then `I.money_rain` while the panel shows the number;
+   sadness / failure = `I.kneel_sad(t)` (on both knees, hands on face, sobbing) or `I.kneel_beg(t)`; shock = `padd(SHOCK, I.fall_back(t, t0))`.
+   Each move returns `[(nm, pos, yaw, P), ...]`: draw them with `guy(S, nm, pos, yaw, P=P, expr=...)` (expr laugh/love/sad per beat).
+2. **Hands always touch real objects.** Never mime in the void: if someone stirs, there is a pot/ladle IN the hand and the hand is IN the pot.
+   Use `I.prop_in_hand(S, h, 'r', 'ladle'|'spoon'|'phone'|'cup'|'paper'|'money'|'box'|'pan'|'book'|'bag'|'laptop'|'sign')` with the h returned by guy(),
+   and `P = I.reach(nm, pos, yaw, P, 'r', target_point)` (IK, cached) to put a hand exactly on a target (pot, keyboard, door handle, shoulder, a cheque).
+   Every prop named in the narration is visible in the shot that mentions it.
+3. **New, detailed sets each episode** (2–4 sets written for the story, plus inserts): build them like `sets_v4.py`:
+   back wall with REAL see-through windows `window_wall(S, z, [(cx, cy, w, h), ...], ...)` + an outside 3D world behind it (`outside_campus`, `outside_suburb`, `SX.city_outside` at night, or your own),
+   dressing everywhere (`dress_shelf`, `desk_clutter`, `cable_run`, plants, posters, clocks, boxes), 2–4 practical lights + beams, a rug/floor pattern (`rug_ground`).
+   Interiors: `scene_int(cam, lt)` (env INT_DAY + look LOOK_INT); exteriors: `scene_out`.
+   Ready for Google (ep8): `dorm96` (Stanford dorm + LEGO disk case), `garage98` (Menlo Park garage, open door onto the street, washer/dryer, ping-pong), `porch98` (professor's porch, the $100k cheque), `gplex` (colourful 2000s office, lava lamps, bean bags, slide). Cameras in `CAMS4`, preview `sets_v4.demo('dorm96', 'main')`.
+4. **Light v4** is automatic (`light3.V4`: +26 % saturation, +30 % contrast, deeper ambient shadows, stronger AO contact shadows, stronger rim). `LIGHT4=0` = v3 look.
+5. **Announcer louder / hype**: run `python3 c2_audio.py "HOW WAS X CREATED"` instead of the manual step 4: it does prep_voice + align5 + title trim + TITLE FX (hard compression, presence + bass boost, drive, short stadium echo, loudnorm -13 LUFS vs narration -19) + concat + timing shift + title_words.json (check the onsets on a peek; fix by hand if a word slams early/late). Prompt for the announcer: `[shouting][very excited][hyped] HOW WAS X CREATED?!` (eleven_v4, voice dHd5gvgSOzSfduK4CvEg, 1 take).
+6. Budget: interactions cost ~0 (IK cached); v4 sets ~+10–20 % render time. Keep RSCALE 1.0; if a run is late, drop to RSCALE .85 rather than skipping the slot.

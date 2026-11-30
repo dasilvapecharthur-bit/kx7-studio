@@ -1,21 +1,22 @@
-"""Origin Story ep1 — How was YouTube created?  Low-poly faceted 3D (reference: @buildwithmathias look):
+"""Origin Story ep7 — How were potato chips created?  Low-poly faceted 3D (reference: @buildwithmathias look):
 night office by a big window, warm key on faces, holographic navy/cyan panels with a light beam, chips row.
 Each narration shot sNN is split in 2-4 sub-shots (avg ~1.7 s) with a moving camera."""
 import json, math, random, sys, cv2
-sys.path.insert(0, '/home/claude/c2e1')
+sys.path.insert(0, '/home/claude/c2e07')
 from c2lib import *
 import c2lib as CL
 import person as PM
 import sets_c2 as SX
+import sets_v3 as V3
 import motionlib as ML
 from PIL import Image, ImageDraw, ImageFilter
 
-VOICE = '/home/claude/c2e1/voice.wav'
-TIM = json.load(open('/home/claude/c2e1/timing.json'))
+VOICE = '/home/claude/c2e07/voice.wav'
+TIM = json.load(open('/home/claude/c2e07/timing.json'))
 SHT = TIM['shots']; DUR = TIM['dur']; WORDS = TIM['words']; TT = TIM['title']
 # title words (announcer, title.wav starts at t=0): onsets measured with RMS + voice-band energy + spectral flux
-TITLE_T = [0.06, 0.28, 0.63, 1.15]
-TITLE_W = ['HOW', 'WAS', 'YOUTUBE', 'CREATED?']
+TITLE_T = json.load(open('/home/claude/c2e07/title_words.json'))
+TITLE_W = ['HOW', 'WERE', 'POTATO', 'CHIPS', 'CREATED?']
 CUR = [0.0]
 SH = {}
 def shot(n):
@@ -196,20 +197,103 @@ def pan_rows(head, rows, col=CYAN, right=None, rcol=None, foot=None):
         if foot: foot(P)
     return f
 
-# ================================================================== s00 title: word-by-word slams
+
+
+PH.update(dick=.4, mac=1.7, ray=2.6, carhop=3.3, cook1=.9, cook2=2.0, dad50=1.3, kid50=.7, mom50=2.2)
+def pv(base, **kw):
+    d = dict(base); d.update(kw); return d
+def A(t, keys, lag=.07, f=2.8, z=.4):
+    """expressive gesture: anticipation + spring + follow-through"""
+    return follow(lambda u: gesta(u, keys, f, z), t, lag)
+def ccu(p, k, side=.3, y=2.8, d0=2.9, d1=2.5, pb=2.0, fov=36, ty=.3):
+    return cam(k, orbit(HEAD(p, y), d0, side, side * .4, .1, 0, fov, ty), orbit(HEAD(p, y), d1, side * .4, side * .1, .05, 1, fov - 2, ty + .02), pb=pb)
+def grey(img, k=.75):
+    g = img.astype(np.float32).mean(2, keepdims=True)
+    return np.clip(img * (1 - k) + g * k * np.array([1.0, 1.0, 1.05]), 0, 255).astype(np.uint8)
+def in_hand(h, side='r', off=(0, -.08, .05)):
+    return tuple(h['hand_' + side] + h['R_' + side] @ V(*off)), h['R_' + side]
+def xmark(P, x, y, s, col=RED, k=1.0):
+    if k <= 0: return
+    P.line([(x - s, y - s), (x - s + 2 * s * cl(k * 2), y - s + 2 * s * cl(k * 2))], col + (255,), s * .3)
+    if k > .5: P.line([(x + s, y - s), (x + s - 2 * s * cl(k * 2 - 1), y - s + 2 * s * cl(k * 2 - 1))], col + (255,), s * .3)
+def counter(v0, v1, st, dur, fmt='{:,.0f}'):
+    return fmt.format(lerp(v0, v1, eout(st / dur)))
+
+# ================================================================== Potato chips: sets, props, helpers
+import chip_sets as C7
+PH.update(george=.4, rich=1.7, waiter=2.6, guestw=1.3, historian=.7, grocer=2.0, laura=.9, wk1=2.2, wk2=1.1, herman=2.9, teen1=.3, teen2=1.9)
+GEO = (-.9, 0, .5); RIC = (.9, 0, .5)
+def KI(c, lt, shake=0.0, **kw):
+    S = V3.scene_v3(c, V3.WARM_INT, shake=shake, lt=lt); C7.kitchen53(S, lt, **kw); return S
+def kdone(S, dof=None): return done(S, C7.wood_floor(), dof)
+def DI(c, lt, shake=0.0, **kw):
+    S = V3.scene_v3(c, V3.WARM_INT, shake=shake, lt=lt); C7.dining53(S, lt, **kw); return S
+def ddone(S, dof=None): return done(S, C7.dining_floor(), dof)
+def LX(c, lt, shake=0.0, **kw):
+    S = V3.scene_v3(c, V3.ALPINE, shake=shake, lt=lt); C7.lake_ext(S, lt, **kw); return S
+def xdone(S, dof=None): return done(S, C7.lake_ground(), dof)
+def ST(c, lt, shake=0.0, **kw):
+    S = V3.scene_v3(c, V3.WARM_INT, shake=shake, lt=lt); C7.store26(S, lt, **kw); return S
+def sdone(S, dof=None): return done(S, C7.wood_floor(), dof)
+def SC(c, lt, shake=0.0, **kw):
+    S = V3.scene_v3(c, V3.WARM_INT, shake=shake, lt=lt); C7.scudder(S, lt, **kw); return S
+def cdone(S, dof=None): return done(S, C7.wood_floor('#7a6a52', '#6e5e48'), dof)
+def RD(c, lt, shake=0.0, **kw):
+    S = V3.scene_v3(c, V3.ALPINE, shake=shake, lt=lt); C7.road30(S, lt, **kw); return S
+def rdone(S, dof=None): return done(S, C7.road_ground(), dof)
+def OH(c, lt, shake=0.0):
+    S = V3.scene_v3(c, V3.WARM_INT, shake=shake, lt=lt); V3.office80(S, lt, view='night', cans=False); return S
+def odone(S, dof=None): return done(S, V3.office80_floor(), dof)
+
+def mid(k, p, side=0.0, dist=5.6, h=2.7, fov=40, ty=2.35):
+    a = ((p[0] + side - .5, h + .25, p[2] + dist), (p[0], ty - .05, p[2]), fov + 2)
+    b = ((p[0] + side + .4, h, p[2] + dist - 1.0), (p[0], ty, p[2]), fov)
+    return cam(k, a, b, pb=1.0)
+def two(k, dist=7.2, side=0.0, h=2.8, fov=42, z=.5):
+    return cam(k, ((side - .8, h + .3, z + dist), (0, 2.3, z), fov + 2), ((side + .6, h, z + dist - 1.2), (0, 2.4, z), fov), pb=1.0)
+def wide(k, key, set_):
+    p, g, f = C7.CAMS7[set_][key]
+    a = ((p[0] - .8, p[1] + .3, p[2] + .8), g, f + 2); b = ((p[0] + .8, p[1], p[2] - .6), g, f)
+    return cam(k, a, b, pb=1.0)
+
+def hold_plate(S, h, side='r', chips_=1.0, fries=0):
+    p, R = in_hand(h, side, (0, -.02, .12)); C7.plate(S, (p[0], p[1] - .02, p[2]), .8, chips_, 3, fries)
+def hold_chip(S, h, side='r'):
+    p, R = in_hand(h, side, (0, .06, .12)); C7.chip(S, p, 1.6, 2)
+def hold_bag(S, h, side='r', wax=False, col='#f0c030'):
+    p, R = in_hand(h, side, (0, -.1, .1))
+    if wax: C7.wax_bag(S, (p[0], p[1] - .28, p[2]), 1.1)
+    else: C7.chip_bag(S, (p[0], p[1] - .28, p[2]), 1.0, col)
+def hold_salt(S, h, side='r'):
+    p, R = in_hand(h, side, (0, -.05, .06)); C7.salt_shaker(S, (p[0], p[1] - .1, p[2]), 1.3)
+def hold_knife(S, h, side='r'):
+    p, R = in_hand(h, side, (0, -.04, .2)); C7.knife(S, p, R @ Ry(PI / 2))
+def hold_book(S, h, side='r'):
+    p, R = in_hand(h, side, (0, .05, .12))
+    S.rs.pbox(V(*p), V(.3, .4, .07), M('#7a2a2a', .3), R); S.rs.pbox(V(*p) + R @ V(.02, 0, .0), V(.28, .38, .075), M('#f0e8d0', .2), R)
+def hold_iron(S, h, side='r'):
+    p, R = in_hand(h, side, (0, -.25, .05)); C7.iron(S, p, 0.0, .6)
+STIR = lambda t: pz(armR=(1.0 + .15 * math.sin(t * 6), .1 + .15 * math.cos(t * 6), .9), armL=(.6, .3, 1.2), handR='grab', handL='open', head=(.25, .2 * math.sin(t * 6), 0), torso=(.12, 0), twist=.1 * math.sin(t * 6))
+EAT = pz(armR=(2.2, -.1, 1.8), handR='grab', head=(-.15, 0, 0), armL=(.3, .3, .5), lean=(-.03, 0.))
+SERVE = pz(armR=(1.3, .2, .9), handR='flat', armL=(.4, .3, .6), head=(.05, 0, .05))
+CHOP = lambda t: pz(armR=(1.1 + .25 * abs(math.sin(t * 9)), .1, .8), handR='grab', armL=(.9, .3, .9), handL='flat', head=(.35, 0, 0), torso=(.15, 0))
+SALTP = lambda t: pz(armR=(2.6, .2, .3 + .2 * math.sin(t * 14)), handR='grab', armL=(.6, .5, .3), head=(.1, 0, 0), twist=.1, lean=(.04, 0.))
+IRONP = lambda t: pz(armR=(1.0, .1 + .25 * math.sin(t * 5), .9), handR='grab', armL=(.7, .3, 1.0), handL='flat', head=(.15, .1 * math.sin(t * 5), 0), torso=(.18, 0))
+
+# ================================================================== s00 title
 @shot('s00')
 def s00(u, lt, Tn):
-    c = cam(u, ((.4, 2.9, 5.2), (0, 2.7, 0), 40), ((-.3, 2.75, 4.2), (0, 2.7, 0), 36), pb=1.5)
-    S = scene(c)
-    SX.office2(S, lt)
-    guy(S, 'jawed', (0, 0, .4), 0.0, P=gest(lt, [(0, REST), (TITLE_T[2], pz(armL=(.7, .3, 1.3), armR=(.7, .3, 1.3), head=(-.1, 0, 0))), (TITLE_T[3], SHOCK)]), eyes='wide' if lt > TITLE_T[3] else 'normal', mouth=.6 if lt > TITLE_T[3] else 0)
-    img = done(S)
-    img = (img.astype(np.float32) * .42).astype(np.uint8)   # dark backdrop
-    # each word slams in on its onset, previous words stay
+    c = cam(u, ((.4, 2.9, 7.6), (0, 2.6, 0), 40), ((-.3, 2.75, 6.4), (0, 2.6, 0), 36), pb=1.0)
+    S = KI(c, lt)
+    h = guy(S, 'george', GEO, .25, P=A(lt, [(0, SERVE), (TITLE_T[4], CHEER)]), expr='excited' if lt > TITLE_T[4] else 'smug'); hold_plate(S, h)
+    guy(S, 'rich', RIC, -.25, P=gest(lt, [(0, REST), (TITLE_T[2], pz(armL=(.7, .3, 1.3), armR=(.7, .3, 1.3))), (TITLE_T[4], SHOCK)]), expr='shock' if lt > TITLE_T[4] else 'sceptic', mouth=.6 if lt > TITLE_T[4] else 0)
+    img = kdone(S)
+    img = (img.astype(np.float32) * .42).astype(np.uint8)
     pil = Image.fromarray(img).convert('RGBA')
     lay = Image.new('RGBA', pil.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    spec = [('HOW', WHT, 96, 455), ('WAS', WHT, 96, 560), ('YOUTUBE', (255, 46, 60), 114, 685), ('CREATED?', WHT, 92, 815)]
-    lastk = 0; shake = 0.0; fl = 0.0; chroma = 0.0
+    GOLD = (255, 200, 40)
+    spec = [('HOW', WHT, 96, 440), ('WERE', WHT, 96, 545), ('POTATO', GOLD, 104, 660), ('CHIPS', GOLD, 112, 775), ('CREATED?', WHT, 90, 890)]
+    shake = 0.0; fl = 0.0; chroma = 0.0
     for i, (txt, col, sz, y) in enumerate(spec):
         t0 = TITLE_T[i]
         if lt < t0 - .02: continue
@@ -217,11 +301,10 @@ def s00(u, lt, Tn):
         s = 2.6 - 1.6 * back(min(k, 1), 2.4) if k < 1 else 1.0 + .015 * math.sin(lt * 7 + i)
         dt = lt - t0 - .1
         if 0 < dt < .5:
-            shake = max(shake, 16 * math.exp(-dt * 10) * (1.4 if i == 2 else 1)); chroma = max(chroma, 10 * math.exp(-dt * 12))
+            shake = max(shake, 16 * math.exp(-dt * 10) * (1.4 if i in (2, 3) else 1)); chroma = max(chroma, 10 * math.exp(-dt * 12))
         if -0.02 < lt - t0 < .12: fl = max(fl, .55 * (1 - (lt - t0 + .02) / .14))
         fz = int(sz * s); f = fnt(fz, 'black')
-        x = 360
-        st = max(7, fz // 12)
+        x = 360; st = max(7, fz // 12)
         d.text((x + 6, y + 10), txt, font=f, fill=(0, 0, 0, 160), anchor='mm', stroke_width=st, stroke_fill=(0, 0, 0, 160))
         d.text((x, y), txt, font=f, fill=col + (255,), anchor='mm', stroke_width=st, stroke_fill=(8, 12, 32, 255))
     gl = lay.filter(ImageFilter.GaussianBlur(16))
@@ -229,805 +312,427 @@ def s00(u, lt, Tn):
     pil = Image.alpha_composite(pil, Image.fromarray(ga.astype(np.uint8)))
     pil = Image.alpha_composite(pil, lay)
     img = np.array(pil.convert('RGB'))
-    if chroma > .5:   # chromatic split on impact
+    if chroma > .5:
         c_ = int(chroma)
         img = np.dstack([np.roll(img[..., 0], c_, 1), img[..., 1], np.roll(img[..., 2], -c_, 1)])
     img = shakexy(img, shake, lt)
     img = flash(img, fl)
     if lt < .05: img = (img.astype(np.float32) * (lt / .05)).astype(np.uint8)
-    if lt > TITLE_T[3] + .25: img = chips(img, [('ORIGIN STORY', CYAN), ('EP. 1', YEL)], y=.73, k=(lt - TITLE_T[3] - .25) / .3)
+    if lt > TITLE_T[4] + .25: img = chips(img, [('ORIGIN STORY', CYAN), ('EP. 7', YEL)], y=.73, k=(lt - TITLE_T[4] - .25) / .3)
     return img
 
-# ================================================================== s01 hook: dating app -> flopped
+# ================================================================== s01 hook: invented to annoy a customer. legend.
 @shot('s01')
 def s01(u, lt, Tn):
-    td = Wd('s01', 'dating', 2.7) - .25; tf = Wd('s01', 'flopped', 4.3) - .1
-    i, st, sd = sub(lt, [0, td, tf])
-    k = st / sd
-    if i == 0:   # establishing: push in from the window glass towards Steve at the desk
-        c = cam(k, ((1.6, 3.6, 7.5), (-.6, 2.4, -.6), 46), ((.6, 3.0, 5.4), (-.9, 2.4, -.6), 42), pb=1.0)
-        S = scene(c); SX.office2(S, lt)
-        guy(S, 'steve', SEAT, PI * .92, P=sitp(typing(lt)))
-        guy(S, 'chad', (.3, 0, .2), -.5, P=gest(lt, [(0, REST), (.6, pz(armR=(1.0, .3, 1.4), head=(0, -.3, 0)))]), talk=True)
-        img = done(S)
-        img = holo(img, S, (.3, 3.2, .2), pan_big('THE BIGGEST VIDEO SITE', 'YouTube', 'on Earth', CYAN, WHT, 'No.1', YEL, 58), (560, 210), k=(lt - .3) / .35)
-        return img
-    if i == 1:   # close-up Chad: "started as a dating app"
-        p = (-.6, 0, .7)
-        c = cam(k, orbit(HEAD(p, 2.62), 2.1, -.35, -.15, .1, 0, 38, .25)[:3], orbit(HEAD(p, 2.62), 1.7, -.2, -.05, .05, 1, 36, .3)[:3])
-        S = scene(c); SX.office2(S, lt)
-        guy(S, 'chad', p, -.2, P=gest(st, [(0, REST), (.15, pz(armR=(1.3, .25, 1.6), armL=(.4, .2, .8), head=(-.05, .1, .06)))]), talk=True, smile=.6)
-        img = done(S)
-        def pan(P):
-            P.header('DATING APP', PINK, 'BETA', PINK)
-            P.rr((20, 54, 150, 184), 10, fill=(255, 96, 170, 40), ol=PINK + (255,), wd=1.6)
-            playbtn(P, 85, 119, 60)
-            P.text(168, 74, 'chad_2005', 18, WHT, 'lm', 'xb')
-            P.text(168, 100, 'Single  •  San Mateo', 14, (190, 210, 240), 'lm', 'semi')
-            heart(P, 190, 150, 18, PINK + (255,)); P.text(220, 150, 'MATCH?', 18, PINK, 'lm', 'xb')
-            P.wave(320, 150, P.w - 30, 12, PINK, 5, 1.0)
-        img = holo(img, S, (p[0], 3.05, p[2]), pan, (560, 210), k=st / .3)
-        return img
-    # flopped: low-angle reaction on Steve, stamp + shake
-    p = (.2, 0, .9)
-    c = cam(k, ((.9, 2.0, 3.6), (.2, 2.75, .9), 40), ((.7, 1.9, 3.0), (.2, 2.8, .9), 37))
-    S = scene(c, shake=.05 * cl(1 - st / .6)); SX.office2(S, lt)
-    guy(S, 'steve', p, .15, P=gest(st, [(0, REST), (.05, FACEPALM)], 3.4, .35), brow=-.6, smile=-1)
-    guy(S, 'jawed', (1.6, 0, .2), -.5, P=gest(st, [(0, REST), (.2, SHRUG)]), brow=-.5, smile=-1)
-    img = done(S)
-    img = holo(img, S, (p[0], 3.1, p[2]), pan_big('LAUNCH RESULT', 'FLOPPED', None, RED, RED, 'ERROR', RED, 64), (520, 170), k=st / .2, col=RED)
-    kk = st / .16
-    pil = Image.fromarray(img).convert('RGBA'); lay = Image.new('RGBA', pil.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    s_ = 2 - back(kk) if kk < 1 else 1
-    d.rounded_rectangle((360 - 190 * s_, 1060 - 56 * s_, 360 + 190 * s_, 1060 + 56 * s_), int(14 * s_), outline=RED + (255,), width=int(8 * s_))
-    d.text((360, 1060), 'FLOPPED', font=fnt(int(78 * s_), 'black'), fill=RED + (255,), anchor='mm')
-    lay = lay.rotate(-8, center=(360, 1060))
-    img = np.array(Image.alpha_composite(pil, lay).convert('RGB'))
-    return shakexy(img, 12 * math.exp(-st * 8), lt)
+    t1 = Wd('s01', 'customer', 2.4) - .25; t2 = Wd('s01', 'least', 3.4) - .3
+    i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
+    if i == 0:
+        c = wide(k, 'main', 'kitchen53'); S = KI(c, lt)
+        h = guy(S, 'george', (0, 0, .5), 0, P=A(st, [(0, REST), (.25, SERVE)]), expr='smug', talk=True); hold_plate(S, h)
+        img = kdone(S)
+        return holo(img, S, (0, 3.8, .5), pan_big('INVENTED TO...', 'ANNOY', 'someone. On purpose.', RED, RED, '1853', YEL, 76), (480, 170), k=(st - .2) / .3, col=RED)
+    if i == 1:
+        p = (.4, 0, .5); c = ccu(p, k, -.3)
+        S = DI(c, lt)
+        guy(S, 'rich', p, -.2, P=A(st, [(0, REST), (.1, ARMS_CROSSED)]), expr='angry')
+        img = ddone(S, dof=(4.6, .06))
+        return chips(img, [('A CUSTOMER', RED)], k=st / .3)
+    p = (0, 0, .5); c = ccu(p, k, .3)
+    S = KI(c, lt)
+    guy(S, 'george', p, 0, P=A(st, [(0, REST), (.1, SHRUG)]), expr='smug', talk=True)
+    img = kdone(S, dof=(4.6, .06))
+    return holo(img, S, (0, 3.9, .5), pan_big('TRUE STORY?', 'LEGEND', 'at least...', ORG, WHT, '?', ORG, 72), (460, 150), k=st / .25, col=ORG)
 
-# ================================================================== s02 2005, three ex-PayPal guys
-ROLE = dict(chad=('CHAD HURLEY', 'DESIGNER', PINK), steve=('STEVE CHEN', 'CODER', GRN), jawed=('JAWED KARIM', 'SYSTEMS NERD', YEL))
+# ================================================================== s02 1853 Saratoga Springs, Moon's Lake House
 @shot('s02')
 def s02(u, lt, Tn):
-    tt = Wd('s02', 'three', 1.3) - .1; tc, ts, tj = Wd('s02', 'chad', 3.1) - .15, Wd('s02', 'steve', 4.5) - .15, Wd('s02', 'jawed', 6.0) - .15
-    i, st, sd = sub(lt, [0, tt, tc, ts, tj])
-    k = st / sd
-    if i == 0:   # 2005: crane down from the city to the empty office
-        c = cam(k, ((0, 5.0, 6.0), (0, 4.6, -10), 44), ((0, 3.2, 6.6), (0, 2.6, -4), 42), pb=1.0)
-        S = scene(c); SX.office2(S, lt)
-        img = done(S)
-        img = holo(img, S, None, pan_big('SILICON VALLEY', '2005', 'San Mateo, California', CYAN, WHT, 'YEAR', CYAN, 96), (520, 230), k=st / .3, top=260)
-        return img
-    if i == 1:   # the three walk in
-        c = cam(k, ((-.5, 2.9, 7.2), (0, 2.3, 0), 42), ((.4, 2.8, 6.2), (0, 2.4, .2), 40), pb=1.2)
-        S = scene(c); SX.office2(S, lt)
-        for j, nm in enumerate(('chad', 'steve', 'jawed')):
-            dst = FOUND[nm]; src = (dst[0] - 4.5, 0, dst[2] + .6)
-            p, mv = walk_in(lt, tt - .2 + j * .18, tt + 1.0 + j * .18, src, dst)
-            P = walkp(lt + j * .3) if mv else gest(lt, [(0, REST), (tt + 1.1 + j * .18, pz(armR=(.5, .2, 1.4)))])
-            guy(S, nm, p, (PI / 2 - .2) if mv else {'chad': .25, 'steve': 0, 'jawed': -.25}[nm], P=P, smile=.7)
-        img = done(S)
-        def pan(P):
-            P.header('EX-PAYPAL', CYAN, 'x3', YEL)
-            for j, nm in enumerate(('chad', 'steve', 'jawed')):
-                n, r, col = ROLE[nm]
-                if st > .3 + j * .25: P.row(54 + j * 38, n, r, col, col)
-        return holo(img, S, (0, 3.2, 1.2), pan, (540, 186), k=st / .3)
-    nm = ('chad', 'steve', 'jawed')[i - 2]
-    p = FOUND[nm]
-    n, r, col = ROLE[nm]
-    side = {'chad': -.5, 'steve': .45, 'jawed': .5}[nm]
-    c = cam(k, orbit(HEAD(p, 2.6), 2.5, side, side * .55, .15, 0, 38, .28), orbit(HEAD(p, 2.6), 2.0, side * .55, side * .3, .1, 1, 36, .32), pb=1.75)
-    S = scene(c); SX.office2(S, lt)
-    if nm == 'steve':
-        chair(S, (p[0], 0, p[2] - .05), 0.0)
-    for m in ('chad', 'steve', 'jawed'):
-        if m == nm:
-            if m == 'chad': P = gest(st, [(0, REST), (.1, wave(lt))])
-            elif m == 'steve': P = gest(st, [(0, REST), (.1, pz(armR=(2.3, .25, .3), armL=(.4, .2, .8)))])
-            else: P = gest(st, [(0, REST), (.1, pz(armL=(1.2, .5, 1.6), armR=(1.0, .4, 1.5), head=(-.08, 0, .1)))])
-            guy(S, m, p, yaw_to(p, c[0]) * .6, P=P, smile=1)
-        else:
-            guy(S, m, P=REST, yaw=yaw_to(FOUND[m], p) * .6, look=(1 if FOUND[m][0] < p[0] else -1, 0))
-    img = done(S)
-    def pan(P):
-        P.header('PROFILE', col, r, col)
-        P.rr((20, 52, 92, 124), 10, fill=col + (60,), ol=col + (255,), wd=1.6)
-        P.text(56, 88, n[0], 34, WHT, 'mm', 'black')
-        P.text(108, 72, n, 22, WHT, 'lm', 'xb')
-        P.text(108, 102, {'chad': 'Designer  •  made the logo', 'steve': 'Coder  •  built the site', 'jawed': 'Systems  •  servers & video'}[nm], 14, (190, 210, 240), 'lm', 'semi')
-        P.wave(108, 124, P.w - 30, 6, col, 2, 0.0, dots=True)
-    img = holo(img, S, (p[0], 3.05, p[2]), pan, (540, 150), k=st / .3)
-    return chips(img, [('EX-PAYPAL', CYAN), ('2005', YEL)])
+    t1 = Wd('s02', 'a', 3.4) - .2
+    i, st, sd = sub(lt, [0, t1]); k = st / sd
+    if i == 0:
+        c = wide(k, 'wide', 'lake_ext'); S = LX(c, lt)
+        img = xdone(S)
+        img = chips(img, [('1853', YEL)], k=st / .3)
+        return holo(img, S, (0, 3.2, 0), pan_big('LOCATION', 'SARATOGA', 'Springs, New York', CYAN, WHT, 'USA', RED, 64), (500, 160), k=(st - .5) / .3)
+    a, b = (-1.6, 0, 1.6), (-.6, 0, .4)
+    p, mv = walk_in(st, 0, sd * .6, a, b)
+    c = cam(k, ((1.2, 1.4, 7.6), (0, 3.6, -3), 48), ((.2, 1.2, 6.6), (0, 3.8, -3), 46), pb=1.0)
+    S = LX(c, lt)
+    guy(S, 'rich', p, PI * .85 if mv else .2, P=padd(walkp(lt) if mv else A(st, [(0, REST), (sd * .65, pv(POINT, handR='point'))]), pz()), expr='happy')
+    p2 = (p[0] + 1.2, 0, p[2] + .2)
+    guy(S, 'guestw', p2, PI * .85 if mv else -.2, P=walkp(lt + .3) if mv else A(st, [(0, REST), (sd * .7, CHEER)]), expr='excited')
+    img = xdone(S)
+    return holo(img, S, (0, 4.3, -1), pan_big('FANCY LAKE RESORT', "MOON'S", 'Lake House', GRN, WHT, 'RICH', YEL, 76), (480, 170), k=(st - .3) / .3, col=GRN)
 
-# ================================================================== s03 office above a pizzeria; diet = pizza
-def pizzeria_ext(S, lt):
-    S.rs.pbox(V(0, 4.5, -4.5), V(5.5, 4.5, .5), M('#3a2630'))
-    S.rs.pbox(V(0, 9.1, -4.4), V(5.7, .15, .6), M('#22141a'))
-    S.rs.pbox(V(-1.2, 1.5, -3.98), V(2.4, 1.1, .03), M('#ffcf7a', .2, 1.1))
-    S.rs.pbox(V(2.8, 1.3, -3.98), V(.7, 1.3, .03), M('#2a1820'))
-    for i in range(10):
-        S.rs.pbox(V(-3.4 + i * .76, 3.05, -3.6), V(.38, .06, .55), M('#c8282a' if i % 2 == 0 else '#f0e8dc', .2), Rx(-.35))
-    S.box(V(0, 3.9, -3.9), V(2.0, .45, .06), None, '#ffffff', tex=world.img_tex,
-          tp={'img': np.asarray(world.textimg(['PIZZA'], size=(512, 128), bg='#2a0a12', fg='#ff4a6a', border='#ff4a6a', fs=96).convert('RGBA'), np.float32) / 255}, emissive=1.0 + .25 * (math.sin(lt * 11) > .7))
-    for x in (-2.6, 0, 2.6):
-        S.rs.pbox(V(x, 6.2, -3.98), V(1.0, 1.2, .03), M('#5ad8ff', .2, .7))
-        S.rs.pbox(V(x, 6.2, -3.94), V(1.08, .05, .05), M('#140c12'))
-        S.rs.pbox(V(x, 6.2, -3.94), V(.05, 1.2, .05), M('#140c12'))
-    lamp_post(S, 4.6, -1.0, 1.0, 4.2)
-def street_g():
-    a = r3.hexc('#1a1d30'); b = r3.hexc('#16192a')
-    def f(x, z): return np.where(((np.floor(x / 1.6) + np.floor(z / 1.6)) % 2 == 0)[:, None], a[None], b[None]).astype(np.float32)
-    return f
+# ================================================================== s03 chef George Crum, great cook, short temper
 @shot('s03')
 def s03(u, lt, Tn):
-    ta = Wd('s03', 'above', .9) - .1; tdiet = Wd('s03', 'diet', 2.1) - .25; tal = Wd('s03', 'also', 3.0) - .15
-    i, st, sd = sub(lt, [0, ta, tdiet, tal])
-    k = st / sd
-    if i <= 1:
-        if i == 0: c = cam(k, ((1.5, 6.0, 9.0), (0, 6.4, -4), 44), ((.8, 6.3, 7.6), (0, 6.3, -4), 40), pb=1.0)
-        else: c = cam(k, ((-1.5, 1.6, 9.5), (0, 3.6, -4), 48), ((-.4, 1.5, 8.2), (0, 3.2, -4), 50), pb=1.0)
-        S = SX.scene2(c, SX.NIGHT_STREET, lt=lt)
-        SX.pizzeria_ext2(S, lt)
-        img = done(S, SX.street_ground(lt), dof=(10.0, .1))
-        if i == 0:
-            img = holo(img, S, (0, 7.5, -3.9), pan_big('HQ', 'THEIR OFFICE', '1st floor', CYAN, WHT, None, None, 40), (440, 140), k=st / .3, dy=-20)
-        else:
-            img = holo(img, S, (0, 7.5, -3.9), pan_big('HQ', 'THEIR OFFICE', '1st floor', CYAN, WHT, None, None, 40), (440, 140), k=1, dy=-20, beam=False)
-            img = tag(img, 360, 1040, 'ABOVE A PIZZERIA', ORG, 30, k=st / .25)
-        return img
-    p1 = (-.85, 0, .45); p2 = (1.0, 0, .45)
-    if i == 2:
-        c = cam(k, ((-.1, 2.9, 4.8), (.05, 2.45, .5), 40), ((.15, 2.85, 4.3), (.1, 2.5, .5), 38), pb=1.55)
-    else:
-        c = cam(k, ((1.8, 3.1, 3.6), (.3, 2.2, .4), 42), ((1.4, 3.3, 3.2), (.2, 2.2, .3), 40))
-    S = SX.scene2(c, SX.WARM_INT, lt=lt); SX.pizzeria_int(S, lt)
-    chew = abs(math.sin(lt * 9))
-    bite = .25 * max(0, math.sin(lt * 3.0))
-    h1 = guy(S, 'steve', p1, .35, P=gest(lt, [(0, REST), (tdiet, pz(armR=(1.45 + bite, .15, 1.75 + bite), head=(.05, .25, 0)))]), mouth=.15 + .3 * chew)
-    h2 = guy(S, 'jawed', p2, -.45, P=gest(lt, [(0, REST), (tdiet + .2, pz(armL=(1.45 + bite, .15, 1.75 + bite)))]), mouth=.1 + .35 * abs(math.sin(lt * 8 + 1)))
-    slice_(S, tuple(h1['hand_r'] + h1['R_r'] @ V(0, -.05, .05)), h1['R_r'] @ Rx(-PI / 2))
-    slice_(S, tuple(h2['hand_l'] + h2['R_l'] @ V(0, -.05, .05)), h2['R_l'] @ Rx(-PI / 2))
-    pizza_box(S, (.25, 0, 1.6), 5, .3)
-    img = done(S, SX.pizzeria_floor())
+    t1 = Wd('s03', 'great', 2.0) - .2
+    i, st, sd = sub(lt, [0, t1]); k = st / sd
+    if i == 0:
+        c = cam(k, ((2.0, 3.2, 4.4), (-.5, 2.5, -1.6), 44), ((1.4, 3.0, 3.8), (-.5, 2.5, -1.6), 40), pb=1.0)
+        S = KI(c, lt)
+        guy(S, 'george', (-.4, 0, -.9), 0, P=STIR(lt), expr='happy')
+        img = kdone(S, dof=(4.6, .05))
+        return holo(img, S, (-.4, 3.9, -1.6), pan_big('THE CHEF', 'GEORGE CRUM', 'Moon\'s Lake House', CYAN, WHT, 'CHEF', YEL, 56), (520, 160), k=(st - .2) / .3)
+    p = (0, 0, .5); c = ccu(p, k, -.3)
+    S = KI(c, lt)
+    ts = Wd('s03', 'short', 1.2) - t1
+    guy(S, 'george', p, 0, P=A(st, [(0, REST), (.1, THUMBS), (ts, pz(armL=(.5, .6, 1.6), armR=(.5, .6, 1.6), handL='fist', handR='fist', head=(-.1, 0, 0)))]), expr='happy' if st < ts else 'angry')
+    img = kdone(S, dof=(4.6, .06))
     def pan(P):
-        P.header('DAILY DIET', ORG, '100%', ORG)
-        for j, (a, b) in enumerate((('Breakfast', 'PIZZA'), ('Lunch', 'PIZZA'), ('Dinner', 'PIZZA'))):
-            if st + (1 if i == 3 else 0) > j * .25: P.row(54 + j * 38, a, b, ORG, ORG)
-    return holo(img, S, (.25, 2.9, .75), pan, (500, 176), k=(lt - tdiet) / .3, col=ORG)
+        P.header('CHEF STATS', CYAN, 'LV 99', YEL)
+        P.row(58, 'COOKING', 'GREAT', WHT, GRN)
+        if st > ts - .1: P.row(98, 'TEMPER', 'SHORT!', WHT, RED)
+    return holo(img, S, (0, 4.0, .5), pan, (440, 140), k=st / .25)
 
-# ================================================================== s04 Tune In, Hook Up
-def site_tex(t):
-    def d(P):
-        P.rect((0, 0, P.w, 56), (40, 20, 40, 255))
-        heart(P, 40, 28, 14, PINK + (255,)); P.text(64, 28, 'Tune In, Hook Up', 22, WHT, 'lm', 'xb')
-        for j in range(3):
-            x = 24 + j * 204
-            P.rr((x, 80, x + 188, 230), 10, fill=(30, 30, 60, 255), ol=PINK + (255,), wd=1.5)
-            playbtn(P, x + 94, 140, 50)
-            P.text(x + 12, 210, ('Kate, 24', 'Mia, 27', 'Ann, 25')[j], 15, WHT, 'lm', 'semi')
-        P.rr((180, 270, 460, 330), 14, fill=PINK + (255,)); P.text(320, 300, 'UPLOAD YOUR VIDEO', 18, WHT, 'mm', 'xb')
-    return paint_tex('site', d)
+# ================================================================== s04 customer sends back his potatoes
 @shot('s04')
 def s04(u, lt, Tn):
-    ttu = Wd('s04', 'tune', 1.2) - .2; tu = Wd('s04', 'upload', 2.8) - .15
-    i, st, sd = sub(lt, [0, ttu, tu])
-    k = st / sd
-    if i == 0:   # over-the-shoulder: Chad pitches the idea
-        p = (-.9, 0, .8)
-        c = cam(k, ((.9, 2.9, 2.9), (-1.0, 2.6, .6), 42), ((.6, 2.8, 2.4), (-1.0, 2.65, .6), 40))
-        S = scene(c); SX.office2(S, lt)
-        guy(S, 'chad', p, .55, P=gest(st, [(0, REST), (.1, pz(armR=(2.4, .3, .5), armL=(.5, .2, .8), head=(-.15, 0, .05)))], 3.0, .35), talk=True, smile=.8, brow=.4)
-        guy(S, 'steve', SEAT, PI * .92, P=sitp(typing(lt)))
-        img = done(S)
-        return holo(img, S, (p[0], 3.15, p[2]), pan_big('THE BIG IDEA', 'VIDEO DATING', 'upload  →  match  →  love', YEL, WHT, '2005', YEL, 44), (540, 170), k=st / .3, col=YEL)
-    if i == 1:   # monitor insert: the website
-        c = cam(k, ((-2.15, 2.25, -.5), (-2.5, 1.6, -1.92), 44), ((-2.35, 2.15, -.8), (-2.5, 1.6, -1.92), 42), pb=2.0)
-        S = scene(c); SX.office2(S, lt)
-        monitor(S, site_tex(lt))
-        img = done(S)
-        img = chips(img, [('DATING SITE', PINK), ('VIDEO', CYAN)], k=st / .3)
-        return img
-    p = (0, 0, .9)
-    c = cam(k, orbit(HEAD(p, 2.4), 3.6, .35, -.15, .3, 0, 40, .5), orbit(HEAD(p, 2.4), 3.2, -.15, -.35, .25, 1, 40, .55))
-    S = scene(c); SX.office2(S, lt)
-    guy(S, 'steve', p, 0, P=gest(st, [(0, REST), (.15, CHEER)], 2.6, .3), smile=1, eyes='wide')
-    guy(S, 'jawed', (1.4, 0, .5), -.35, P=gest(st, [(0, REST), (.5, pz(armR=(2.0, .4, .5)))]), smile=1)
-    img = done(S)
-    tl = Wd('s04', 'love', 4.2) - tu
+    t1 = Wd('s04', 'too', 3.0) - .2
+    i, st, sd = sub(lt, [0, t1]); k = st / sd
+    if i == 0:
+        c = cam(k, ((-1.2, 3.0, 7.4), (.8, 2.4, -.3), 42), ((.2, 2.8, 6.4), (.8, 2.5, -.3), 40), pb=1.0)
+        S = DI(c, lt)
+        h = guy(S, 'rich', (1.2, 0, .5), -.3, P=A(st, [(0, REST), (.3, pv(SERVE, handR='flat', armR=(1.4, -.3, .6)))]), expr='sceptic')
+        guy(S, 'waiter', (-.7, 0, .4), .5, P=A(st, [(0, REST), (.4, pz(armR=(1.3, .2, .9), handR='flat'))]), expr='nervous')
+        C7.plate(S, (C7.T53[0] - .3, 1.16, C7.T53[2] + .3), .9, 0, 4, 1)
+        img = ddone(S)
+        return chips(img, [('ONE DAY...', CYAN), ('SENT BACK', RED)], k=st / .3)
+    p = (.6, 0, .5); c = ccu(p, k, .3)
+    S = DI(c, lt)
+    guy(S, 'rich', p, -.2, P=padd(A(st, [(0, REST), (.1, pv(POINT, handR='point')), (1.2, FACEPALM), (2.2, pz(armL=(1.6, .9, .5), armR=(1.6, .9, .5), handL='open', handR='open'))]), pz()), expr='angry', talk=True)
+    img = ddone(S, dof=(4.6, .06))
+    ks = [Wd('s04', w, d) - t1 for w, d in (('thick', 3.3), ('soggy', 4.3), ('salty', 5.3))]
     def pan(P):
-        P.header('HOW IT WORKS', PINK)
-        P.rr((20, 56, 220, 130), 10, fill=(255, 255, 255, 10), ol=CYAN + (255,), wd=1.6); playbtn(P, 70, 93, 52); P.text(110, 93, 'UPLOAD', 18, WHT, 'lm', 'xb')
-        if st > tl - .3:
-            P.text(P.w / 2, 93, '→', 34, WHT, 'mm', 'xb')
-            P.rr((P.w - 220, 56, P.w - 20, 130), 10, fill=(255, 96, 170, 40), ol=PINK + (255,), wd=1.6); heart(P, P.w - 170, 90, 20, PINK + (255,)); P.text(P.w - 130, 93, 'LOVE', 18, WHT, 'lm', 'xb')
-    return holo(img, S, (p[0], 3.15, p[2]), pan, (540, 150), k=st / .3, col=PINK)
+        P.header('COMPLAINTS', RED, 'ANGRY', RED)
+        for j, a in enumerate(('TOO THICK', 'TOO SOGGY', 'NOT SALTY ENOUGH')):
+            if st > ks[j] - .15:
+                P.row(58 + j * 40, a, '', WHT)
+                xmark(P, P.w - 50, 72 + j * 40, 11, RED, (st - ks[j] + .15) / .3)
+    return holo(img, S, (.6, 3.9, .5), pan, (460, 190), k=st / .25, col=RED)
 
-# ================================================================== s05 Valentine's launch
-def cal_tex():
-    def d(P):
-        P.rect((0, 0, P.w, 80), (200, 40, 70, 255)); P.text(P.w / 2, 40, 'FEBRUARY 2005', 30, WHT, 'mm', 'xb')
-        for j in range(28):
-            x = 30 + (j % 7) * 84; y = 100 + (j // 7) * 70
-            if j == 13:
-                P.rr((x - 6, y - 4, x + 70, y + 60), 10, fill=PINK + (255,)); heart(P, x + 32, y + 28, 22, (255, 255, 255, 255))
-            else: P.text(x + 32, y + 28, str(j + 1), 26, (230, 230, 240), 'mm', 'semi')
-    return paint_tex('cal', d, (640, 400), (20, 20, 40))
+# ================================================================== s05 new batch, sent back again
 @shot('s05')
 def s05(u, lt, Tn):
-    tr, ta, te = Wd('s05', 'romantic', 1.9) - .1, Wd('s05', 'ambitious', 2.9), Wd('s05', 'empty', 3.3) - .1
-    i, st, sd = sub(lt, [0, tr, te])
-    k = st / sd
-    if i == 0:   # calendar on the monitor, Feb 14 + heart confetti
-        c = cam(k, ((-1.9, 2.3, -.4), (-2.5, 1.6, -1.92), 46), ((-2.3, 2.15, -.85), (-2.5, 1.6, -1.92), 40))
-        S = scene(c); SX.office2(S, lt)
-        monitor(S, cal_tex())
-        rng = random.Random(4)
-        for j in range(26):
-            x = -2.2 + rng.uniform(-1.2, 1.2); y = 2.6 - ((lt * .9 + rng.uniform(0, 1.6)) % 1.6); z = -1.4 + rng.uniform(-.2, 1.1)
-            S.rs.pbox(V(x, y, z), V(.035, .035, .008), M('#ff5a9a', .3, .7), Rz(lt * 3 + j) @ Ry(j))
-        img = done(S)
-        return holo(img, S, None, pan_big('LAUNCH DAY', 'FEB 14', "Valentine's Day 2005", PINK, WHT, 'LIVE', GRN, 72), (480, 190), k=st / .3, col=PINK, top=230)
-    if i == 1:   # trio celebrate
-        c = cam(k, ((0, 2.4, 6.4), (0, 2.5, .9), 42), ((0, 2.7, 5.4), (0, 2.6, .9), 40))
-        S = scene(c); SX.office2(S, lt)
-        guy(S, 'chad', P=gest(st, [(0, REST), (.05, wave(lt))]), smile=1)
-        guy(S, 'steve', P=padd(gest(st, [(0, REST), (.1, CHEER)]), dict(bob=.18 * abs(math.sin(lt * 7)))), smile=1)
-        guy(S, 'jawed', P=gest(st, [(0, REST), (.2, pz(armL=(2.3, .5, .3)))]), smile=.8)
-        img = done(S)
-        it = [(n, col) for n, col, t_ in (('ROMANTIC', PINK, tr), ('AMBITIOUS', YEL, ta)) if lt > t_]
-        return chips(img, it, k=st / .3)
-    # empty: high angle, everybody small, the counter says 0
-    c = cam(k, ((0, 6.0, 6.5), (0, 1.2, .2), 46), ((0, 6.6, 7.2), (0, 1.1, .2), 48), pb=1.0)
-    S = scene(c); SX.office2(S, lt)
-    for nm in FOUND: guy(S, nm, P=gest(st, [(0, REST), (.1, SLUMP)]), smile=-1)
-    img = done(S)
-    img = holo(img, S, (0, 3.2, 1.2), pan_big('VISITORS', '0', 'online now', RED, RED, 'LIVE', RED, 84), (420, 180), k=st / .25, col=RED)
-    return chips(img, [('ROMANTIC', PINK), ('AMBITIOUS', YEL), ('EMPTY', RED)])
+    t1 = Wd('s05', 'sent', 1.3) - .2
+    i, st, sd = sub(lt, [0, t1]); k = st / sd
+    if i == 0:
+        c = cam(k, ((1.8, 3.1, 4.2), (-.6, 2.5, -1.6), 44), ((1.2, 2.9, 3.6), (-.6, 2.5, -1.6), 40), pb=1.0)
+        S = KI(c, lt)
+        guy(S, 'george', (-.5, 0, -.9), 0, P=STIR(lt), expr='determined')
+        img = kdone(S, dof=(4.2, .05))
+        return chips(img, [('BATCH #2', YEL)], k=st / .25)
+    a, b = (1.6, 0, .2), (-.6, 0, .6)
+    p, mv = walk_in(st, 0, sd * .8, a, b)
+    c = two(k, 7.0, .3); S = DI(c, lt)
+    h = guy(S, 'waiter', p, -PI / 2 if mv else 0, P=padd(walkp(lt) if mv else REST, pz(armR=(1.3, .2, .9), handR='flat')), expr='sad'); hold_plate(S, h, 'r', 0, 1)
+    guy(S, 'rich', (1.6, 0, -.1), -.4, P=ARMS_CROSSED, expr='angry')
+    img = ddone(S)
+    return holo(img, S, (0, 3.9, .2), pan_big('STATUS', 'SENT BACK', 'AGAIN!', RED, RED, 'x2', RED, 62), (460, 150), k=st / .2, col=RED)
 
-# ================================================================== s06 zero users + Craigslist $20
-def cl_tex():
-    def d(P):
-        P.rect((0, 0, P.w, P.h), (246, 244, 250, 255))
-        P.rect((0, 0, P.w, 60), (110, 40, 150, 255)); P.text(24, 30, 'craigslist  >  los angeles  >  gigs', 20, WHT, 'lm', 'xb')
-        P.text(24, 100, 'Women 18-35: upload a dating video', 24, (40, 20, 90), 'lm', 'xb')
-        P.text(24, 140, 'Get $20 for every video you post on', 18, (60, 60, 80), 'lm', 'semi')
-        P.text(24, 168, 'our new site. Easy money!', 18, (60, 60, 80), 'lm', 'semi')
-        P.rr((24, 210, 210, 290), 12, fill=(64, 200, 110, 255)); P.text(117, 250, '$20', 44, WHT, 'mm', 'black')
-        P.text(240, 250, 'compensation: $20 / video', 18, (60, 60, 80), 'lm', 'semi')
-        P.text(24, 340, 'posted: 2005-03-04  •  reply to: tunein@...', 15, (120, 120, 140), 'lm', 'semi')
-    return paint_tex('cl', d, (640, 400), (246, 244, 250))
+# ================================================================== s06 petty, slices paper thin
 @shot('s06')
 def s06(u, lt, Tn):
-    to = Wd('s06', 'offered', 1.0) - .25; tt = Wd('s06', 'twenty', 3.4) - .2
-    i, st, sd = sub(lt, [0, to, tt])
-    k = st / sd
-    if i == 0:   # zero users: monitor + big 0
-        c = cam(k, ((-1.3, 2.27, 1.18), (-2.5, 1.67, -1.92), 44), ((-1.7, 2.07, .68), (-2.5, 1.67, -1.92), 40))
-        S = scene(c); SX.office2(S, lt)
-        guy(S, 'steve', SEAT, PI * .95, P=sitp(pz(armL=(.9, .1, 1.2), armR=(.9, .1, 1.2), head=(.25, 0, 0), torso=(.15, 0))))
-        img = done(S)
-        return holo(img, S, (-2.5, 2.3, -1.92), pan_big('REGISTERED USERS', '0', 'since Feb 14', RED, RED, 'LIVE', RED, 96), (440, 200), k=st / .25, col=RED, top=230)
-    if i == 1:   # over-the-shoulder: Steve posts the Craigslist ad
-        c = cam(k, ((-1.05, 2.57, .58), (-2.55, 1.62, -1.92), 42), ((-1.25, 2.47, .28), (-2.55, 1.62, -1.92), 40), pb=1.2)
-        S = scene(c); SX.office2(S, lt)
-        guy(S, 'steve', SEAT, PI * .95, P=sitp(typing(lt)))
-        monitor(S, cl_tex())
-        img = done(S)
-        return chips(img, [('0 USERS', RED), ('CRAIGSLIST', (170, 110, 255))], k=st / .3)
-    # Chad holds up a $20 bill
-    p = (-.4, 0, .9)
-    c = cam(k, orbit(HEAD(p, 2.4), 2.6, .3, .1, .2, 0, 38, .5), orbit(HEAD(p, 2.4), 2.2, .1, -.05, .15, 1, 36, .55))
-    S = scene(c); SX.office2(S, lt)
-    P = gest(st, [(0, REST), (.05, pz(armR=(1.25, -.05, .7), armL=(.4, .2, 1.2), head=(-.05, .15, 0)))], 3.0, .35)
-    h = guy(S, 'chad', p, .1, P=P, talk=True, smile=.8, brow=.5)
-    bill(S, tuple(h['hand_r'] + V(0, .12, .06)), Ry(.1) @ Rz(.25 * math.sin(lt * 3)), 1.3)
-    img = done(S)
-    def pan(P):
-        P.header('CRAIGSLIST OFFER', GRN, 'LA AREA', GRN)
-        P.text(40, 100, '$20', 64, GRN, 'lm', 'black')
-        P.text(190, 86, 'to upload', 18, WHT, 'lm', 'xb'); P.text(190, 114, 'a dating video', 18, WHT, 'lm', 'xb')
-        P.wave(40, 152, P.w - 40, 6, GRN, 7, 0.0)
-    img = holo(img, S, (p[0], 3.15, p[2]), pan, (520, 170), k=st / .3, col=GRN)
-    return chips(img, [('0 USERS', RED), ('$20 OFFER', GRN)])
+    t1 = Wd('s06', 'he', 1.4) - .2; t2 = Wd('s06', 'see', 4.2) - .5
+    i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
+    if i == 0:
+        p = (0, 0, .5); c = ccu(p, k, .3, d0=2.5, d1=2.2)
+        S = KI(c, lt)
+        guy(S, 'george', p, 0, P=A(st, [(0, REST), (.15, pz(armL=(.5, .6, 1.6), armR=(.9, .4, 1.5), handL='fist', handR='claw', head=(.12, 0, .1)))]), expr='smug', eyes='squint', browtilt=-.6)
+        img = kdone(S, dof=(4.2, .06))
+        return chips(img, [('PETTY MODE: ON', RED)], k=st / .25)
+    if i == 1:
+        c = cam(k, ((-.2, 3.1, 3.6), (-1.3, 2.3, -.7), 46), ((-.6, 2.9, 3.0), (-1.3, 2.2, -.7), 42), pb=1.0)
+        S = KI(c, lt, potatoes=True)
+        h = guy(S, 'george', (-1.4, 0, -1.0), .15, P=CHOP(lt), expr='determined'); hold_knife(S, h)
+        C7.box(S, (-1.25, 1.2, -.15), (.7, .05, .38), '#8a6440', .25)
+        for x in (-1.85, -.65):
+            for z in (-.45, .15): C7.box(S, (x, .6, z), (.05, .6, .05), '#3a2a1e', .3)
+        C7.box(S, (-1.25, 1.27, -.15), (.45, .025, .28), '#b88a5a', .2)
+        C7.potato(S, (-1.0, 1.38, -.1), 1.2, 4)
+        for j in range(int(cl(st / 1.6) * 9)): C7.chip(S, (-1.55 + .06 * j, 1.31 + .004 * j, -.2 + .03 * (j % 3)), 1.0, j)
+        img = kdone(S, dof=(3.2, .05))
+        return holo(img, S, (-1.4, 3.4, -1.5), pan_big('SLICE THICKNESS', 'PAPER', 'thin. very thin.', CYAN, WHT, '1 mm', YEL, 70), (480, 160), k=st / .25)
+    p = (0, 0, .5); c = ccu(p, k, -.2, d0=2.4, d1=2.1)
+    S = KI(c, lt)
+    h = guy(S, 'george', p, 0, P=A(st, [(0, REST), (.1, pz(armR=(2.3, -.3, 1.5), handR='grab', head=(-.05, .1, 0)))]), expr='excited', eyes='wide'); hold_chip(S, h)
+    img = kdone(S, dof=(3.8, .06))
+    return chips(img, [('SEE-THROUGH!', YEL)], k=st / .25)
 
-# ================================================================== s07 nobody took it
+# ================================================================== s07 fries rock hard, salt mountain, take that
 @shot('s07')
 def s07(u, lt, Tn):
-    tn = Wd('s07', 'not', 1.3) - .1; to = Wd('s07', 'ouch', 2.25) - .1
-    i, st, sd = sub(lt, [0, tn, to])
-    k = st / sd
-    if i == 0:   # the $20 bill alone on the desk
-        c = cam(k, ((-2.7, 1.8, -1.0), (-2.95, 1.1, -1.75), 40), ((-2.8, 1.65, -1.25), (-2.95, 1.1, -1.75), 36), pb=2.0)
-        S = scene(c); SX.office2(S, lt)
-        bill(S, (-2.95, 1.072, -1.75), Rx(-PI / 2) @ Rz(.3 + .02 * math.sin(lt * 2)), 1.2)
-        img = done(S)
-        return holo(img, S, (-2.95, 1.15, -1.75), pan_big('TAKERS', '0', '$20 still unclaimed', RED, RED, None, None, 90), (420, 190), k=st / .25, col=RED, top=240)
-    if i == 1:   # wide: tumbleweed, slumped trio
-        c = cam(k, ((-2.5, 1.2, 6.2), (0, 1.8, .6), 46), ((-1.5, 1.1, 5.8), (0, 1.9, .6), 44), pb=1.0)
-        S = scene(c); SX.office2(S, lt)
-        for nm in FOUND: guy(S, nm, P=SLUMP, smile=-1, brow=-.6)
-        x = lerp(-4, 3, st / sd)
-        S.rs.cvx(V(x, .35, 2.4), CL.cvx.hull([(math.cos(a) * .32, math.sin(a) * .32, z) for a in np.linspace(0, 6, 7) for z in (-.25, .25)] + [(0, 0, .33), (0, 0, -.33)]), M('#9a7a4a', .1), Rz(-lt * 5) @ Ry(.4))
-        img = done(S)
-        return chips(img, [('NOT ONE PERSON', RED)], k=st / .3)
-    p = FOUND['steve']
-    c = cam(k, ((.6, 2.4, 2.6), (p[0], 2.7, p[2]), 38), ((.4, 2.4, 2.2), (p[0], 2.72, p[2]), 34))
-    S = scene(c, shake=.04 * cl(1 - st / .5)); SX.office2(S, lt)
-    guy(S, 'steve', p, .15, P=gest(st, [(0, SLUMP), (.02, FACEPALM)], 3.5, .3), smile=-1, brow=-.7)
-    img = done(S)
-    return bubble(img, S, (p[0] + .1, 3.05, p[2]), 'OUCH.', k=st / .2, sz=44, col=RED, who='STEVE')
+    t1 = Wd('s07', 'dumps', 1.4) - .2; t2 = Wd('s07', 'take', 3.3) - .15
+    i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
+    if i == 0:
+        c = cam(k, ((2.2, 2.9, 4.0), (-1.0, 2.5, -1.7), 42), ((1.6, 2.8, 3.4), (-1.0, 2.5, -1.7), 40), pb=1.0)
+        S = KI(c, lt)
+        guy(S, 'george', (-1.3, 0, -.9), .5, P=STIR(lt * 1.5), expr='angry')
+        img = kdone(S, dof=(3.6, .05))
+        return holo(img, S, (-.5, 3.4, -3.0), pan_big('FRY MODE', 'ROCK HARD', None, ORG, WHT, 'MAX', RED, 62), (460, 130), k=st / .25, col=ORG)
+    if i == 1:
+        c = cam(k, ((1.0, 2.6, 2.6), (1.2, 1.8, -1.8), 46), ((.6, 2.4, 2.0), (1.2, 1.9, -1.8), 42), pb=1.0)
+        S = KI(c, lt)
+        h = guy(S, 'george', (.6, 0, -.9), -.2, P=SALTP(lt), expr='angry'); hold_salt(S, h)
+        C7.plate(S, (1.4, 1.27, -1.9), 1.0, 1.0, 7)
+        C7.salt_fall(S, (h['hand_r'][0], h['hand_r'][1] - .2, h['hand_r'][2] + .05), lt, 1.0)
+        for j in range(int(cl(st / 1.5) * 10)):
+            S.rs.ell(V(1.4, 1.4 + j * .03, -1.9), V(.22 - j * .02, .03, .22 - j * .02), M('#ffffff', .3, .15))
+        img = kdone(S, dof=(3.4, .05))
+        def pan(P):
+            P.header('SALT LEVEL', WHT, 'DANGER', RED)
+            P.big(P.w / 2, 104, counter(1, 1000, st, 1.0, 'x{:,.0f}'), 62, WHT)
+        return holo(img, S, (.6, 3.9, -1.2), pan, (440, 150), k=st / .25, col=RED)
+    p = (0, 0, .5); c = cam(k, ((0, 1.2, 4.6), (0, 3.0, .5), 50), ((0, 1.1, 5.6), (0, 3.0, .5), 46), pb=1.0)
+    S = KI(c, lt, shake=.05 * math.exp(-st * 4))
+    guy(S, 'george', p, 0, P=padd(A(st, [(0, REST), (.05, FISTPUMP)]), jump(st, .05, .6, .4)), expr='laugh', browtilt=-.6)
+    img = kdone(S)
+    img = shakexy(img, 12 * math.exp(-st * 6), lt)
+    return holo(img, S, (0, 4.1, .5), pan_big('REVENGE', 'TAKE THAT!', None, RED, YEL, '!!!', RED, 66), (440, 130), k=st / .15, col=RED)
 
-# ================================================================== s08 drop love: upload ANY video
+# ================================================================== s08 one bite... crunch! loves them
 @shot('s08')
 def s08(u, lt, Tn):
-    td = Wd('s08', 'dropped', .9) - .3; tr = Wd('s08', 'new', 2.65) - .15; ta = Wd('s08', 'upload', 3.4) - .15
-    i, st, sd = sub(lt, [0, tr, ta])
-    k = st / sd
-    if i == 0:   # Chad swipes the heart away
-        p = (-.5, 0, .9)
-        c = cam(k, orbit(HEAD(p, 2.5), 2.6, -.4, -.2, .1, 0, 38, .45), orbit(HEAD(p, 2.5), 2.3, -.2, -.05, .1, 1, 38, .5))
-        S = scene(c); SX.office2(S, lt)
-        P = gest(lt, [(0, pz(armR=(1.3, .3, .5))), (td + .3, pz(armR=(1.4, -.6, .2), torso=(0, .08)))], 3.2, .35)
-        guy(S, 'chad', p, -.15, P=P, talk=True)
-        img = done(S)
-        def pan(P):
-            kk = cl((lt - td - .3) / .4)
-            P.header('FEATURES', CYAN)
-            P.row(54, 'Video upload', 'KEEP', GRN, GRN)
-            P.row(92, 'Dating / matching', 'DELETED' if kk > .5 else 'ON', RED if kk > .5 else PINK, PINK)
-            if kk > .5: P.rect((40, 92 + 15, 40 + (P.w - 120) * min(1, kk * 1.5 - .5), 92 + 17), RED + (255,))
-            heart(P, P.w - 70 + 60 * kk, 160, 18, PINK + (int(255 * (1 - kk)),))
-        return holo(img, S, (p[0], 3.15, p[2]), pan, (520, 190), k=lt / .3)
-    if i == 1:   # NEW RULE: low angle, Steve slams the desk
-        p = (0, 0, .9)
-        c = cam(k, ((.3, 1.5, 3.2), (0, 2.6, .9), 44), ((.2, 1.4, 2.8), (0, 2.7, .9), 42))
-        S = scene(c, shake=.05 * cl(1 - st / .3)); SX.office2(S, lt)
-        guy(S, 'steve', p, 0, P=gest(st, [(0, REST), (.02, pz(armR=(1.6, .1, .1), armL=(.3, .2, .5), head=(-.12, 0, 0)))], 3.4, .3), talk=True, brow=.6)
-        img = done(S)
-        return tag(img, 360, 300, 'NEW RULE', CYAN, 40, k=st / .2)
-    c = cam(k, orbit((0, 1.8, .9), 5.2, -.5, .3, .9, 0, 42, .6), orbit((0, 1.8, .9), 4.8, .3, .55, .8, 1, 42, .6), pb=1.1)
-    S = scene(c); SX.office2(S, lt)
-    guy(S, 'chad', P=gest(st, [(0, REST), (.1, CHEER)]), smile=1)
-    guy(S, 'steve', P=padd(gest(st, [(0, REST), (.05, POINT)]), dict(bob=.0)), smile=1, talk=True)
-    guy(S, 'jawed', P=padd(gest(st, [(0, REST), (.2, CHEER)]), dict(bob=.15 * abs(math.sin(lt * 7)))), smile=1)
-    img = done(S)
-    def pan(P):
-        P.header('UPLOAD', CYAN, 'ANY VIDEO', GRN)
-        items = [('Cats', 'OK'), ('Music', 'OK'), ('Vlogs', 'OK'), ('Anything', 'OK')]
-        for j, (a, b) in enumerate(items):
-            if st > j * .3: P.row(54 + j * 36, a, b, GRN, CYAN)
-    img = holo(img, S, (0, 3.15, 1.2), pan, (520, 210), k=st / .3)
-    return chips(img, [('ANY VIDEO', GRN), ('FREE', CYAN)], k=st / .3)
+    t1 = Wd('s08', 'crunch', 1.8) - .1; t2 = Wd('s08', 'loves', 3.0) - .25
+    i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
+    p = (.4, 0, .5)
+    if i == 0:
+        c = ccu(p, k, -.3)
+        S = DI(c, lt)
+        h = guy(S, 'rich', p, -.1, P=A(st, [(0, REST), (.3, pz(armR=(1.9, -.2, 1.6), handR='grab', head=(.05, 0, 0)))]), expr='sceptic', browLR=(.4, -.2)); hold_chip(S, h)
+        img = ddone(S, dof=(4.6, .06))
+        return chips(img, [('ONE BITE...', CYAN)], k=st / .25)
+    if i == 1:
+        c = ccu(p, k, .2, d0=2.4, d1=2.2)
+        S = DI(c, lt, shake=.04 * math.exp(-st * 5))
+        h = guy(S, 'rich', p, -.1, P=pv(EAT, squash=.05 * math.exp(-st * 6)), expr='shock', eyes='wide', mouth=.4); hold_chip(S, h)
+        img = ddone(S, dof=(4.2, .06))
+        img = flash(img, .5 * math.exp(-st * 8), (255, 230, 160))
+        img = shakexy(img, 10 * math.exp(-st * 7), lt)
+        return bubble(img, S, (p[0], 3.5, p[2]), 'CRUNCH!', k=st / .12, sz=44, col=YEL)
+    c = cam(k, ((-.6, 1.6, 6.0), (.4, 2.9, .5), 46), ((.6, 1.4, 5.0), (.4, 3.0, .5), 44), pb=1.0)
+    S = DI(c, lt)
+    h = guy(S, 'rich', p, -.1, P=padd(A(st, [(0, EAT), (.1, CHEER)]), bounce(lt, 1.8, .4)), expr='love'); hold_plate(S, h, 'l')
+    img = ddone(S)
+    return holo(img, S, (p[0], 4.2, p[2]), pan_big('REVIEW', '10/10', 'he LOVES them', PINK, WHT, 'WOW', PINK, 80), (440, 150), k=st / .2, col=PINK)
 
-# ================================================================== zoo (daytime)
-DAY = dict(sky=('#5fb0ff', '#dff1ff'), sun=(-.5, .75, .45), sun_col='#fff2dc', amb_col='#9ab4d8', fog=.004, fogc='#cfe6ff')
-def tree(S, x, z, s=1.0, seed=0):
-    rng = random.Random(seed + int(x * 10) + int(z * 7))
-    S.rs.cvx(V(x, 1.0 * s, z), PM._tbox(.16 * s, .16 * s, 1.0 * s, .8), M('#6a4428'))
-    for j in range(3):
-        S.rs.cvx(V(x + rng.uniform(-.4, .4) * s, (2.4 + j * .6) * s, z + rng.uniform(-.3, .3) * s), PM.blob(rng, (1.0 - j * .2) * s, 14, (1, .8, 1)), M(('#3f8a44', '#4a9a4c', '#58aa52')[j], .05))
-def elephant(S, p, yaw=0.0, lt=0.0, s=1.0):
-    Yw = Ry(yaw); O = V(*p)
-    def Wp(q): return O + Yw @ (V(*q) * s)
-    g = '#8c92a6'; g2 = '#7a8094'
-    S.rs.cvx(Wp((0, 2.2, 0)), CL.cvx.hull(np.array([(sx * w, y, z) for sx in (-1, 1) for y, z, w in ((.9, 1.4, .8), (.9, -1.5, .8), (-.8, 1.4, .95), (-.8, -1.5, .9), (0, 1.65, 1.1), (0, -1.7, 1.05), (1.0, 0, .9), (-.95, 0, 1.0))]) * s), M(g, .05), Yw)
-    for sx in (-1, 1):
-        for sz in (-1, 1):
-            ph = math.sin(lt * 2 + sx + sz * 2) * .05
-            S.rs.cvx(Wp((sx * .6, .75, sz * 1.0 + ph)), PM._tbox(.3 * s, .3 * s, .75 * s, .95), M(g2, .05), Yw)
-    hb = Wp((0, 2.7, 1.85)); Rh = Yw @ Rx(.1 * math.sin(lt * 1.2))
-    S.rs.cvx(hb, CL.cvx.hull(np.array([(sx * .7, .6, -.5) for sx in (-1, 1)] + [(sx * .75, -.4, -.5) for sx in (-1, 1)] + [(sx * .55, .5, .5) for sx in (-1, 1)] + [(sx * .45, -.55, .45) for sx in (-1, 1)] + [(0, .75, 0), (0, -.65, .2)]) * s), M(g, .05), Rh)
-    for sx in (-1, 1):
-        S.rs.cvx(hb + Rh @ V(sx * .9, .05, -.25) * s, CL.cvx.hull(np.array([(0, .6, 0), (sx * .55, .4, -.1), (sx * .6, -.3, -.1), (sx * .1, -.7, 0), (0, 0, .06), (sx * .3, 0, -.08)]) * s), M('#9aa0b4', .05), Rh @ Ry(sx * (.3 + .25 * math.sin(lt * 4 + sx))))
-        S.rs.pbox(hb + Rh @ V(sx * .33, .2, .52) * s, V(.06, .07, .02) * s, M('#141418', .3), Rh)
-        S.rs.cvx(hb + Rh @ V(sx * .35, -.4, .5) * s, CL.cvx.hull(np.array([(0, 0, 0), (.06, 0, 0), (0, .06, 0), (.02, -.15, .4)]) * s), M('#f4efe0', .2), Rh @ Rx(.3))
-    q = hb + Rh @ V(0, -.25, .5) * s; R = Rh @ Rx(.25)
-    for i in range(9):
-        R = R @ Rx(.12 + .1 * math.sin(lt * 2.2 - i * .5)) @ Rz(.06 * math.sin(lt * 1.7 - i * .4))
-        L = .26 * s
-        S.rs.cvx(q + R @ V(0, -L / 2, 0), PM._tbox((.2 - i * .012) * s, (.2 - i * .012) * s, L / 2 + .01, .92), M(g, .05), R)
-        q = q + R @ V(0, -L, 0)
-    return q
-def zoo_set(S, lt):
-    for i in range(14): S.rs.pbox(V(-7 + i * 1.1, .6, 2.6), V(.05, .6, .05), M('#6a4a2a'))
-    S.rs.pbox(V(0, 1.05, 2.6), V(7.5, .05, .05), M('#6a4a2a')); S.rs.pbox(V(0, .5, 2.6), V(7.5, .05, .05), M('#6a4a2a'))
-    for x, z, s in ((-5, -6, 1.3), (5.5, -5, 1.5), (-2, -10, 1.8), (3, -12, 2.0), (-8, -3, 1.1), (8, -2, 1.2), (0, -15, 2.2)): tree(S, x, z, s)
-    S.rs.pbox(V(0, 2, -22), V(30, 3, 1), M('#7dbb6a', .05))
-    S.box(V(-4.2, 2.2, 3.0), V(1.3, .4, .06), None, '#ffffff', tex=world.img_tex,
-          tp={'img': np.asarray(world.textimg(['SAN DIEGO ZOO'], size=(512, 128), bg='#2f6a3a', fg='#fff6d0', border='#1f4a2a', fs=48).convert('RGBA'), np.float32) / 255})
-    S.rs.pbox(V(-4.2, 1.0, 3.0), V(.06, 1.0, .06), M('#5a3a20'))
-def zoo_gate(S, lt):
-    for sx in (-1, 1):
-        S.rs.pbox(V(sx * 2.4, 2.2, 0), V(.35, 2.2, .35), M('#a0784a', .1))
-        S.rs.cvx(V(sx * 2.4, 4.6, 0), CL.cvx.hull([(a, b, c) for a in (-.45, .45) for b in (0, .2) for c in (-.45, .45)] + [(0, .6, 0)]), M('#5a8a3a', .1))
-    S.box(V(0, 4.1, 0), V(2.2, .55, .12), None, '#ffffff', tex=world.img_tex,
-          tp={'img': np.asarray(world.textimg(['SAN DIEGO ZOO'], size=(640, 160), bg='#2f6a3a', fg='#fff6d0', border='#ffd27a', fs=64).convert('RGBA'), np.float32) / 255})
-    for x, z, s in ((-5, -4, 1.3), (4.5, -5, 1.6), (-1, -9, 1.9), (6, -1, 1.1), (-6.5, 1, 1.0)): tree(S, x, z, s)
-def zoo_g():
-    a = r3.hexc('#8fcf6a'); b = r3.hexc('#86c562'); p_ = r3.hexc('#d8c08a')
-    def f(x, z):
-        k = ((np.floor(x / 2.5) + np.floor(z / 2.5)) % 2 == 0)
-        col = np.where(k[:, None], a[None], b[None])
-        path = (np.abs(z - 4.2) < 1.1) | ((np.abs(x) < 1.2) & (z > 4))
-        return np.where(path[:, None], p_[None], col).astype(np.float32)
-    return f
-def zscene(c, shake=0.0):
-    return SX.scene2(c, SX.DAY2, shake=shake, lt=CUR[0])
-FILMP = FILM
+# ================================================================== s09 everybody wants Saratoga Chips
 @shot('s09')
 def s09(u, lt, Tn):
-    tj = Wd('s09', 'jawed', 1.3) - .15; tp = Wd('s09', 'points', 2.65) - .2; ts = Wd('s09', 'and', 4.85) - .1
-    i, st, sd = sub(lt, [0, tj, tp, ts])
-    k = st / sd
-    if i == 0:   # zoo entrance establishing
-        c = cam(k, ((1.2, 1.8, 11.0), (0, 3.2, 0), 44), ((.4, 2.2, 9.0), (0, 3.4, 0), 42), pb=1.3)
-        S = zscene(c); SX.zoo2(S, lt)
-        p, mv = walk_in(lt, 0, tj + .3, (-1.0, 0, 6.5), (-.2, 0, 3.0))
-        guy(S, 'jawed', p, PI, P=walkp(lt), ph=2)
-        img = done(S, SX.zoo_ground2(CUR[0]), dof=(9.0, .06))
-        return chips(img, [('APRIL 23, 2005', CYAN), ('SAN DIEGO ZOO', GRN)], k=st / .3)
-    if i == 1:   # tracking side shot: Jawed walking with the camcorder
-        x = lerp(-3.5, -1.2, st / sd)
-        jp = (x, 0, 4.2)
-        c = cam(k, ((x - .6, 2.4, 7.4), (x + .3, 2.2, 4.0), 42), ((x - .2, 2.4, 7.0), (x + .5, 2.2, 4.0), 40))
-        S = zscene(c); SX.zoo2(S, lt); elephant(S, (1.3, 0, -2.5), -.5, lt)
-        guy(S, 'jawed', jp, PI / 2, P=padd(walkp(lt), pz(armR=(.4, .1, 1.0))), smile=.6)
-        Rj = Ry(PI / 2)
-        camcorder(S, tuple(V(*jp) + Rj @ V(.55, 1.5, .3)), Rj)
-        img = done(S, SX.zoo_ground2(CUR[0]), dof=(5.0, .06))
-        return chips(img, [('APRIL 23, 2005', CYAN), ('SAN DIEGO ZOO', GRN)])
-    jp = (-.6, 0, 4.2)
-    yaw = PI * .9
-    if i == 2:   # over the shoulder: he points the camera at the elephants
-        c = cam(k, ((-2.8, 3.6, 7.8), (.9, 2.2, -2.0), 42), ((-2.4, 3.5, 7.3), (1.0, 2.3, -2.0), 40), pb=1.0)
-        S = zscene(c); SX.zoo2(S, lt)
-        elephant(S, (1.3, 0, -2.5), -.5, lt); elephant(S, (4.6, 0, -5.5), -.9, lt + 1.3, .85)
-        guy(S, 'jawed', jp, yaw, P=gest(st, [(0, pz(armR=(.4, .1, 1.0))), (.05, FILMP)]), ph=2)
-        Rj = Ry(yaw); camcorder(S, tuple(V(*jp) + Rj @ V(.0, 2.6, .55)), Rj)
-        img = done(S, SX.zoo_ground2(CUR[0]), dof=(7.0, .06))
-        return tag(img, 560, 330, 'REC', RED, 26, k=st / .2)
-    # POV through the viewfinder
-    c = cam(k, ((-.6, 2.7, 5.4), (1.3, 2.5, -2.5), 36), ((-.55, 2.7, 5.0), (1.3, 2.6, -2.5), 32), pb=1.0)
-    S = zscene(c); SX.zoo2(S, lt); elephant(S, (1.3, 0, -2.5), -.5, lt)
-    img = done(S, SX.zoo_ground2(CUR[0]), dof=(6.0, .03))
-    pil = Image.fromarray(img).convert('RGBA'); d = ImageDraw.Draw(pil)
-    for (x, y, sx, sy) in ((60, 260, 1, 1), (660, 260, -1, 1), (60, 1180, 1, -1), (660, 1180, -1, -1)):
-        d.line([(x, y), (x + 60 * sx, y)], fill=(255, 255, 255, 255), width=5); d.line([(x, y), (x, y + 60 * sy)], fill=(255, 255, 255, 255), width=5)
-    if (lt * 2) % 1 < .6: d.ellipse((80, 290, 106, 316), fill=(255, 40, 40, 255))
-    d.text((118, 303), 'REC  00:00:0%d' % min(9, int(st * 3)), font=fnt(26, 'xb'), fill=(255, 255, 255, 255), anchor='lm')
-    img = np.array(pil.convert('RGB'))
-    return img
+    i, st, sd = sub(lt, [0]); k = st / sd
+    c = cam(k, ((-1.6, 3.2, 8.6), (0, 2.5, -.5), 46), ((.8, 3.0, 7.6), (0, 2.6, -.5), 44), pb=1.0)
+    S = DI(c, lt)
+    for j, (nm, x, z, yw) in enumerate((('guestw', -2.2, .2, .4), ('rich', -.7, .6, .1), ('waiter', .8, .5, -.1), ('george', 2.2, .1, -.4))):
+        h = guy(S, nm, (x, 0, z), yw, P=padd(A(st, [(0, REST), (.1 + .12 * j, pv(HOLD_UP, handR='grab'))]), bounce(lt, 1.7, .3, j)), expr=('excited', 'laugh', 'happy', 'smug')[j])
+        hold_plate(S, h)
+    img = ddone(S)
+    return holo(img, S, (0, 4.0, .3), pan_big('NEW HIT', 'SARATOGA', 'CHIPS', YEL, YEL, 'HOT', RED, 76), (480, 160), k=st / .25, col=YEL)
 
+# ================================================================== s10 plot twist: historians, cookbook 1817
 @shot('s10')
 def s10(u, lt, Tn):
-    tr = Wd('s10', 'really', .6) - .2; tn = Wd('s10', 'nineteen', 2.8) - .15; th = Wd('s10', 'history', 5.0) - .15
-    i, st, sd = sub(lt, [0, tr, tn, th])
-    k = st / sd
-    jp = (-.6, 0, 4.2)
-    if i == 0:   # Jawed to camera
-        c = cam(k, ((-.9, 2.75, 6.6), (-.5, 2.7, 4.2), 36), ((-.8, 2.75, 6.2), (-.5, 2.72, 4.2), 34))
-        S = zscene(c); SX.zoo2(S, lt); elephant(S, (1.3, 0, -2.5), -.5, lt + 5)
-        guy(S, 'jawed', jp, .1, P=gest(st, [(0, FILMP), (.05, pz(armR=(.9, .4, 1.3), armL=(1.3, .2, 1.5)))]), talk=True, smile=.4)
-        img = done(S, SX.zoo_ground2(CUR[0]), dof=(2.4, .1))
-        return bubble(img, S, (-.6, 3.25, 4.2), 'They have...', k=st / .25, sz=30, who='JAWED')
-    if i == 1:   # the trunk: really really really long
-        c = cam(k, ((-.4, 2.3, 4.2), (1.2, 2.3, -.8), 42), ((-.1, 1.8, 3.8), (1.25, 1.6, -.8), 42), pb=1.2)
-        S = zscene(c); SX.zoo2(S, lt)
-        elephant(S, (1.3, 0, -2.5), -.3, lt * 1.6 + 5)
-        img = done(S, SX.zoo_ground2(CUR[0]), dof=(4.0, .06))
-        nr = sum(1 for j in range(3) if st >= Wd('s10', 'really', .6, j) - tr - .05)
-        txt = '"...' + ', '.join(['really'] * max(1, nr)) + ('\nlong trunks"' if st > Wd('s10', 'long', 1.8) - tr - .1 else '')
-        return bubble(img, S, (1.0, 3.0, -.6), txt, k=st / .2, sz=28, who='JAWED', dy=-80)
-    if i == 2:   # 19 seconds
-        c = cam(k, orbit((-.6, 2.0, 4.2), 3.8, .5, .2, .6, 0, 40, .5), orbit((-.6, 2.0, 4.2), 3.4, .2, .05, .5, 1, 40, .5), pb=1.3)
-        S = zscene(c); SX.zoo2(S, lt); elephant(S, (1.3, 0, -2.5), -.5, lt + 5)
-        guy(S, 'jawed', jp, .3, P=gest(st, [(0, REST), (.1, pz(armR=(1.6, .3, .2), head=(0, .2, 0)))]), talk=True, smile=.8)
-        img = done(S, SX.zoo_ground2(CUR[0]), dof=(3.8, .06))
-        sec = min(19, int(st / (sd * .8) * 19))
-        def pan(P):
-            P.header('VIDEO LENGTH', CYAN, 'THAT\'S IT', YEL)
-            P.big(P.w / 2, 100, '0:%02d' % sec, 64)
-            P.rr((30, 150, P.w - 30, 160), 5, fill=(255, 255, 255, 40)); P.rr((30, 150, 30 + (P.w - 60) * sec / 19, 160), 5, fill=RED + (255,))
-        return holo(img, S, (-.6, 3.15, 4.2), pan, (480, 180), k=st / .3)
-    # HISTORY: low angle hero shot
-    c = cam(k, ((-1.6, 1.5, 7.4), (-.3, 2.0, 2.0), 46), ((-1.2, 1.4, 6.8), (-.2, 2.05, 2.0), 44), pb=1.5)
-    S = zscene(c); SX.zoo2(S, lt); elephant(S, (1.3, 0, -2.5), -.5, lt + 5)
-    guy(S, 'jawed', jp, .25, P=gest(st, [(0, REST), (.1, pz(armL=(2.5, .3, .3), armR=(.3, .2, .6), head=(-.15, 0, 0)))]), smile=1)
-    img = done(S, SX.zoo_ground2(CUR[0]), dof=(3.0, .05))
-    img = holo(img, S, (-.6, 3.2, 4.2), pan_big('ARCHIVE', 'VIDEO #1', 'the first upload ever', YEL, WHT, 'HISTORY', YEL, 58), (480, 170), k=st / .3, col=YEL)
-    return chips(img, [('19 SECONDS', CYAN), ('HISTORY', YEL)], k=st / .3)
+    t1 = Wd('s10', 'probably', 2.6) - .3; t2 = Wd('s10', 'english', 4.4) - .3
+    i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
+    p = (0, 0, .5)
+    if i == 0:
+        c = mid(k, p, .3, 5.6)
+        S = OH(c, lt, shake=.03 * math.exp(-st * 5))
+        guy(S, 'historian', p, 0, P=A(st, [(0, REST), (.15, pv(POINT, handR='point'))]), expr='smug', talk=True)
+        img = odone(S)
+        img = flash(img, .45 * math.exp(-st * 7))
+        return holo(img, S, (0, 3.9, .5), pan_big('WAIT A MINUTE', 'PLOT TWIST', None, ORG, YEL, '!', ORG, 64), (480, 130), k=st / .15, col=ORG)
+    if i == 1:
+        c = ccu(p, k, -.3)
+        S = OH(c, lt)
+        guy(S, 'historian', p, 0, P=A(st, [(0, REST), (.1, SHRUG)]), expr='sceptic', talk=True)
+        img = odone(S, dof=(4.6, .06))
+        return holo(img, S, (0, 3.9, .5), pan_big('HISTORIANS SAY', 'EXAGGERATED', 'probably', ORG, WHT, 'MYTH?', ORG, 50), (520, 150), k=st / .25, col=ORG)
+    c = cam(k, ((-1.6, 2.7, 6.4), (0, 2.7, .5), 44), ((.6, 2.6, 5.4), (0, 2.8, .5), 42), pb=1.0)
+    S = OH(c, lt)
+    h = guy(S, 'historian', p, .1, P=A(st, [(0, REST), (.1, pz(armR=(1.9, .1, .9), handR='grab', armL=(.4, .3, .5), head=(.15, 0, 0)))]), expr='excited', talk=True); hold_book(S, h)
+    img = odone(S, dof=(4.0, .06))
+    ky = Wd('s10', 'eighteen', 6.2, 0) - t2
+    def pan(P):
+        P.header('ENGLISH COOKBOOK', CYAN, '1817', YEL)
+        P.big(P.w / 2, 98, 'FRIED POTATO', 40, WHT)
+        P.big(P.w / 2, 140, 'SHAVINGS', 40, YEL)
+        if st > ky: P.text(P.w / 2, 178, '36 years before George!', 17, (190, 210, 240), 'mm', 'semi')
+    return holo(img, S, (0, 4.0, .5), pan, (480, 200), k=st / .25)
 
-# ================================================================== s11 first video ever (player)
-def player_tex(t, pr):
-    def d(P):
-        P.rect((0, 0, P.w, P.h), (18, 18, 22, 255))
-        P.rect((0, 0, P.w, 290), (70, 130, 60, 255)); P.rect((0, 200, P.w, 290), (110, 150, 80, 255))
-        P.rect((240, 110, 380, 210), (140, 146, 166, 255)); P.rect((360, 80, 440, 160), (140, 146, 166, 255)); P.rect((420, 140, 440, 240), (140, 146, 166, 255))
-        P.rect((0, 290, P.w, 296), (90, 90, 110, 255)); P.rect((0, 290, P.w * pr, 296), (255, 40, 50, 255))
-        P.text(20, 330, 'Me at the zoo', 30, WHT, 'lm', 'xb'); P.text(20, 370, 'jawed  •  0:19', 18, (190, 200, 230), 'lm', 'semi')
-    return paint_tex('pl', d, (640, 400), static=False, t=t)
+# ================================================================== s11 Saratoga made chips famous; his own restaurant
 @shot('s11')
 def s11(u, lt, Tn):
-    te = Wd('s11', 'no', 2.15) - .15; tt = Wd('s11', 'thumbnail', 3.18) - .25; ts = Wd('s11', 'smash', 4.0) - .25
-    i, st, sd = sub(lt, [0, te, tt, ts])
-    k = st / sd
-    if i == 0:   # monitor plays "Me at the zoo"
-        c = cam(k, ((-1.6, 2.45, .2), (-2.5, 1.65, -1.92), 46), ((-2.1, 2.3, -.6), (-2.5, 1.6, -1.92), 42))
-        S = scene(c); SX.office2(S, lt)
-        monitor(S, player_tex(lt, cl(lt / 5.5)))
-        img = done(S)
-        return chips(img, [('VIDEO #1', YEL), ('ME AT THE ZOO', CYAN)], k=st / .3)
-    nm = ('chad', 'steve', 'jawed')[i - 1]
-    p = FOUND[nm]
-    side = (-.35, .3, .4)[i - 1]
-    c = cam(k, orbit(HEAD(p, 2.62), 2.0, side, side * .5, .05, 0, 36, .28), orbit(HEAD(p, 2.62), 1.7, side * .5, side * .3, .05, 1, 34, .3), pb=1.9)
-    S = scene(c); SX.office2(S, lt)
-    if nm == 'chad': P = gest(st, [(0, REST), (.05, pz(armR=(1.2, .5, 1.6), armL=(1.2, .5, 1.6), head=(0, 0, .12)))]); kw = dict(brow=.6, smile=-.5)
-    elif nm == 'steve': P = gest(st, [(0, REST), (.05, SHRUG)]); kw = dict(brow=.5, smile=.3)
-    else: P = gest(st, [(0, REST), (.05, pz(armR=(2.2, .4, .4), head=(-.1, -.1, 0)))]); kw = dict(smile=1)
-    guy(S, nm, p, yaw_to(p, c[0]) * .5, P=P, talk=(nm == 'jawed'), **kw)
-    img = done(S)
-    it = [('NO EDITING', RED), ('NO THUMBNAIL', RED), ('NO LIKE BUTTON', RED)][:i]
-    if nm == 'jawed':
-        def pan(P):
-            P.header('SMASH THAT LIKE', RED, '2005', RED)
-            P.rr((30, 56, 150, 126), 12, fill=(255, 255, 255, 14), ol=(255, 255, 255, 120), wd=1.5)
-            P.poly([(60, 110), (60, 80), (75, 80), (90, 60), (100, 64), (96, 80), (120, 80), (116, 110)], fill=(255, 255, 255, 255))
-            P.line([(36, 62), (144, 120)], RED + (255,), 6); P.line([(144, 62), (36, 120)], RED + (255,), 6)
-            P.text(176, 90, 'did not exist yet', 20, WHT, 'lm', 'xb')
-        img = holo(img, S, (p[0], 3.1, p[2]), pan, (480, 150), k=st / .3, col=RED)
-    return chips(img, it, k=1)
+    t1 = Wd('s11', 'and', 2.0) - .2
+    i, st, sd = sub(lt, [0, t1]); k = st / sd
+    if i == 0:
+        c = cam(k, ((-1.4, 2.6, 8.6), (0, 3.4, -3), 46), ((.8, 2.4, 7.6), (0, 3.6, -3), 44), pb=1.0)
+        S = LX(c, lt)
+        for j, (nm, x) in enumerate((('guestw', -1.8), ('rich', 0), ('waiter', 1.8))):
+            h = guy(S, nm, (x, 0, .3 + .3 * (j % 2)), 0, P=padd(A(st, [(0, REST), (.1 + .1 * j, pv(HOLD_UP, handR='grab'))]), bounce(lt, 1.6, .3, j)), expr='excited'); hold_plate(S, h)
+        img = xdone(S)
+        return chips(img, [('SARATOGA', YEL), ('FAMOUS', GRN)], k=st / .25)
+    c = cam(k, ((.6, 1.4, 7.0), (0, 3.6, -3), 46), ((-.2, 1.2, 6.2), (0, 3.8, -3), 44), pb=1.0)
+    S = LX(c, lt, sign="CRUM'S")
+    guy(S, 'george', (0, 0, .5), 0, P=padd(A(st, [(0, REST), (.15, HANDS_HIPS)]), pz()), expr='smug')
+    img = xdone(S)
+    return holo(img, S, (0, 4.2, .5), pan_big('HIS OWN RESTAURANT', "CRUM'S", 'Saratoga County', GRN, WHT, 'OPEN', GRN, 76), (500, 160), k=st / .25, col=GRN)
 
-# ================================================================== s12 everything gets uploaded
-def cat3d(S, p, lt, yaw=0.0, s=1.0):
-    Yw = Ry(yaw); O = V(*p); g = '#f0a040'
-    def Wp(q): return O + Yw @ (V(*q) * s)
-    S.rs.pbox(Wp((0, .32, 0)), V(.18, .14, .32) * s, M(g), Yw)
-    S.rs.cvx(Wp((0, .5, .36)), CL.cvx.hull(np.array([(sx * .16, y, z) for sx in (-1, 1) for y in (-.12, .12) for z in (-.12, .1)] + [(0, -.04, .16)]) * s), M(g), Yw)
-    for sx in (-1, 1):
-        S.rs.cvx(Wp((sx * .1, .66, .36)), CL.cvx.hull(np.array([(-.05, 0, -.03), (.05, 0, -.03), (0, 0, .03), (0, .1, 0)]) * s), M(g), Yw)
-        S.rs.pbox(Wp((sx * .07, .52, .47)), V(.025, .03, .01) * s, M('#101010'), Yw)
-        for sz in (-1, 1): S.rs.pbox(Wp((sx * .11, .1, sz * .22 + .05 * math.sin(lt * 14 + sx + sz))), V(.04, .1, .04) * s, M(g), Yw)
-    S.rs.pbox(Wp((0, .5, -.4)), V(.03, .2, .03) * s, M(g), Yw @ Rx(.5 + .3 * math.sin(lt * 5)))
-def upl_panel(lbl, col, art, n):
-    def f(P):
-        P.header(lbl, col, n, col)
-        art(P)
-    return f
-def a_cat(P):
-    w = P.w
-    P.ell((w / 2 - 50, 50, w / 2 + 50, 140), fill=(240, 160, 64, 255))
-    P.poly([(w / 2 - 50, 80), (w / 2 - 38, 36), (w / 2 - 12, 62)], fill=(240, 160, 64, 255)); P.poly([(w / 2 + 50, 80), (w / 2 + 38, 36), (w / 2 + 12, 62)], fill=(240, 160, 64, 255))
-    for sx in (-1, 1): P.ell((w / 2 + sx * 22 - 7, 82, w / 2 + sx * 22 + 7, 100), fill=(20, 20, 20, 255))
-def a_fail(P):
-    w = P.w
-    P.rect((w / 2 - 70, 130, w / 2 + 70, 142), (160, 160, 180, 255))
-    P.ell((w / 2 - 20, 50, w / 2 + 20, 90), fill=(240, 200, 160, 255)); P.line([(w / 2, 90), (w / 2 + 40, 128)], (80, 160, 255, 255), 14)
-    P.text(w / 2 + 64, 66, '!!', 36, RED, 'mm', 'black')
-def a_dog(P):
-    w = P.w
-    P.rect((w / 2 - 60, 100, w / 2 + 60, 142), (255, 140, 180, 255)); P.rect((w / 2 - 60, 92, w / 2 + 60, 102), (255, 240, 240, 255))
-    for j in range(3):
-        P.rect((w / 2 - 30 + j * 30 - 3, 64, w / 2 - 30 + j * 30 + 3, 94), (120, 200, 255, 255)); P.ell((w / 2 - 30 + j * 30 - 6, 50, w / 2 - 30 + j * 30 + 6, 64), fill=(255, 200, 60, 255))
+# ================================================================== s12 big problem: loose chips in barrels, stale
 @shot('s12')
 def s12(u, lt, Tn):
-    tc, tf, td = Wd('s12', 'cats', 3.4) - .15, Wd('s12', 'fails', 3.7) - .1, Wd('s12', 'their', 4.2) - .1
-    i, st, sd = sub(lt, [0, tc, tf, td])
-    k = st / sd
-    if i == 0:   # uploads pour in: wide orbit, counter climbing
-        c = cam(k, ((-1.3, 3.1, 9.4), (-.4, 3.1, 0), 42), ((.2, 3.05, 8.9), (-.4, 3.1, 0), 42), pb=1.0)
-        S = scene(c); SX.office2(S, lt, fg_desk=True)
-        guy(S, 'chad', P=gest(st, [(0, REST), (.3, pz(armR=(2.0, .3, .5)))]), smile=1)
-        guy(S, 'steve', P=gest(st, [(0, REST), (1.0, CHEER)]), smile=1, eyes='wide')
-        guy(S, 'jawed', P=gest(st, [(0, REST), (.6, pz(armL=(1.5, .3, .5)))]), smile=1)
-        img = done(S)
-        n = int(30 * ease(st / sd) ** 2) + 1
-        def pan(P):
-            P.header('NEW UPLOADS', CYAN, 'LIVE', GRN)
-            for j in range(min(4, n)):
-                P.row(54 + j * 36, ('cat_jump.mov', 'my_band_live.avi', 'skate_fail.mpg', 'lol.wmv')[j], 'UPLOADED', GRN, CYAN)
-        return holo(img, S, MASCOT_FG, pan, (540, 190), k=st / .3, top=222)
-    if i == 1:   # cats
-        cx_ = lerp(-3.15, -2.1, ease(cl(st / .8)))
-        c = cam(k, ((cx_ + .9, 1.8, -.05), (cx_, 1.3, -1.55), 42), ((cx_ + .7, 1.65, -.35), (cx_, 1.3, -1.55), 38), pb=1.9)
-        S = scene(c); SX.office2(S, lt)
-        cat3d(S, (cx_, 1.065, -1.55), lt, PI / 2 - .3, .6)
-        img = done(S)
-        return holo(img, S, (cx_, 1.9, -1.55), upl_panel('CATS', YEL, a_cat, '1,204'), (360, 170), k=st / .2, col=YEL)
-    if i == 2:   # fails: Steve slips
-        p = (0, 0, .9)
-        c = cam(k, ((.8, 1.6, 3.6), (0, 2.0, .9), 44), ((.6, 1.5, 3.2), (0, 1.8, .9), 42))
-        S = scene(c); SX.office2(S, lt)
-        P = gest(st, [(0, REST), (.02, pz(legL=(-.9, 0), legR=(.4, .3), armL=(2.4, .9, .3), armR=(2.0, .9, .2), torso=(-.35, .2), bob=-.15, head=(-.2, 0, .2)))], 3.4, .4)
-        guy(S, 'steve', p, .3, P=P, eyes='wide', mouth=.7)
-        img = done(S)
-        return holo(img, S, (0, 3.0, .9), upl_panel('FAILS', RED, a_fail, '3,950'), (360, 170), k=st / .2, col=RED)
-    p = (-.5, 0, .9)
-    c = cam(k, orbit(HEAD(p, 2.5), 2.4, .3, .5, .1, 0, 38, .4), orbit(HEAD(p, 2.5), 2.1, .5, .6, .1, 1, 36, .45))
-    S = scene(c); SX.office2(S, lt)
-    guy(S, 'chad', p, .3, P=gest(st, [(0, REST), (.1, pz(armL=(1.2, .3, 1.8), armR=(1.2, .3, 1.8), torso=(.12, 0), head=(-.1, 0, .1)))]), smile=1, mouth=.4 + .3 * abs(math.sin(lt * 12)))
-    img = done(S)
-    return holo(img, S, (p[0], 3.1, p[2]), upl_panel("DOG'S BIRTHDAY", PINK, a_dog, '12 views'), (400, 170), k=st / .2, col=PINK)
+    t1 = Wd('s12', 'shops', 1.6) - .2; t2 = Wd('s12', 'by', 4.0) - .2
+    i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
+    if i == 0:
+        p = (0, 0, .6); c = ccu(p, k, .3)
+        S = ST(c, lt)
+        guy(S, 'grocer', p, 0, P=A(st, [(0, REST), (.3, FACEPALM)]), expr='sad')
+        img = sdone(S, dof=(4.6, .06))
+        return chips(img, [('BIG PROBLEM', RED)], k=st / .25)
+    if i == 1:
+        c = cam(k, ((-.4, 3.0, 4.6), (-2.0, 1.6, -.9), 44), ((.2, 2.8, 3.8), (-2.0, 1.7, -.9), 42), pb=1.0)
+        S = ST(c, lt)
+        guy(S, 'grocer', (-1.2, 0, -.4), -1.0, P=STIR(lt), expr='happy')
+        img = sdone(S, dof=(3.8, .05))
+        return holo(img, S, (-2.2, 3.4, -.9), pan_big('HOW CHIPS WERE SOLD', 'LOOSE', 'scooped from barrels', ORG, WHT, '1900s', YEL, 76), (500, 160), k=st / .25, col=ORG)
+    c = cam(k, ((-1.0, 2.6, 3.4), (-2.2, 1.4, -.9), 42), ((-1.6, 2.4, 2.8), (-2.3, 1.3, -.9), 38), pb=1.0)
+    S = ST(c, lt, stale=1.0)
+    guy(S, 'grocer', (-.6, 0, -.3), -.9, P=A(st, [(0, REST), (.2, pz(armL=(1.2, .3, .3), armR=(1.0, .6, 1.2), handL='flat', handR='open', head=(.1, -.3, 0), lean=(-.08, 0.)))]), expr='sad', mshape='wavy')
+    img = sdone(S, dof=(3.2, .05))
+    img = grey(img, .35)
+    ks = [Wd('s12', w, d) - t2 for w, d in (('stale', 5.2), ('soggy', 5.8))]
+    def pan(P):
+        P.header('DAY 2', RED, 'YUCK', RED)
+        for j, a in enumerate(('STALE', 'SOGGY')):
+            if st > ks[j] - .15:
+                P.row(58 + j * 40, a, '', WHT); xmark(P, P.w - 50, 72 + j * 40, 11, RED, (st - ks[j] + .15) / .3)
+    return holo(img, S, (-1.6, 3.5, -.6), pan, (420, 150), k=st / .25, col=RED)
 
-# ================================================================== s13 a million views a day
+# ================================================================== s13 Laura Scudder 1926: iron wax paper bags, fill, seal
 @shot('s13')
 def s13(u, lt, Tn):
-    tg = Wd('s13', 'youtube', 1.0) - .15
-    i, st, sd = sub(lt, [0, tg])
-    k = st / sd
-    if i == 0:   # a few months later: city time-lapse through the window
-        c = cam(k, ((.4, 3.3, 6.8), (0, 4.4, -12), 50), ((-.2, 3.2, 5.8), (0, 4.3, -12), 46), pb=1.0)
-        S = scene(c); SX.office2(S, lt)
-        for j, nm in enumerate(('chad', 'steve', 'jawed')):
-            guy(S, nm, (-1.2 + j * 1.2, 0, -1.6 + .3 * (j == 1)), PI + .15 * (j - 1), P=pz(head=(-.15, .2 * (j - 1), 0)))
-        img = done(S)
-        mo = ('MARCH', 'MAY', 'JULY', 'SEPTEMBER')[min(3, int(st / sd * 4))]
-        return holo(img, S, None, pan_big('A FEW MONTHS LATER', mo, '2005', CYAN, WHT, 'TIME-LAPSE', CYAN, 52), (520, 170), k=st / .25, top=300)
-    tm = Wd('s13', 'million', 2.5) - tg - .1
-    big = st > tm
-    c = cam(k, ((.1, 3.1, 9.6), (-.4, 3.1, 0), 42), ((-.8, 3.05, 8.9), (-.4, 3.1, 0), 41), pb=1.0)
-    S = scene(c, shake=.04 if big else 0); SX.office2(S, lt, fg_desk=True)
-    for j, nm in enumerate(('chad', 'steve', 'jawed')):
-        P = padd(CHEER, dict(bob=.28 * abs(math.sin(lt * 7 + j)))) if big else gest(st, [(0, REST), (.1, pz(head=(-.25, 0, 0)))])
-        guy(S, nm, P=P, smile=1 if big else .3, eyes='wide', look=(0, 1))
-    img = done(S)
-    kk = cl(st / (tm + .2)); v = int(1000000 * (kk ** 3)) if not big else 1000000 + int((st - tm) * 23457)
-    img = holo(img, S, MASCOT_FG, pan_big('VIEWS PER DAY', '{:,}'.format(v), 'Sept 2005', GRN if big else CYAN, GRN if big else WHT, 'LIVE', GRN, 58), (540, 170), k=st / .3, col=GRN if big else CYAN, top=222)
-    if big: img = chips(img, [('1M+ / DAY', GRN), ('GROWING', CYAN)], k=(st - tm) / .3)
-    return img
+    t1 = Wd('s13', 'has', 2.4) - .2; t2 = Wd('s13', 'fill', 5.0) - .3
+    i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
+    if i == 0:
+        p = (0, 0, .5); c = mid(k, p, .2)
+        S = SC(c, lt)
+        guy(S, 'laura', p, 0, P=A(st, [(0, REST), (.2, pv(TALK, handR='open'))]), expr='determined', talk=True)
+        img = cdone(S)
+        img = chips(img, [('1926', YEL), ('CALIFORNIA', ORG)], k=st / .25)
+        return holo(img, S, (0, 3.8, .5), pan_big('MEET', 'LAURA SCUDDER', 'chip maker', CYAN, WHT, 'CEO', YEL, 52), (520, 150), k=(st - .4) / .25)
+    if i == 1:
+        c = cam(k, ((2.2, 3.4, 3.4), (-.2, 1.8, -1.6), 46), ((1.6, 3.2, 2.8), (-.2, 1.7, -1.6), 42), pb=1.0)
+        S = SC(c, lt)
+        h = guy(S, 'wk1', (-.2, 0, -1.25), 0, P=IRONP(lt), expr='determined'); hold_iron(S, h)
+        img = cdone(S, dof=(3.2, .05))
+        return chips(img, [('IRON', ORG), ('WAX PAPER', YEL), ('INTO BAGS', CYAN)], k=st / .25)
+    p = (.5, 0, .5); c = two(k, 6.8, .2)
+    S = SC(c, lt)
+    h = guy(S, 'wk2', (-.9, 0, .5), .3, P=A(st, [(0, REST), (.15, pv(HOLD_UP, handR='grab'))]), expr='happy'); hold_bag(S, h, wax=True)
+    h2 = guy(S, 'laura', (.9, 0, .5), -.3, P=A(st, [(0, REST), (.3, THUMBS)]), expr='smug')
+    img = cdone(S)
+    ks = [0.0, Wd('s13', 'seal', 6.6) - t2]
+    def pan(P):
+        P.header('THE METHOD', CYAN, '1926', YEL)
+        P.row(58, '1  IRON INTO A BAG', 'OK', WHT, GRN)
+        P.row(98, '2  FILL WITH CHIPS', 'OK', WHT, GRN)
+        if st > ks[1] - .1: P.row(138, '3  SEAL IT SHUT', 'OK', YEL, GRN)
+    return holo(img, S, (0, 3.9, .5), pan, (480, 180), k=st / .25)
 
-# ================================================================== s14 Google knocks: $1.65B
-def door(S, lt, open_=0.0, knock=0.0):
-    # partition wall holding the door (right side of the office)
-    S.rs.pbox(V(7.48, 5.25, 1.25), V(1.51, 5.25, .1), M('#1a2042'))
-    S.rs.pbox(V(5.0, 7.75, 1.25), V(.97, 2.85, .1), M('#1a2042'))
-    S.rs.pbox(V(5.0, 2.3, 1.2), V(.75, 2.3, .1), M('#ffe0b0', .1, 1.3))
-    S.rs.pbox(V(5.0, 4.75, 1.25), V(.95, .15, .14), M('#1a1f3a')); S.rs.pbox(V(4.15, 2.3, 1.25), V(.12, 2.4, .14), M('#1a1f3a')); S.rs.pbox(V(5.85, 2.3, 1.25), V(.12, 2.4, .14), M('#1a1f3a'))
-    R = Ry(open_ * 1.4) @ Rz(.01 * knock)
-    S.rs.pbox(V(4.3, 2.2, 1.32) + R @ V(.7, 0, 0), V(.7, 2.2, .06), M('#5a3a2a', .2), R)
-    S.rs.pbox(V(4.3, 2.2, 1.25) + R @ V(1.25, 0, .1), V(.06, .06, .06), M('#e0c060', .6), R)
+# ================================================================== s14 fresh crunchy chips you could take anywhere
 @shot('s14')
 def s14(u, lt, Tn):
-    tk = Wd('s14', 'knocked', .7) - .3; tp = Wd('s14', 'price', 1.95) - .15; tb = Wd('s14', 'billion', 3.85) - .12
-    tk = Wd('s14', 'knocked', .7) - .05; tg = tk - .08
-    tw = tk + .6
-    i, st, sd = sub(lt, [0, tg, tw, tp, tb])
-    k = st / sd
-    op = cl((lt - tk - .4) / .4)
-    if i == 0:   # Google HQ at night
-        c = cam(k, ((-1.5, 2.2, 12.5), (0, 5.4, -6), 46), ((-.8, 2.0, 11.3), (0, 5.6, -6), 46), pb=1.0)
-        S = SX.scene2(c, SX.NIGHT_CAMPUS, lt=lt); SX.google_hq(S, lt)
-        img = done(S, SX.campus_ground(), dof=(14.0, .06))
-        return chips(img, [('GOOGLE', CYAN), ('OCT 2006', YEL)], k=st / .2)
-    i -= 1
-    if i == 0:   # the door: knock knock
-        c = cam(k, ((1.2, 2.8, 8.6), (4.6, 2.5, 1.2), 42), ((1.7, 2.7, 7.8), (4.8, 2.5, 1.2), 40), pb=1.0)
-        S = scene(c); SX.office2(S, lt)
-        door(S, lt, 0, math.sin(lt * 40) if tk < lt < tk + .8 else 0)
-        guy(S, 'jawed', (2.2, 0, .3), .9, P=gest(st, [(0, REST), (.25, pz(head=(0, .5, 0)))]), look=(1, 0))
-        img = done(S)
-        if lt > tk: img = bubble(img, S, (5.0, 3.3, 1.3), 'KNOCK KNOCK', k=(lt - tk) / .2, sz=34, col=YEL)
-        return img
-    cx = lerp(5.6, 3.4, ease((lt - tw) / 1.0))
-    walking = lt < tw + 1.0
-    if i == 1:   # door opens, Google walks in (wide)
-        c = cam(k, ((.2, 2.9, 9.6), (3.2, 2.3, 1.4), 44), ((.8, 2.8, 8.8), (3.4, 2.4, 1.4), 42), pb=1.0)
-        S = scene(c); SX.office2(S, lt)
-        door(S, lt, max(op, cl(st * 3)))
-        guy(S, 'ceo', (cx, 0, 1.7), -PI / 2 + .3 if walking else -.6, P=walkp(lt) if walking else REST, smile=.6)
-        for nm, pp, yw in (('chad', (.2, 0, .7), .9), ('steve', (1.2, 0, .1), .9), ('jawed', (2.0, 0, -.6), .7)):
-            guy(S, nm, pp, yw, P=gest(st, [(0, REST), (.3, pz(head=(0, .3, 0)))]), eyes='wide')
-        img = done(S)
-        return chips(img, [('GOOGLE', CYAN), ('OCT 2006', YEL)], k=st / .3)
-    if i == 2:   # the CEO names a price
-        p = (3.4, 0, 1.7)
-        c = cam(k, orbit(HEAD(p, 2.7), 2.6, -.9, -.7, .0, 0, 38, .45), orbit(HEAD(p, 2.7), 2.2, -.7, -.55, .0, 1, 36, .5))
-        S = scene(c); SX.office2(S, lt); door(S, lt, 1.0)
-        guy(S, 'ceo', p, -.7, P=gest(st, [(0, REST), (.1, pz(armR=(1.3, .1, 1.2), armL=(.3, .2, .5)))]), talk=True, smile=.6)
-        img = done(S)
-        def pan(P):
-            P.header('GOOGLE OFFER', CYAN, 'ACQUISITION', YEL)
-            P.big(P.w / 2, 98, '$ %s' % ('1.65' if st > Wd('s14', 'six', 3.1) - tp else ('1.6' if st > Wd('s14', 'point', 2.6) - tp else '1')), 64, GRN)
-            P.text(P.w / 2, 148, '...', 22, (190, 210, 240), 'mm', 'xb')
-        return holo(img, S, (p[0], 3.25, p[2]), pan, (480, 170), k=st / .3)
-    # BILLION: shocked faces, low angle zoom
-    c = cam(k, ((1.1, 1.7, 4.2), (1.2, 2.7, .1), 46), ((1.15, 1.8, 3.4), (1.2, 2.75, .1), 40), pb=1.3)
-    S = scene(c, shake=.06 * cl(1 - st / .8)); SX.office2(S, lt)
-    for nm, pp, yw in (('chad', (.2, 0, .7), .5), ('steve', (1.2, 0, .1), .4), ('jawed', (2.1, 0, .4), -.3)):
-        guy(S, nm, pp, yw, P=gest(st, [(0, REST), (.02, SHOCK)], 3.4, .3), eyes='wide', mouth=.8)
-    img = done(S)
-    img = holo(img, S, (1.2, 3.3, .1), pan_big('GOOGLE OFFER', '$1,650,000,000', 'in Google stock', GRN, GRN, 'BILLION', GRN, 46), (580, 170), k=1)
-    img = chips(img, [('1.65 BILLION', GRN), ('IN STOCK', YEL)], k=st / .3)
-    return shakexy(flash(img, .5 * cl(1 - st / .15)), 10 * math.exp(-st * 6), lt)
+    i, st, sd = sub(lt, [0]); k = st / sd
+    c = cam(k, ((0, 1.4, 6.4), (0, 3.0, .4), 48), ((0, 1.3, 5.4), (0, 3.2, .4), 46), pb=1.0)
+    S = SC(c, lt)
+    for j, nm in enumerate(('wk1', 'laura', 'wk2')):
+        h = guy(S, nm, (-1.2 + 1.2 * j, 0, .5 - .1 * abs(j - 1)), (.3, 0, -.3)[j], P=padd(A(st, [(0, REST), (.1 + .1 * j, pv(CHEER, handR='grab'))]), bounce(lt, 1.8, .35, j)), expr=('laugh', 'excited', 'happy')[j])
+        hold_bag(S, h, wax=True)
+    img = cdone(S)
+    def pan(P):
+        P.header('SEALED BAG', GRN, 'NEW', GRN)
+        P.row(58, 'FRESH', 'YES', WHT, GRN); P.row(98, 'CRUNCHY', 'YES', WHT, GRN)
+        if st > sd * .55: P.row(138, 'TAKE IT ANYWHERE', 'YES', YEL, GRN)
+    return holo(img, S, (0, 4.2, .4), pan, (460, 180), k=st / .2, col=GRN)
 
-# ================================================================== s15 never made a profit
+# ================================================================== s15 Herman Lay, trunk of his car; today best-selling
 @shot('s15')
 def s15(u, lt, Tn):
-    tn = Wd('s15', 'never', 1.0) - .1; tp = Wd('s15', 'single', 1.75) - .1
-    i, st, sd = sub(lt, [0, tp])
-    k = st / sd
+    t1 = Wd('s15', 'herman', 2.6) - .3; t2 = Wd('s15', 'trunk', 4.4) - .5; t3 = Wd('s15', 'today', 5.6) - .2
+    i, st, sd = sub(lt, [0, t1, t2, t3]); k = st / sd
     if i == 0:
-        p = (3.2, 0, 1.7)
-        c = cam(k, ((1.9, 2.8, 6.6), (2.75, 2.45, 1.3), 42), ((2.2, 2.7, 5.9), (2.85, 2.5, 1.3), 40), pb=1.15)
-        S = scene(c); SX.office2(S, lt); door(S, lt, 1.0)
-        guy(S, 'ceo', p, -.7, P=gest(st, [(0, REST), (.1, SHRUG)]), smile=.8, talk=True)
-        guy(S, 'steve', (1.4, 0, .5), .8, P=gest(st, [(0, REST), (.3, pz(armL=(.6, .3, 1.8), armR=(.6, .3, 1.8)))]), eyes='wide')
-        img = done(S)
-        return holo(img, S, (p[0], 3.25, p[2]), pan_big('YOUTUBE INC.', '$0', 'profit so far', RED, RED, 'P&L', RED, 84), (440, 190), k=st / .3, col=RED)
-    p = (1.6, 0, .6)
-    c = cam(k, orbit(HEAD(p, 2.6), 2.0, .55, .35, .05, 0, 36, .3), orbit(HEAD(p, 2.6), 1.7, .35, .25, .05, 1, 34, .32))
-    S = scene(c); SX.office2(S, lt)
-    guy(S, 'jawed', p, .3, P=gest(st, [(0, REST), (.1, THINK)]), look=(.4, .3), blink=.5 if (lt % 1.2) < .5 else 0)
-    img = done(S)
-    def pan(P):
-        P.header('BALANCE SHEET', CYAN, '2006', CYAN)
-        P.row(54, 'Revenue', '$0', RED, RED); P.row(92, 'Profit', '$0', RED, RED); P.row(130, 'Sale price', '$1.65B', GRN, GRN)
-    img = holo(img, S, (p[0], 3.05, p[2]), pan, (480, 184), k=st / .3)
-    return chips(img, [('NO PROFIT', RED), ('$1.65B', GRN)])
+        a, b = (-2.6, 0, 1.2), (-1.0, 0, .9)
+        p, mv = walk_in(st, 0, sd * .8, a, b)
+        c = wide(k, 'main', 'road30'); S = RD(c, lt, trunk=0.0)
+        h = guy(S, 'herman', p, PI / 2 if mv else .2, P=padd(walkp(lt) if mv else REST, pz(armR=(.1, .2, .3))), expr='happy')
+        img = rdone(S)
+        return chips(img, [('1930s', YEL), ('SALESMAN', CYAN)], k=st / .25)
+    if i == 1:
+        p = (-1.0, 0, .9); c = ccu(p, k, .3)
+        S = RD(c, lt, trunk=0.0)
+        guy(S, 'herman', p, .1, P=A(st, [(0, REST), (.15, WAVE)]), expr='happy', talk=True)
+        img = rdone(S, dof=(4.6, .06))
+        return holo(img, S, (-1.0, 3.9, .9), pan_big('MEET', 'HERMAN LAY', 'Nashville, USA', CYAN, WHT, 'SALES', YEL, 60), (500, 150), k=st / .25)
+    if i == 2:
+        c = cam(k, ((-4.6, 3.3, 2.8), (-2.0, 2.0, -2.6), 44), ((-4.0, 3.1, 2.2), (-2.0, 1.9, -2.6), 40), pb=1.0)
+        S = RD(c, lt, trunk=cl(st / .5))
+        h = guy(S, 'herman', (-2.3, 0, -3.1), -.4, P=A(st, [(0, REST), (.3, pv(HOLD_UP, handR='grab'))]), expr='excited'); hold_bag(S, h)
+        img = rdone(S, dof=(3.6, .05))
+        return holo(img, S, (-1.2, 3.4, -1.9), pan_big('HIS SHOP', 'THE TRUNK', 'of his car', ORG, WHT, 'OPEN', GRN, 66), (480, 150), k=(st - .3) / .25, col=ORG)
+    c = cam(k, ((-1.0, 2.8, 7.6), (0, 2.6, -1), 44), ((.8, 2.6, 6.6), (0, 2.7, -1), 42), pb=1.0)
+    S = ST(c, lt, modern=True)
+    h = guy(S, 'teen1', (-.9, 0, .5), .3, P=padd(A(st, [(0, REST), (.2, pv(HOLD_UP, handR='grab'))]), bounce(lt, 1.6, .3)), expr='excited'); hold_bag(S, h)
+    h2 = guy(S, 'teen2', (.9, 0, .5), -.3, P=A(st, [(0, REST), (.35, pv(CHEER, handL='grab'))]), expr='laugh'); hold_bag(S, h2, 'l', col='#d83a2a')
+    img = sdone(S)
+    return holo(img, S, (0, 4.0, .5), pan_big("TODAY: LAY'S", 'No.1', 'best-selling chip brand', YEL, YEL, 'WORLD', CYAN, 90), (480, 170), k=st / .25, col=YEL)
 
-# ================================================================== s16 recap
+# ================================================================== s16 from a chef's revenge to the world's favorite snack
 @shot('s16')
 def s16(u, lt, Tn):
-    tp = Wd('s16', 'above', 1.3) - .15; tt = Wd('s16', 'to', 2.5) - .15
-    i, st, sd = sub(lt, [0, tp, tt])
-    k = st / sd
-    if i == 0:   # failed dating app: Chad shrug close
-        p = (-.5, 0, .9)
-        c = cam(k, orbit(HEAD(p, 2.6), 2.2, -.3, -.1, .1, 0, 36, .35), orbit(HEAD(p, 2.6), 1.9, -.1, 0, .1, 1, 34, .38))
-        S = scene(c); SX.office2(S, lt)
-        guy(S, 'chad', p, -.1, P=gest(st, [(0, REST), (.05, SHRUG)]), smile=.6)
-        img = done(S)
-        return holo(img, S, (p[0], 3.1, p[2]), pan_big('FROM', 'FAILED DATING APP', None, PINK, WHT, '2005', PINK, 34), (520, 130), k=st / .25, col=PINK)
-    if i == 1:   # pizzeria flash
-        c = cam(k, ((-1.0, 2.0, 9.0), (0, 4.0, -4), 48), ((-.4, 2.6, 8.0), (0, 4.6, -4), 46), pb=1.0)
-        S = SX.scene2(c, SX.NIGHT_STREET, lt=lt)
-        SX.pizzeria_ext2(S, lt)
-        img = done(S, SX.street_ground(lt), dof=(10.0, .1))
-        return tag(img, 360, 300, 'ABOVE A PIZZERIA', ORG, 30, k=st / .2)
-    # to the internet's TV: pull out, trio cheering
-    c = cam(k, ((0, 2.6, 5.2), (0, 2.6, .9), 42), ((0, 3.8, 10.5), (0, 3.0, -1), 52), pb=1.0)
-    S = scene(c); SX.celebration(S, lt)
-    for j, nm in enumerate(FOUND): guy(S, nm, P=padd(CHEER, dict(bob=.15 * abs(math.sin(lt * 6 + j)))), smile=1)
-    img = done(S)
-    def pan(P):
-        P.header("TO THE INTERNET'S TV", CYAN, 'NOW', GRN)
-        playbtn(P, 70, 100, 70); P.text(130, 88, 'YouTube', 34, WHT, 'lm', 'black'); P.text(130, 122, 'billions of views / day', 15, (190, 210, 240), 'lm', 'semi')
-    return holo(img, S, (0, 3.2, 1.2), pan, (520, 160), k=st / .3)
+    t1 = Wd('s16', 'to', 1.6) - .2
+    i, st, sd = sub(lt, [0, t1]); k = st / sd
+    if i == 0:
+        p = (0, 0, .5); c = ccu(p, k, -.3)
+        S = KI(c, lt)
+        h = guy(S, 'george', p, 0, P=A(st, [(0, REST), (.1, pv(HOLD_UP, handR='grab'))]), expr='smug', browtilt=-.5); hold_salt(S, h)
+        img = kdone(S, dof=(4.6, .06))
+        return chips(img, [("A CHEF'S REVENGE", RED)], k=st / .25)
+    c = cam(k, ((0, 1.6, 8.6), (0, 3.0, 0), 50), ((0, 2.0, 7.2), (0, 3.2, 0), 48), pb=1.0)
+    S = LX(c, lt)
+    for j, nm in enumerate(('teen1', 'george', 'laura', 'herman', 'teen2')):
+        h = guy(S, nm, (-2.4 + 1.2 * j, 0, .5 - .3 * (j % 2)), (-.2 + .1 * j), P=padd(CHEER, bounce(lt, 1.7, .35, j)), expr=('laugh', 'excited', 'happy', 'excited', 'laugh')[j])
+        if j in (0, 4): hold_bag(S, h)
+    img = xdone(S)
+    return holo(img, S, (0, 4.2, .3), pan_big("WORLD'S FAVORITE", 'SNACK', None, YEL, YEL, 'No.1', GRN, 86), (480, 140), k=st / .2, col=YEL)
 
-# ================================================================== s17 end: film an elephant + comment CTA
+# ================================================================== s17 ending + CTA
 @shot('s17')
 def s17(u, lt, Tn):
-    tf = Wd('s17', 'maybe', 2.15) - .15; tw = Wd('s17', 'what', 4.07) - .1
-    i, st, sd = sub(lt, [0, tf, tw])
-    k = st / sd
-    if i == 0:   # "if your first idea flops": Steve talks to us
-        p = (0, 0, .9)
-        c = cam(k, orbit(HEAD(p, 2.6), 2.3, .25, .05, .1, 0, 36, .35), orbit(HEAD(p, 2.6), 1.9, .05, -.05, .1, 1, 34, .38), pb=2.0)
-        S = scene(c); SX.office2(S, lt)
-        guy(S, 'steve', p, 0, P=gest(st, [(0, REST), (.1, pz(armR=(1.1, .3, 1.4), armL=(.6, .2, 1.0)))]), talk=True, smile=.5)
-        img = done(S)
-        return holo(img, S, (p[0], 3.1, p[2]), pan_big('IF YOUR FIRST IDEA', 'FLOPS', None, RED, RED, 'TIP', YEL, 56), (440, 140), k=st / .25, col=RED)
-    jp = (-.8, 0, 3.6)
-    if i == 1:   # film an elephant
-        c = cam(k, ((-4.2, 2.6, 8.6), (.2, 2.4, 1.0), 46), ((-3.0, 2.8, 9.0), (0, 2.5, 1.3), 44), pb=1.0)
-        S = zscene(c); SX.zoo2(S, lt); elephant(S, (1.4, 0, -1.6), -.4, lt + 9)
-        yj = 2.74
-        guy(S, 'jawed', jp, yj, P=FILMP, smile=1)
-        camcorder(S, tuple(V(*jp) + Ry(yj) @ V(0, 2.6, .55)), Ry(yj))
-        img = done(S, SX.zoo_ground2(CUR[0]), dof=(7.0, .06))
-        return chips(img, [('JUST FILM AN ELEPHANT', GRN)], k=st / .3)
-    c = cam(k, ((-1.4, 2.8, 8.4), (-.6, 2.6, 3.6), 40), ((-1.0, 2.9, 7.4), (-.6, 2.7, 3.6), 38), pb=1.3)
-    S = zscene(c); SX.zoo2(S, lt); elephant(S, (1.4, 0, -1.6), -.4, lt + 9)
-    guy(S, 'jawed', jp, .1, P=gest(st, [(0, REST), (.1, wave(lt))]), smile=1, talk=st < 2.0)
-    img = done(S, SX.zoo_ground2(CUR[0]), dof=(4.8, .06))
+    t1 = Wd('s17', 'just', 2.6) - .3; t2 = Wd('s17', 'what', 4.4) - .2
+    i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
+    if i == 0:
+        c = two(k, 7.0, -.3); S = DI(c, lt)
+        guy(S, 'rich', RIC, -.3, P=A(st, [(0, REST), (.15, pv(POINT, handR='point')), (1.2, FACEPALM)]), expr='angry', talk=True)
+        guy(S, 'george', GEO, .3, P=A(st, [(0, REST), (.3, ARMS_CROSSED)]), expr='sceptic')
+        img = ddone(S)
+        return chips(img, [('COMPLAINTS?', RED)], k=st / .25)
+    if i == 1:
+        p = (0, 0, .5); c = ccu(p, k, .3)
+        S = KI(c, lt)
+        h = guy(S, 'george', p, 0, P=A(st, [(0, REST), (.1, SERVE)]), expr='smug', browLR=(.5, -.3)); hold_plate(S, h)
+        img = kdone(S, dof=(4.6, .06))
+        return holo(img, S, (0, 3.9, .5), pan_big('PRO TIP', 'CRUNCHIER', 'just make it...', YEL, YEL, 'TIP', GRN, 62), (460, 150), k=st / .2, col=YEL)
+    c = cam(k, ((-1.2, 3.1, 9.2), (0, 2.6, .4), 42), ((-.6, 2.9, 8.2), (0, 2.7, .4), 40), pb=1.0)
+    S = KI(c, lt)
+    guy(S, 'george', (-1.0, 0, .6), .3, P=padd(wave(lt), bounce(lt, 1.5, .3)), expr='laugh', talk=st < 2.0)
+    h = guy(S, 'rich', (1.0, 0, .6), -.3, P=A(st, [(0, REST), (.2, pv(HOLD_UP, handR='grab'))]), expr='love'); hold_plate(S, h)
+    img = kdone(S)
     def pan(P):
         P.header('NEXT EPISODE', YEL, 'YOU DECIDE', YEL)
-        P.text(P.w / 2, 82, 'WHAT SHOULD WE EXPLAIN NEXT?', 22, WHT, 'mm', 'xb')
-        P.rr((30, 110, P.w - 30, 152), 10, fill=(255, 255, 255, 12), ol=CYAN + (255,), wd=1.6)
-        P.text(46, 131, 'Tell me in the comments' + ('|' if (lt * 2) % 1 < .5 else ''), 16, (200, 220, 255), 'lm', 'semi')
-    return holo(img, S, (-.8, 3.25, 3.6), pan, (520, 170), k=st / .3, col=YEL)
-
+        P.text(P.w / 2, 70, 'FOLLOW FOR MORE  +  COMMENT!', 18, YEL, 'mm', 'xb')
+        P.text(P.w / 2, 98, 'WHAT SHOULD WE EXPLAIN NEXT?', 22, WHT, 'mm', 'xb')
+        P.rr((30, 120, P.w - 30, 158), 10, fill=(255, 255, 255, 12), ol=CYAN + (255,), wd=1.6)
+        P.text(46, 139, 'Tell me in the comments' + ('|' if (lt * 2) % 1 < .5 else ''), 16, (200, 220, 255), 'mm' if False else 'lm', 'semi')
+    return holo(img, S, (0, 4.3, .6), pan, (520, 180), k=st / .3, col=YEL)
 # ------------------------------------------------------------------ transitions + frame
 TRANS = {}
 _TR = ['whip', 'zoom', 'whipL', 'zoom']
@@ -1052,3 +757,4 @@ def frame(t):
         elif tr == 'whipL': img = whip(img, k, -1)
         elif tr == 'zoom': img = zoompunch(img, k)
     return img
+

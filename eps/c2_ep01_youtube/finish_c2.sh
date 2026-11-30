@@ -1,12 +1,12 @@
 #!/bin/bash
 set -e
-E=/home/claude/c2e1; OUT=/mnt/user-data/outputs/How_Was_YouTube_Created_OriginStory_Ep1.mp4
+E=/home/claude/c2e07; OUT=/mnt/user-data/outputs/How_Were_Potato_Chips_Created_OriginStory_Ep7.mp4
 mkdir -p /mnt/user-data/outputs
 cd $E
 ls out/seg_*.mp4 | grep -v part | sort | sed "s/^/file '/;s/$/'/" > list.txt
 ffmpeg -v error -y -f concat -safe 0 -i list.txt -i voice.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest video.mp4
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4)
-SUBS_FS=64 SUBS_KEYCOL=1 SUBS_KEYS=youtube,dating,flopped,paypal,pizzeria,love,valentine\'s,empty,zero,twenty,nobody,ouch,any,zoo,elephants,trunks,nineteen,history,first,cats,fails,birthday,million,google,billion,profit,tv,elephant,comments SUBS_Y=.80 python3 $E/subs_c2.py video.mp4 timing.json voice.wav cap.mp4 0 $D > subs.log
+SUBS_FS=64 SUBS_KEYCOL=1 SUBS_KEYS=potato,chip,chips,annoy,customer,legend,saratoga,moon's,george,crum,thick,soggy,salty,petty,thin,rock,hard,salt,that,crunch,loves,plot,twist,historians,exaggerated,english,cookbook,famous,restaurant,problem,barrels,stale,california,laura,scudder,iron,wax,bags,seal,fresh,crunchy,herman,lay,trunk,lay's,best-selling,planet,revenge,favorite,snack,crunchier,comments SUBS_Y=.80 python3 $E/subs_c2.py video.mp4 timing.json voice.wav cap.mp4 0 $D > subs.log
 M=$E/music.mp3
 ffmpeg -v error -y -i voice.mp3 -stream_loop -1 -i $M -i sfx.wav -filter_complex \
 "[1:a]aresample=48000,atrim=0:$D,volume=0.22,afade=t=out:st=$(python3 -c "print($D-1.2)"):d=1.2[m];\

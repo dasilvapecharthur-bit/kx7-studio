@@ -91,6 +91,14 @@ def prism(w0, w1, h, d0, d1, ch=.0):
 
 # ------------------------------------------------------------------ cast
 CAST = {
+ 'chaleo':   dict(skin='#c8946c', hair='#141210', top='#f0ece0', pants='#3a3a44', shoes='#1a1612', glasses=True, hairstyle='slick', beard=None, tuck=True, h=.95, w=1.04, jaw=1.04, belly=1.1, seed=201),
+ 'dietrich': dict(skin='#ecc4a4', hair='#4a3424', top='#2a3048', pants='#2a3048', shoes='#141418', glasses=False, hairstyle='wavy', beard='stubble', bcol='#5a4030', tie='#c8302a', tuck=True, h=1.04, w=1.0, jaw=1.06, seed=202),
+ 'trucker':  dict(skin='#b8825c', hair='#1a1410', top='#d86a2a', pants='#2a3a5a', shoes='#2a2018', glasses=False, hairstyle='spiky', detail='crew', beard='stubble', bcol='#1a1410', h=1.0, w=1.08, jaw=1.08, seed=203),
+ 'worker6':  dict(skin='#c48a62', hair='#201814', top='#3a6a8a', pants='#3a3428', shoes='#2a2018', glasses=False, hairstyle='curly', detail='crew', beard=None, h=.95, w=.98, jaw=.98, seed=204),
+ 'analyst1': dict(skin='#f0c8a8', hair='#c8a060', top='#5a5a62', pants='#2a2a30', shoes='#141418', glasses=True, hairstyle='long', beard=None, h=.94, w=.92, jaw=.92, seed=205),
+ 'analyst2': dict(skin='#e4b494', hair='#8a8a92', top='#3a2a30', pants='#22222a', shoes='#141418', glasses=True, hairstyle='slick', beard='full', bcol='#9a9aa2', tie='#2a4a8a', tuck=True, h=1.02, w=1.06, jaw=1.06, seed=206),
+ 'fan1':     dict(skin='#f0c6a0', hair='#e0b050', top='#2a5ad8', pants='#22223a', shoes='#e8e8ea', glasses=False, hairstyle='spiky', detail='hoodie', beard=None, h=.95, w=.96, jaw=.96, seed=207),
+ 'fan2':     dict(skin='#d9ac94', hair='#3a1e14', top='#d8303a', pants='#22223a', shoes='#e8e8ea', glasses=False, hairstyle='long', beard=None, h=.92, w=.9, jaw=.9, seed=208),
  # the founders: dark muted clothing, each with a distinct silhouette
  'chad':  dict(skin='#e2b293', hair='#a8743e', top='#34405e', pants='#1c1f2a', shoes='#2a2420', glasses=False, hairstyle='wavy', detail='hoodie', beard='stubble', bcol='#8a6040', h=1.0, w=1.0, jaw=1.06, seed=11),
  'steve': dict(skin='#e6c19b', hair='#141418', top='#4a2a36', pants='#1d1d24', shoes='#d8d8dc', glasses=False, hairstyle='spiky', detail='zip', beard=None, h=.97, w=.96, jaw=.96, seed=23),
@@ -805,7 +813,25 @@ def person(S, nm, pos, yaw=0.0, P=None, mouth=0.0, blink=0.0, look=None, smile=N
     # hair sway (secondary motion): explicit P['hair'] + a gentle idle drift
     hsw = P.get('hair', (0.0, 0.0))
     swx = hsw[0] + .012 * math.sin(t * 1.9 + c['seed']); swy = hsw[1] + .008 * math.sin(t * 2.7 + c['seed'] * .7)
-    if c.get('hat'):
+    if c.get('hat') in ('toque', 'tophat'):
+        ring0 = [(x, z) for (x, y, z) in hpts if abs(y - HY * .24) < .01]
+        topy = max(y for (x, y, z) in hpts) * 1.1
+        hcol = c.get('hatcol', '#f4f2ec')
+        cap = [(x * 1.13, y * 1.13 + .02, z * 1.13) for (x, y, z) in hpts if y > HY * .2]
+        S.rs.cvx(hc, hull(np.array(cap, f32) * hs), MC(hcol, .08, .05), Rh)
+        if c['hat'] == 'toque':
+            band = [(x * 1.0, yy, z * 1.0) for (x, z) in ring0 for yy in (topy - .05, topy + .32)]
+            S.rs.cvx(hc, hull(np.array(band, f32) * hs), MC(hcol, .08, .05), Rh)
+            for j, (ox, oz) in enumerate(((0, 0), (-.12, .02), (.12, .02), (0, -.1), (0, .1))):
+                S.rs.cvx(hc + Rh @ (V(ox + swx * .5, topy + .42, oz) * hs), blob(random.Random(11 + j), .2 * hs, 12), M(hcol, .06), Rh)
+        else:
+            rim = [(x * 1.55, yy, z * 1.55) for (x, z) in ring0 for yy in (HY * .24 + .1, HY * .24 + .14)]
+            S.rs.cvx(hc, hull(np.array(rim, f32) * hs), MC(hcol, .1, .1), Rh)
+            crown = [(x * 1.02, yy, z * 1.02) for (x, z) in ring0 for yy in (HY * .24 + .12, topy + .38)]
+            S.rs.cvx(hc, hull(np.array(crown, f32) * hs), MC(hcol, .1, .1), Rh)
+            band = [(x * 1.04, yy, z * 1.04) for (x, z) in ring0 for yy in (HY * .24 + .14, HY * .24 + .24)]
+            S.rs.cvx(hc, hull(np.array(band, f32) * hs), MC(c.get('bandcol', '#6a2a2a'), .1, .1), Rh)
+    elif c.get('hat'):
         ring0 = [(x, z) for (x, y, z) in hpts if abs(y - HY * .24) < .01]
         dome = [(x * 1.12, y * 1.12 + .02, z * 1.12) for (x, y, z) in hpts if y > .1]
         topy = max(y for (x, y, z) in hpts) * 1.12 + .05
@@ -888,4 +914,20 @@ CAST.update({
  'farmer':   dict(skin='#d8a080', hair='#8a8a92', top='#6a7a4a', pants='#4a4030', shoes='#2a1e12', glasses=False, hairstyle='wavy', beard='full', bcol='#8a8a92', h=.99, w=1.04, jaw=1.06, seed=116),
  'mom5':     dict(skin='#ecc09c', hair='#5a3a22', top='#c85a4a', pants='#3a3a4a', shoes='#2a1e1a', glasses=False, hairstyle='long', beard=None, h=.94, w=.9, jaw=.9, seed=117),
  'worker5':  dict(skin='#e0b090', hair='#3a2a1e', top='#f4f4f0', pants='#e8e4da', shoes='#e8e4da', glasses=False, hairstyle='spiky', detail='crew', beard=None, h=.98, w=1.0, jaw=1.0, seed=118),
+})
+
+# ---- Origin Story ep7 (Potato chips) cast
+CAST.update({
+ 'george':   dict(skin='#8a5a3e', hair='#1a1410', top='#f4f2ec', pants='#3a3436', shoes='#1a1410', glasses=False, hairstyle='slick', detail='crew', beard='full', bcol='#1a1410', trim='#ffffff', tuck=True, hat='toque', hatcol='#f6f4ee', h=1.02, w=1.06, jaw=1.08, seed=121),
+ 'rich':     dict(skin='#f0c8a8', hair='#8a6a4a', top='#2a2a3a', pants='#2a2a34', shoes='#101014', glasses=True, hairstyle='slick', beard='goatee', bcol='#8a6a4a', tie='#8a2a3a', tuck=True, belly=1.25, hat='tophat', hatcol='#18181e', bandcol='#5a2a2a', h=1.0, w=1.08, jaw=1.04, seed=122),
+ 'waiter':   dict(skin='#e8b898', hair='#3a2a1e', top='#f4f2ec', pants='#1e1e24', shoes='#101014', glasses=False, hairstyle='slick', beard=None, tie='#1e1e24', tuck=True, h=.98, w=.94, jaw=.96, seed=123),
+ 'guestw':   dict(skin='#f0c8a8', hair='#6a3a1e', top='#5a3a6a', pants='#4a2a40', shoes='#2a1a1a', glasses=False, hairstyle='long', beard=None, trim='#f0e8e0', h=.94, w=.9, jaw=.9, seed=124),
+ 'historian':dict(skin='#e4b494', hair='#9a9aa0', top='#5a4a3a', pants='#2a2a30', shoes='#1e1612', glasses=True, hairstyle='wavy', detail='crew', beard='stubble', bcol='#9a9aa0', h=.98, w=1.0, jaw=1.0, seed=125),
+ 'grocer':   dict(skin='#e0ac8c', hair='#4a3020', top='#e8e4da', pants='#3a3a44', shoes='#1e1612', glasses=False, hairstyle='slick', beard=None, tie='#2a4a3a', tuck=True, belly=1.2, h=.98, w=1.08, jaw=1.06, seed=126),
+ 'laura':    dict(skin='#f0c8a8', hair='#4a2e1c', top='#3a4a6a', pants='#2a2a3a', shoes='#2a1a12', glasses=False, hairstyle='wavy', beard=None, trim='#f0ece0', h=.94, w=.92, jaw=.9, seed=127),
+ 'wk1':      dict(skin='#e8b898', hair='#c8964a', top='#6a8a7a', pants='#3a3a44', shoes='#2a1e1a', glasses=False, hairstyle='long', beard=None, trim='#f4f0e4', h=.93, w=.9, jaw=.9, seed=128),
+ 'wk2':      dict(skin='#c89070', hair='#1e1612', top='#8a4a4a', pants='#3a3028', shoes='#2a1e1a', glasses=False, hairstyle='curly', beard=None, trim='#f4f0e4', h=.92, w=.9, jaw=.9, seed=129),
+ 'herman':   dict(skin='#ecc09c', hair='#2a1e16', top='#4a4a5a', pants='#4a4a5a', shoes='#141418', glasses=False, hairstyle='slick', beard=None, tie='#c8963a', tuck=True, h=1.02, w=1.0, jaw=1.06, seed=130),
+ 'teen1':    dict(skin='#d8a07a', hair='#2a1a14', top='#e0a030', pants='#2a3a6a', shoes='#e8e8ea', glasses=False, hairstyle='curly', detail='hoodie', beard=None, h=.92, w=.94, jaw=.94, seed=131),
+ 'teen2':    dict(skin='#f0c8a4', hair='#d8a84a', top='#2a8a8a', pants='#4a3a6a', shoes='#e8e8ea', glasses=False, hairstyle='long', detail='zip', beard=None, h=.9, w=.9, jaw=.9, seed=132),
 })

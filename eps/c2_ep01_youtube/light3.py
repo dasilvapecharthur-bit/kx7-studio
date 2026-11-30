@@ -54,8 +54,19 @@ def detect_look(L):
     if abs(float(hor[0] - hor[2])) < .07 and lh > .15: return 'hall'
     return 'night'
 
+# v4 (Arthur 30/11 night: "mieux faire les ombres, plus de couleurs et plus de vivacité"): applied on top of every look.
+# LIGHT4=0 in the environment brings back the v3 values.
+V4 = dict(sat=1.26, con=1.3, amb=.8, key=1.08, wrap=.6, ao=1.8, rim=1.2)
+def _v4(r):
+    if os.environ.get('LIGHT4', '1') == '0': return r
+    r = dict(r)
+    r['sat'] = r['sat'] * V4['sat']; r['con'] = min(.75, r.get('con', .4) * V4['con'])
+    r['amb'] = r['amb'] * V4['amb']; r['key'] = r['key'] * V4['key']; r['wrap'] = r['wrap'] * V4['wrap']
+    r['ao'] = V4['ao']
+    if r.get('rim'): r['rim'] = (r['rim'][0], r['rim'][1] * V4['rim'])
+    return r
 def look_of(S):
-    r = _look_of(S)
+    r = _v4(_look_of(S))
     if os.environ.get('LIGHT3_OVR'):
         import json; r.update(json.loads(os.environ['LIGHT3_OVR']))
     return r
@@ -244,7 +255,8 @@ def shade3(gb, L, smap, dof, LK, plights, t=0.0, vbeams=()):
     for sig, kk in ((1.5, .5), (6, .5), (15, .35)):
         zb = cv2.GaussianBlur(zs, (0, 0), sig)
         ao_s -= np.clip((zs - zb) / (zs * .035 + .02), 0, 1) * kk * .5
-    ao = _up(np.clip(ao_s, .3, 1), W_, H_)
+    ao_s = 1 - (1 - ao_s) * LK.get('ao', 1.0)
+    ao = _up(np.clip(ao_s, .25, 1), W_, H_)
     # depth helpers: near = subject plane, far = background
     focus = dof[0] if dof is not None else 8.0
     far = sstep(focus * 1.35, focus * 3.2 + 2.0, z)

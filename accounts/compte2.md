@@ -26,6 +26,7 @@
 - Voice/Otto reference image: not reused (new series).
 
 ## DAILY PRODUCTION (compte 2) — follow exactly
+**v4 (Arthur 30/11 night) — MANDATORY from ep8: read STYLE_C2.md §15 first.** Characters interact (handshake, hug, high-five, piggyback, arms over shoulders, group jump + exploding money, kneeling when sad), hands always hold/touch real props (interact.prop_in_hand / interact.reach), 2–4 NEW detailed sets per episode with real see-through windows (sets_v4.window_wall + outside_*), light v4 (automatic), louder hype announcer via `python3 c2_audio.py "HOW WAS X CREATED"` (replaces the manual title/timing work of step 4). Google sets are ready in sets_v4.py (dorm96, garage98, porch98, gplex).
 Arthur 29/11: TWO NEW VIDEOS EVERY DAY: one posted at **14:00 Paris** (task starts 10:32) and one at **01:00 Paris** (task starts 20:33), on TikTok + YouTube, fully automatic (he does not review before posting). Reply to him in very short French.
 Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly faceted people (person.py), sets_c2.py, holo panels, word-by-word captions bottom (SUBS_Y .80, size 64, keywords yellow), Arthur's music assets/c2_music.mp3, title read by Ed with words slamming in one by one + BOOM.
 1. Setup: add_repo kx7-studio (push) + clone + `bash restore.sh`; add_repo kx7-media (push) + clone to /home/claude/kx7-media. `bash pipeline/c2_new_ep.sh NN` (NN = next episode number) -> /home/claude/c2eNN.
