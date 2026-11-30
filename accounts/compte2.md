@@ -63,6 +63,8 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [x] Nutella (ep5, 30/11 14:00) (WWII cocoa shortage, Pietro Ferrero's 'Giandujot' paste)
 - [x] Red Bull (ep6, 30/11 21:00, made in chat) (Thai Krating Daeng + Dietrich Mateschitz)
 - [x] Potato chips (ep7, 01/12 01:00 slot, scheduled run) (George Crum legend, Saratoga)
+- [ ] Pokémon (Arthur 30/11: NEXT, priority) (Satoshi Tajiri, bug collecting) — never draw real Pokémon characters (IP): show Tajiri, bugs, Game Boy, link cable, generic cards/monster silhouettes only
+- [ ] Netflix (Arthur 30/11: right after Pokémon) (DVD by mail, $40 late fee, Blockbuster laughed)
 - [ ] Chocolate (Aztec drink for kings -> chocolate bar for everyone)
 - [ ] Pepsi (Brad's Drink, the Pepsi Challenge vs Coca-Cola)
 - [ ] Ferrero (Rocher, Kinder, family empire)
@@ -86,10 +88,8 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [ ] Champagne (a 'mistake' wine that exploded bottles)
 - [ ] Energy drinks
 - [ ] Barbie (Ruth Handler, Bild Lilli)
-- [ ] Pokémon (Satoshi Tajiri, bug collecting)
 - [ ] Minecraft (Notch, made in 6 days, sold for $2.5B)
 - [ ] Disney (Oswald stolen -> Mickey on a train)
-- [ ] Netflix (DVD by mail, $40 late fee, Blockbuster laughed)
 - [ ] TikTok (Musical.ly + Douyin)
 - [ ] Apple iPhone
 - [ ] Amazon (garage bookstore, 'Relentless.com')
