@@ -1,6 +1,6 @@
 #!/bin/bash
 cd /home/claude/c2e1
-export RSCALE=.75
+export RSCALE=1.0
 N=$(python3 -c "import json;print(int(json.load(open('timing.json'))['dur']*30)+1)")
 NS=$(( (N + 299) / 300 )); HALF=$(( (NS / 2) * 300 ))
 for pass in 1 2 3 4; do

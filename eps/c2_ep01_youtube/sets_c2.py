@@ -494,6 +494,9 @@ def desk_lamp(S, p, yaw=0.0, on=1.0, col='#2a2c3a'):
     Rh = R @ Rz(-.6)
     box(S, P(.36, .58, .07), V(.14, .08, .1), '#e8a040', .4, R=Rh)
     S.rs.ell(P(.4, .5, .08), V(.07, .04, .07), M('#fff0c0', .2, 1.4 * on), Rh)
+    if on > .05:                                             # v3: warm pool + small cone on the desk
+        add_light(S, P(.45, .35, .1), '#ffc070', 1.1 * on, 1.8)
+        add_beam(S, P(.42, .46, .09), P(.6, -.02, .15), .06, .45, '#ffd090', .7 * on)
 def office_chair(S, p, yaw=0.0, col='#22252e', seat='#2c3a6a'):
     R = Ry(yaw); O = V(*p)
     def P(x, y, z): return O + R @ V(x, y, z)
@@ -598,12 +601,14 @@ def mini_fridge(S, p, yaw=0.0):
     box(S, O + R @ V(.25, .75, .35), V(.025, .15, .02), '#8a8a96', .6, R=R)
     for i, c in enumerate(('#2a8aff', '#ff3a3a', '#2ac85a')):
         box(S, O + R @ V(-.2 + i * .14, 1.18, 0), V(.045, .08, .045), c, .5, R=R)
-def ceiling_lamp(S, p, on=1.0, drop=1.4):
+def ceiling_lamp(S, p, on=1.0, drop=1.4, beam=1.0):
     O = V(*p)
     S.rs.cap(O, O - V(0, drop, 0), .015, M('#101014', .3))
     q = O - V(0, drop, 0)
     box(S, q - V(0, .15, 0), V(.38, .16, .38), '#1e2230', .5, R=Ry(.785))
     S.rs.ell(q - V(0, .3, 0), V(.16, .07, .16), M('#fff0c8', .2, 1.3 * on))
+    if on > .05 and beam:                                    # v3: visible light cone down to the floor
+        add_beam(S, q - V(0, .32, 0), V(q[0], 0, q[2]), .3, 2.0, '#ffe2b0', .5 * on * beam)
 
 def _shade(h, k):
     c = np.clip(r3.hexc(h) * k, 0, 1)
@@ -670,7 +675,7 @@ def city_outside(S, t=0.0, z0=-20.0, wide=1.0, far_plate='city2', cars=True, pla
     nc(S, _draw)
 
 # ====================================================================== 1. OFFICE (night, 2005)
-def office2(S, t=0.0, variant='main', lamp=1.0, fg_desk=False, mascot_on=True, screens=None, city=True):
+def office2(S, t=0.0, variant='main', lamp=1.0, fg_desk=False, mascot_on=True, screens=None, city=True, beams=1.0):
     """Founders' office above the pizzeria, night.  Back wall z=-3, window x[-4.5,4.5] y[.9,7.5].
     Free zone for characters: x[-3,3] z[-.5,2.5].  Desks under the window (z -2.7..-1.4), top y=1.05.
     variant: 'main' | 'late' (darker, single lamp) | 'celebration' (party deco)."""
@@ -757,6 +762,9 @@ def office2(S, t=0.0, variant='main', lamp=1.0, fg_desk=False, mascot_on=True, s
     server_rack(S, (8.3, 0, -1.2), -PI / 2, t)
     mini_fridge(S, (-8.4, 0, -1.0), PI / 2)
     ceiling_lamp(S, (1.5, 10.5, .5), lamp, 2.2)
+    if beams:                                                # v3: cool moonlight shafts from the window
+        for x, k in ((-3.0, .16), (0.0, .22), (3.0, .16)):
+            add_beam(S, (x, 6.2, -2.9), (x + .8, 0.0, 1.2), .9, 1.7, '#7ab0ff', k * beams)
     if variant == 'celebration': _party(S, t)
     if fg_desk:
         # foreground desk with mascot + mug (reference framing): keep camera above y~2.3

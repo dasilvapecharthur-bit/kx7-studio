@@ -9,6 +9,6 @@ cp $R/eps/ep11_full/* $E/
 cp $T/*.py $T/*.sh $T/SETS_API.md $E/
 cp $T/city.png $E/plates/city.png; cp $T/city2.png $E/plates/city2.png
 cp $R/assets/c2_music.mp3 $E/music.mp3
-cd $E && sed -i "s#/home/claude/ep11#$E#g; s#/home/claude/c2e1#$E#g" *.py *.sh
+cd $E && sed -i "s#/home/claude/c2e1\\b#$E#g; s#/home/claude/ep11\\b#$E#g" *.py *.sh
 rm -f $E/timing.json $E/title_words.json
 echo "READY $E"

@@ -12,6 +12,7 @@ For compte 1 ("In this town…", Otto): keep YOUR concept and story, but rebuild
 | `style_c2/characters_vs_reference.png` | Reference character crops (match this face style). |
 | `style_c2/character_closeup_arthur.png` | Close-up of a person built with person.py (Arthur himself, 1080x1080). |
 | `style_c2/sets_overview.png` | The 6 sets: office at night, pizzeria outside, pizzeria inside, zoo by day, tech campus at night, party. |
+| `style_c2/lighting_v3_before_after.jpg` | **Lighting v3 (30/11)**: the same frames before and after, plus the 4 new v3 sets (§14). |
 | `style_c2/title_intro.png` | Title intro: words slam in one by one. |
 | `style_c2/frames_final_captions.jpg` | Final frames with captions burned in. |
 Final video: `kx7-media/c2_v20261129.mp4`. YouTube: https://www.youtube.com/watch?v=5vJRvYCoTZA
@@ -49,6 +50,7 @@ Faceted **low-poly 3D** people (sculpted head with jaw, cheekbones and wedge nos
 ## 5. Light and grade
 - `NIGHT = dict(sky=('#070b22','#1a2558'), sun=(-.62,.5,.6), sun_col='#ffd2a8', amb_col='#5a6ab8')` + `night_light(S)`: warm key from front-left so the facets read, cool navy fill. Big set pieces do not cast shadows on faces (`big_no_cast`).
 - Day sets use DAY2 + `day_light`. Final frame: `sat(img, 1.12)`, light depth of field (`dof=(focus, .08)`).
+- **Since 30/11 the lighting is v3 (§14):** rim light, practical lights, beams, haze and a filmic grade. Read §14 before building sets.
 
 ## 6. Camera and editing (Arthur: "it has to move, more different shots")
 - **About 50 sub-shots in 90 s (≈1.7 s each)**. Each narration block is split into 2–4 angles: close-up face, over-the-shoulder, low angle, high angle, insert on a monitor or prop, wide establishing shot, reaction shot, point-of-view through a viewfinder.
@@ -102,3 +104,55 @@ Arthur asked for "des personnages un peu plus expressifs, plus de textures, qui 
   - `look_at(head_pos, target)` returns a `head=` tuple.
 - **For maximum expressiveness in shots:** (1) always give an `expr` that matches the line, and change it on the keyword (laugh on the punchline, shock on the number). (2) Build gestures with `gesta` + `follow` instead of plain `gest`. (3) Give every pose a line of action: add `twist`, `lean`, `torso` side bend and asymmetric `shrug`, and never leave both arms the same. (4) Use hands: `point` at the panel, `thumbs`, `fist` on wins, `open` palms when explaining. (5) Use squash/stretch on big beats (`jump`, `bounce`, `squash=-.06` on CHEER). (6) Use `look=` so the pupils find the panel or the other character before the head turns.
 - **Cost:** a typical 2–3 character shot at RSCALE .75 went from 1.39 to 1.59 s/frame on ep2 frames and from 2.07 to 2.17 s/frame on ep1 night-city frames (max 2.31), so it is within the 2.6 s budget. A person is about 130 prims.
+
+## 14. Sets & lighting v3 (30/11)
+Arthur (30/11): "améliore le décor et les lumières, je veux que ce soit beaucoup plus beau". What made the old frames look flat and cheap:
+- One directional key plus a strong flat ambient (key/fill ratio about 1.3), so nothing fell into shadow.
+- Lamps, neons and screens were emissive but lit nothing around them.
+- The walls behind people were as bright as the faces (orange on orange in warm sets).
+- No depth: no haze and no light falloff.
+- A plain sky, and a grade that only added saturation.
+
+See `style_c2/lighting_v3_before_after.jpg`: the top rows show the same frames as before (left) and v3 (right) at RSCALE 1.0, and the bottom row shows the 4 new v3 sets.
+
+**What changed.** It is all automatic: `c2lib` imports `light3.py`, which patches `Scene.finish`. Every `out(S, ground, dof=...)` call gets the new lighting, including old shots and sets.
+- **A look per scene**, detected from the env sky: `night` (NIGHT, NIGHT_STREET, NIGHT_CAMPUS, VAULT), `warm` (WARM_INT), `hall` (HALL), `dusk` (DUSK), `day` (DAY2, TROPIC, ALPINE). Force one with `S.look = 'warm'`, or tweak it with `S.look = dict(base='night', rim=('#ff6ad0', 1.4), bg=.5)`. The keys are in `light3.LOOKS`.
+- **Rim / back light** from behind the subject: cool blue at night and indoors, warm at dusk and by day. It only lights the near plane, so silhouettes separate from the background, as in the reference.
+- **Key pool:**
+  - The key is a big soft spot on the subject zone (`spot`).
+  - Upper walls get darker (`top`).
+  - Far geometry that does not glow falls off (`bg`).
+  - Faces are the brightest thing in the frame. The fill is tinted cool (`fillc`), which gives warm faces and cool shadows.
+- **Practical lights:** every emissive prop (desk lamp, neon, screen, fire, bulb) becomes a point light automatically. The 4 strongest near the camera are kept. Add your own with `add_light(S, pos, col, k=1, r=3)`.
+- **Light beams:** `add_beam(S, p0, p1, r0, r1, col, k)` draws a soft volumetric cone (lamp cone, window shaft, projector, sun ray). It is hidden behind closer geometry. `office2` now has cool moonlight shafts (`beams=0` removes them). `ceiling_lamp` and `desk_lamp` have cones.
+- **Atmosphere:**
+  - Depth and height haze behind the subject.
+  - Bloom on emissives, and bokeh discs on out-of-focus lights.
+  - Light shafts from the sun or from bright windows.
+  - Clouds in day and dusk skies, stars at night.
+- **Grade:** soft filmic shoulder, split toning (cool shadows, warm highlights), S-curve contrast, near-black navy blacks, vignette and a very light grain.
+- **Cost: none.** AO, DOF and bloom now run at half or quarter resolution, which pays for the new passes. Measured on 16 frames of ep1 + ep5 at RSCALE 1.0 with 2 parallel workers, the time per frame went from 4.21 to 4.14 s (ep1) and from 2.50 to 2.37 s (ep5), i.e. −2 to −5 %. `LIGHT3=0` in the environment brings back the old renderer. It is an emergency switch, and it was also used to make the before/after.
+
+**Rules for new sets (every episode)**
+1. Light every set with 2–4 **visible practical sources** in frame: pendant or desk lamp, neon sign, window, screen, fire, street lamp. Use `pendant()`, `ceiling_lamp()`, `desk_lamp()`, or emissive props plus `add_light`. Interiors need at least one `add_beam` (lamp cone or window shaft).
+2. **Layer the depth:** foreground prop (desk edge, plant, crate) → characters → mid-ground set dressing → background (window onto a city or mountains, street, sky). Never put a flat wall right behind the faces: use shelves, posters, windows or a doorway. Keep big walls in muted, darker colours, not saturated orange or yellow.
+3. **Warm vs cool:** warm practicals inside, cool light outside (window, night street, screens). Day exteriors: warm sun, a blue sky with clouds, coloured awnings and signs, and cables or flags across the street for detail.
+4. Background pieces stay `nc()` (no shadow casting) so renders stay fast. Small props near the characters can cast shadows.
+5. Check a few frames with `RSCALE=.5 python3 peek.py ...`. If a set looks too dark or too bright, change `S.look` rather than the materials.
+
+**Ready-made v3 sets** are in `sets_v3.py`. They are optional, built for the Red Bull story but reusable:
+- `thai_street`: a Bangkok shophouse street by day, with signs, awnings, cables, flags, a food cart and a tuk-tuk.
+- `tonic_lab`: a 1970s tonic pharmacy/workshop, with bottle shelves, a workbench, a steaming kettle, fans, pendant cones and a window shaft.
+- `alpine`: an Austrian meadow with snowy peaks, a pine forest and a chalet.
+- `office80`: a 1980s marketing office with an Alps window, a rotary phone, a typewriter and posters.
+
+How to use them:
+- Envs: `TROPIC`, `ALPINE`, `WARM_INT`.
+- Build a scene with `scene_v3(cam, env)`. Cameras are in `CAMS3[set]` and grounds in `GROUNDS[set]`.
+- Preview: `sets_v3.demo('thai_street', 'wide')`.
+- Props: `amber_bottle`, `crate`, `kettle`, `fan`, `pendant`, `pine`, `peak`, `tuktuk`, `food_cart`, `power_pole`, `rotary_phone`, `typewriter`.
+
+**Template fixes (30/11)**
+- `eps/c2_ep01_youtube/person.py` had been overwritten by the compte 1 version (v1 + coats, no `hand_params`), so a fresh `c2_new_ep.sh` work dir crashed on any v2 pose. It is now the v2 person.py from ep5, with all casts up to Nutella. Compte 1 keeps its own person.py with coats in `eps/ep13_c2/`.
+- `c2_new_ep.sh` no longer turns `c2e1` paths into `c2e1N` for episodes 10–19.
+- The template `run_c2.sh` now renders at RSCALE 1.0.

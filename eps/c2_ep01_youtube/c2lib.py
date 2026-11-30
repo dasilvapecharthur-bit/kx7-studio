@@ -5,6 +5,8 @@ from shadow import *
 from gtalib import _m
 import r3
 import cvx
+import light3                     # v3 lighting (30/11): rim + practical lights + haze + filmic grade (LIGHT3=0 = old look)
+from light3 import add_light, add_beam
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 PI = math.pi
@@ -17,6 +19,7 @@ def big_no_cast(S, lim=2.2):
         elif p[0] == 'cvx' and float(np.ptp(p[3].V, 0).max()) > 2 * lim: S.rs.no_cast.add(id(p))
 def out(S, gfn=None, **kw):
     big_no_cast(S)
+    S.lt3 = CUR_T[0]
     return _out0(S, gfn, **kw)
 f32 = np.float32
 FB = '/usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf'
