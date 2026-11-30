@@ -55,7 +55,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - Ep7 "How were potato chips created?" (01/12 01:00 slot, scheduled run): sources eps/c2_ep07_chips (chip_sets.py = kitchen53 brick kitchen w/ stove fire + fry pot, dining53 lake-view dining room, lake_ext Moon's Lake House (sign param), store26 general store w/ chip barrels (modern=True -> supermarket bag aisle), scudder 1926 wax-bag workshop, road30 country road + 1930s car w/ trunk of chips; person.py now supports hat='toque' (chef) and hat='tophat'; CAST george/rich/waiter/guestw/historian/grocer/laura/wk1/wk2/herman/teen1/teen2). Media kx7-media/c2_v20261201.mp4 + _hq. TikTok scheduled 01:00 (vidIQ post 91eacd81). YouTube refused (3/3 daily uploads used by ep6): draft kept, send_later 09:05 Paris publishes it public then. Facts: Crum legend (1853, Moon's Lake House) told as legend; Kitchiner's 1817 English cookbook fried potato shavings; Laura Scudder wax-paper bags 1926; Herman Lay sold from his car trunk 1930s. Credits: title 51 + voice 1424. Render ~95 min on 2 CPUs.
 - vidIQ upload from raw.githubusercontent URL can fail once ("did not finish"): a single retry worked.
 
-## TOPIC QUEUE (check when done) — Arthur's list (29/11). One topic per episode, in this order. Title/caption always "How Was X Created?". Arthur is NOT keen on Post-it: never do it.
+## TOPIC QUEUE (check when done) — Arthur's list (29/11). One topic per episode, in this order. Title/caption always "How Was X Created?". Arthur is NOT keen on Post-it: never do it. Arthur dropped Pokémon (30/11): never do it.
 - [x] YouTube (ep1, 29/11 01:00)
 - [x] LEGO (ep2, 29/11 14:00)
 - [x] (ep3, 29/11 extra 19:00 slot, made in chat) Coca-Cola (a pharmacist's headache tonic -> world's best-known drink; New Coke 1985 near-disaster)
@@ -63,8 +63,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [x] Nutella (ep5, 30/11 14:00) (WWII cocoa shortage, Pietro Ferrero's 'Giandujot' paste)
 - [x] Red Bull (ep6, 30/11 21:00, made in chat) (Thai Krating Daeng + Dietrich Mateschitz)
 - [x] Potato chips (ep7, 01/12 01:00 slot, scheduled run) (George Crum legend, Saratoga)
-- [ ] Pokémon (Arthur 30/11: NEXT, priority) (Satoshi Tajiri, bug collecting) — never draw real Pokémon characters (IP): show Tajiri, bugs, Game Boy, link cable, generic cards/monster silhouettes only
-- [ ] Netflix (Arthur 30/11: right after Pokémon) (DVD by mail, $40 late fee, Blockbuster laughed)
+- [ ] Netflix (Arthur 30/11: NEXT, priority) (DVD by mail, $40 late fee, Blockbuster laughed)
 - [ ] Chocolate (Aztec drink for kings -> chocolate bar for everyone)
 - [ ] Pepsi (Brad's Drink, the Pepsi Challenge vs Coca-Cola)
 - [ ] Ferrero (Rocher, Kinder, family empire)
