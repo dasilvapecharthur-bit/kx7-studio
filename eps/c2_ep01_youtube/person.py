@@ -931,3 +931,14 @@ CAST.update({
  'teen1':    dict(skin='#d8a07a', hair='#2a1a14', top='#e0a030', pants='#2a3a6a', shoes='#e8e8ea', glasses=False, hairstyle='curly', detail='hoodie', beard=None, h=.92, w=.94, jaw=.94, seed=131),
  'teen2':    dict(skin='#f0c8a4', hair='#d8a84a', top='#2a8a8a', pants='#4a3a6a', shoes='#e8e8ea', glasses=False, hairstyle='long', detail='zip', beard=None, h=.9, w=.9, jaw=.9, seed=132),
 })
+
+# ---- ep8 Google (01/12)
+CAST.update({
+ 'larry':    dict(skin='#ecc4a4', hair='#3a2a1e', top='#3a5a8a', pants='#2a3040', shoes='#e8e8ea', glasses=False, hairstyle='spiky', detail='polo', beard=None, h=1.04, w=.96, jaw=1.02, seed=141),
+ 'sergey':   dict(skin='#f0caa8', hair='#2a1e16', top='#8a2a3a', pants='#3a3a48', shoes='#f0f0f2', glasses=False, hairstyle='curly', detail='hoodie', beard=None, h=.98, w=.96, jaw=.98, seed=142),
+ 'sean':     dict(skin='#e8b894', hair='#8a5a2a', top='#2a7a5a', pants='#2a3a6a', shoes='#3a2618', glasses=True, hairstyle='wavy', detail='crew', beard='stubble', bcol='#7a4a22', h=1.0, w=1.0, jaw=1.0, seed=143),
+ 'andy':     dict(skin='#e4b494', hair='#5a5a5e', top='#4a4a52', pants='#2a2a30', shoes='#141418', glasses=False, hairstyle='wavy', detail='zip', beard='stubble', bcol='#6a6a6e', h=1.02, w=1.04, jaw=1.06, seed=144),
+ 'exboss':   dict(skin='#f0c8a8', hair='#9a8a7a', top='#22283a', pants='#22283a', shoes='#101014', glasses=True, hairstyle='slick', beard=None, tie='#c8302a', tuck=True, belly=1.15, h=1.0, w=1.06, jaw=1.04, seed=145),
+ 'stud1':    dict(skin='#c89070', hair='#1a1410', top='#d8a030', pants='#2a3a6a', shoes='#e8e8ea', glasses=False, hairstyle='curly', detail='hoodie', h=.96, w=.94, jaw=.96, seed=146),
+ 'stud2':    dict(skin='#f0c8a4', hair='#c88a4a', top='#4a6a3a', pants='#3a3040', shoes='#e8e8ea', glasses=True, hairstyle='long', detail='zip', h=.94, w=.92, jaw=.92, seed=147),
+})
