@@ -16,3 +16,4 @@
 - 29/11 night: ep12 REDONE in the STYLE_C2 look (village + horror, source eps/ep12_c2), Arthur asked to post it at 04:00 Paris on TikTok + YouTube (standing request for that episode). The earlier 3D-engine ep12 (ep12_3d) is replaced.
 - ep12 C2 village-horror: scheduled 29/11 04:00 Paris (TikTok+YouTube, vidIQ post 0cb8d16c). YouTube https://www.youtube.com/watch?v=xCcgclVbuGI. MP4 in kx7-media as v20261129c2.mp4 (52 MB; GitHub rejects >100 MB pushes: re-encode crf22 maxrate 8M).
 - ep13 Snowmen (C2 village horror, 94 s): rendered 29/11 evening, sent to Arthur, NOT scheduled (needs his OK; slot 30/11 02:00). MP4 kx7-media/v20261130.mp4. Source eps/ep13_c2. Story: snowmen creep closer each night, Otto's snowman guards the door, melts at sunrise.
+- 2026-12-01 ep14 The Present (91 s, HQ) livré à Arthur, pas posté (attente OK).

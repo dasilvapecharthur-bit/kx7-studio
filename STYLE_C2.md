@@ -183,3 +183,4 @@ All files are in the template `eps/c2_ep01_youtube/` (so `c2_new_ep.sh` copies t
 6. Budget: interactions cost ~0 (IK cached); v4 sets ~+10–20 % render time. Keep RSCALE 1.0; if a run is late, drop to RSCALE .85 rather than skipping the slot.
 
 7. **OURS QC (01/12):** every episode passes the OURS inspector (OURS.md, pipeline/qc_ours.py: automatic geometry check + frame sheets) before and after the render. Sets: roofs are closed gables (`sets_v4.gable_roof`), never two loose slabs.
+- HQ (ep14): hq.py = PCF25+SSAO multi-échelle+contours+unsharp, RSCALE=1.0 (~90 min de rendu).
