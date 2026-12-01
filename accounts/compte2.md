@@ -25,8 +25,8 @@
 - ElevenLabs: its own account (separate credits from compte 1), Creator plan reported active, ~131,000 credits/month, free for 3 months (student offer). Arthur allows using it for images at the start. Still 1 voice take per episode, budget in GUIDE. Keep vidIQ spending at zero credits: free actions only, no paid vidIQ plan (Arthur's wish).
 - Voice/Otto reference image: not reused (new series).
 
-**SCHEDULE CHANGE (Arthur 01/12 20:50, low on credits): ONE video per day, posted at 19:00 Paris ONLY (TikTok + YouTube). No more 14:00 and no more 01:00 posts. The daily task starts at 15:32. Netflix (ep9) = 02/12 19:00.**
-**02/12 only:** the 15:32 run must NOT start a new topic. Netflix (ep9) is being made in a chat session (01/12). The run first checks vidiq_social_post_list (free): if Netflix is already scheduled for 02/12 19:00 on TikTok + YouTube, it stops (nothing else to do). If the Netflix MP4 exists in kx7-media (c2_v20261202*.mp4) but is not scheduled, it schedules it at 19:00. Only if Netflix was never finished does it produce Netflix itself (sources in eps/c2_ep09_netflix if present). From 03/12 on: normal (next unchecked topic).
+**SCHEDULE CHANGE (Arthur 01/12 20:50, low on credits): ONE video per day, posted at 19:00 Paris ONLY (TikTok + YouTube). No more 14:00 and no more 01:00 posts. The daily task starts at 15:32. Netflix (ep9) posted 01/12 evening.**
+**Netflix (ep9) was published on 01/12 ~21:40 (Arthur: "pose-la maintenant"): YouTube d9I9BV6zqbY made public, TikTok posted now. The 02/12 15:32 run makes the NEXT unchecked topic normally, posted at 19:00.**
 ## DAILY PRODUCTION (compte 2) — follow exactly
 **v4 (Arthur 30/11 night) — MANDATORY from ep8: read STYLE_C2.md §15 first.** Characters interact (handshake, hug, high-five, piggyback, arms over shoulders, group jump + exploding money, kneeling when sad), hands always hold/touch real props (interact.prop_in_hand / interact.reach), 2–4 NEW detailed sets per episode with real see-through windows (sets_v4.window_wall + outside_*), light v4 (automatic), louder hype announcer via `python3 c2_audio.py "HOW WAS X CREATED"` (replaces the manual title/timing work of step 4). Google sets are ready in sets_v4.py (dorm96, garage98, porch98, gplex).
 **OURS (Arthur 01/12) — MANDATORY:** after writing the shots and BEFORE `run_c2.sh`, launch the agent OURS (Agent tool, general-purpose, prompt in OURS.md) and apply every CRITICAL/MAJOR fix it gives, re-run OURS until PASS (max 3 rounds; keep the 01:00 / 14:00 slot safe). After the render, run OURS in POST-RENDER mode on the MP4, delete the segments it lists and re-run run_c2.sh (resumes) if there is time before the slot. Log OURS's verdicts in the episode line. Plan time: start the render at the latest 95 min before the slot.
@@ -71,7 +71,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [x] Red Bull (ep6, 30/11 21:00, made in chat) (Thai Krating Daeng + Dietrich Mateschitz)
 - [x] Potato chips (ep7, 01/12 01:00 slot, scheduled run) (George Crum legend, Saratoga)
 - [x] Google (ep8, 01/12 14:00 slot, scheduled run) ('BackRub' at Stanford, garage, name from 'googol')
-- [x] Netflix (ep9, MOVED by Arthur 01/12 20:50 to the 02/12 19:00 slot — NOT 01:00; made in chat 01/12 — CLAIMED) (Arthur 30/11: 01/12 night slot = 02/12 01:00) (DVD by mail, $40 late fee, Blockbuster laughed)
+- [x] Netflix (ep9, made in chat 01/12, posted 01/12 ~21:40 on Arthur's request: YouTube https://www.youtube.com/watch?v=d9I9BV6zqbY) (Arthur 30/11: 01/12 night slot = 02/12 01:00) (DVD by mail, $40 late fee, Blockbuster laughed)
 - [ ] Chocolate (Aztec drink for kings -> chocolate bar for everyone)
 - [ ] Pepsi (Brad's Drink, the Pepsi Challenge vs Coca-Cola)
 - [ ] Ferrero (Rocher, Kinder, family empire)
