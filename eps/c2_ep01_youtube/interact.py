@@ -228,3 +228,51 @@ def prop_in_hand(S, h, side='r', kind='cup', col=None, s=1.0):
     elif kind == 'sign':
         S.rs.cap(at(0, .1, .03), at(0, -.9, .03), .03, M('#6a4428', .3))
         S.rs.pbox(at(0, .45, .03), V(.4, .3, .02), M(col or '#f4f0e4', .2), R)
+
+# ------------------------------------------------------------------ fluidity helpers (v4.1, 01/12)
+def walk(t, t0, t1, a, b, yaw_end=None, stride=.9):
+    """walk from a to b between t0..t1 WITHOUT foot sliding: the leg cycle follows the distance travelled,
+    starts/stops with the speed (ease), the body turns smoothly toward the path and then to yaw_end.
+    -> (pos, yaw, pose)  use: p, y, P = I.walk(lt, .2, 1.4, (-2,0,1), (0,0,.5), 0.0); guy(S, nm, p, y, P=P)"""
+    a = np.asarray(a, np.float32); b = np.asarray(b, np.float32)
+    k = cl((t - t0) / max(t1 - t0, .01)); e = ease(k)
+    pos = a + (b - a) * e
+    dist = float(np.linalg.norm(b - a)) * e
+    speed = 6 * k * (1 - k)                                     # derivative of smoothstep, 0..1.5
+    ph = math.pi * dist / stride / 7.5                          # walkp phase driven by distance
+    path_yaw = math.atan2(float(b[0] - a[0]), float(b[2] - a[2]))
+    ye = path_yaw if yaw_end is None else yaw_end
+    turn = ease(cl((k - .8) / .2))
+    yaw = path_yaw + (((ye - path_yaw + PI) % (2 * PI)) - PI) * turn
+    w = cl(speed / 1.2)
+    P = pmix(REST, walkp(ph, 1.0, .5), w) if w > 0 else dict(REST)
+    return tuple(pos), yaw, P
+def expr_blend(t, keys, dur=.22):
+    """smooth face transitions: keys [(t, 'happy'), (t1, 'shock'), ...] -> expr dict for person(expr=...)"""
+    E = PM.EXPR
+    cur = E.get(keys[0][1], {})
+    for i in range(1, len(keys)):
+        tk, ek = keys[i]
+        if t < tk: break
+        k = ease(cl((t - tk) / dur)); nxt = E.get(ek, {})
+        mix = {}
+        for key in set(cur) | set(nxt):
+            x, y = cur.get(key), nxt.get(key)
+            if isinstance(x, (int, float)) or isinstance(y, (int, float)):
+                x = 0.0 if x is None else x; y = 0.0 if y is None else y
+                if isinstance(x, tuple) or isinstance(y, tuple):
+                    x = x if isinstance(x, tuple) else (x, x); y = y if isinstance(y, tuple) else (y, y)
+                    mix[key] = tuple(lerp(p, q, k) for p, q in zip(x, y))
+                else: mix[key] = lerp(float(x), float(y), k)
+            elif isinstance(x, tuple) or isinstance(y, tuple):
+                x = x or (0, 0); y = y or (0, 0); mix[key] = tuple(lerp(p, q, k) for p, q in zip(x, y))
+            else:
+                mix[key] = y if k > .5 else x
+        cur = mix
+    return cur
+def settle(t, t0, amp=.08, f=3.0):
+    """small overshoot/settle after a cut or a landing: padd(P, I.settle(lt, 0)) -> no frozen first frames"""
+    u = t - t0
+    if u < 0 or u > 1.2: return {}
+    s = amp * math.exp(-u * 4) * math.sin(u * f * 2 * PI)
+    return dict(bob=s * .3, torso=(s * .5, 0.), head=(s * .8, 0., 0.), hair=(s, 0.))
