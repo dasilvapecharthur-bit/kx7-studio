@@ -65,7 +65,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [x] Nutella (ep5, 30/11 14:00) (WWII cocoa shortage, Pietro Ferrero's 'Giandujot' paste)
 - [x] Red Bull (ep6, 30/11 21:00, made in chat) (Thai Krating Daeng + Dietrich Mateschitz)
 - [x] Potato chips (ep7, 01/12 01:00 slot, scheduled run) (George Crum legend, Saratoga)
-- [ ] Google (Arthur 30/11: 01/12 14:00 slot) ('BackRub' at Stanford, garage, name from 'googol')
+- [x] Google (ep8, 01/12 14:00 slot, scheduled run — CLAIMED) ('BackRub' at Stanford, garage, name from 'googol')
 - [ ] Netflix (Arthur 30/11: 01/12 night slot = 02/12 01:00) (DVD by mail, $40 late fee, Blockbuster laughed)
 - [ ] Chocolate (Aztec drink for kings -> chocolate bar for everyone)
 - [ ] Pepsi (Brad's Drink, the Pepsi Challenge vs Coca-Cola)
