@@ -66,7 +66,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [x] Red Bull (ep6, 30/11 21:00, made in chat) (Thai Krating Daeng + Dietrich Mateschitz)
 - [x] Potato chips (ep7, 01/12 01:00 slot, scheduled run) (George Crum legend, Saratoga)
 - [x] Google (ep8, 01/12 14:00 slot, scheduled run — CLAIMED) ('BackRub' at Stanford, garage, name from 'googol')
-- [ ] Netflix (Arthur 30/11: 01/12 night slot = 02/12 01:00) (DVD by mail, $40 late fee, Blockbuster laughed)
+- [x] Netflix (ep9, 02/12 01:00 slot, made in chat 01/12 — CLAIMED) (Arthur 30/11: 01/12 night slot = 02/12 01:00) (DVD by mail, $40 late fee, Blockbuster laughed)
 - [ ] Chocolate (Aztec drink for kings -> chocolate bar for everyone)
 - [ ] Pepsi (Brad's Drink, the Pepsi Challenge vs Coca-Cola)
 - [ ] Ferrero (Rocher, Kinder, family empire)
