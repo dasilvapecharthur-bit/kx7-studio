@@ -47,7 +47,8 @@ def scene_out(cam, lt=0.0, shake=0.0):
     return V3.scene_v3(cam, OUT_DAY, shake=shake, lt=lt)
 
 # ====================================================================== building blocks
-def window_wall(S, z, openings, x0=-8.0, x1=8.0, h=9.0, col='#6a5a4a', tex=None, frame='#e8e2d4', sill=True, curtains=None, glare=True, th=.2):
+def window_wall(S, z, openings, x0=-8.0, x1=8.0, h=9.0, col='#6a5a4a', tex=None, frame='#e8e2d4', sill=True, curtains=None, glare=True, th=.2,
+                shafts=(1.2, 4.5), motes=True, motes_t=0.0):
     """wall plane at depth z (thickness th) with rectangular holes; everything is no_cast"""
     ops = sorted(openings, key=lambda o: o[0])
     m = tex or mat(col, .05)
@@ -76,6 +77,67 @@ def window_wall(S, z, openings, x0=-8.0, x1=8.0, h=9.0, col='#6a5a4a', tex=None,
                         box(S, (cx + sx * (w + .15 + j * .1), cy + .2, z + th + .25), (.07, hh + .3, .05), _shade(curtains, .85 + .1 * j), .05, R=Ry(.3 * j * sx))
                 box(S, (cx, cy + hh + .45, z + th + .25), (w + .5, .04, .04), '#3a3a40', .5)
     nc(S, wall)
+    # v4.2 trims: baseboard + crown moulding + picture rail along the wall (reads as a finished, real room)
+    def trims():
+        tc = _shade(col, .62)
+        box(S, ((x0 + x1) / 2, .14, z + th + .03), ((x1 - x0) / 2, .14, .04), tc, .3)
+        box(S, ((x0 + x1) / 2, h - .18, z + th + .05), ((x1 - x0) / 2, .18, .07), _shade(col, 1.15), .2)
+        box(S, ((x0 + x1) / 2, h - .42, z + th + .02), ((x1 - x0) / 2, .03, .03), tc, .3)
+        for (cx, cy, w, hh) in ops:   # outlet near the openings
+            box(S, (cx + w + .45, .55, z + th + .01), (.06, .09, .01), '#ecebe6', .3)
+    nc(S, trims)
+    if shafts:
+        for (cx, cy, w, hh) in ops:
+            add_beam(S, (cx, cy + hh * .3, z + .05), (cx + shafts[0], 0.0, z + shafts[1]), min(w, hh) * .8, min(w, hh) * 1.5, '#fff0d0', .26)
+            add_light(S, (cx, cy, z + 1.2), '#fff2dc', .9, 3.5)
+    if motes:
+        dust_motes(S, ((ops[0][0] - ops[0][2], .5, z + .3), (ops[-1][0] + ops[-1][2], ops[0][1] + ops[0][3], z + 3.5)), motes_t, 40)
+def dust_motes(S, bounds, t=0.0, n=40, seed=3):
+    """tiny glowing dust specks drifting in the light (inside a box (lo, hi)) — very cheap, adds air/depth"""
+    rng = random.Random(seed); lo, hi = np.asarray(bounds[0], np.float32), np.asarray(bounds[1], np.float32)
+    def f():
+        for i in range(n):
+            u = np.array([rng.random(), rng.random(), rng.random()], np.float32)
+            ph = rng.uniform(0, 6.28)
+            p = lo + (hi - lo) * u + V(.15 * math.sin(t * .4 + ph), .2 * math.sin(t * .25 + ph * 2), .1 * math.cos(t * .3 + ph))
+            S.rs.ell(V(*p), V(.018, .018, .018), M('#fff4d8', .1, .9 + .5 * math.sin(t * 2 + ph)))
+    nc(S, f)
+def string_lights(S, a, b, n=14, sag=.35, t=0.0, cols=('#ffcf6a', '#ff7a5a', '#7ad8ff', '#a8ff7a', '#ff8ad8')):
+    """fairy lights between two points (warm colourful bulbs that really light the wall)"""
+    a = np.asarray(a, np.float32); b = np.asarray(b, np.float32)
+    def f():
+        SX.cable(S, tuple(a), tuple(b), sag, '#1a1a1e', .008, 8)
+        for i in range(n):
+            k = (i + .5) / n; p = a + (b - a) * k + V(0, -sag * 4 * k * (1 - k) - .05, 0)
+            fl = .8 + .2 * math.sin(t * 3 + i * 1.7)
+            S.rs.ell(V(*p), V(.045, .06, .045), M(cols[i % len(cols)], .2, 1.6 * fl))
+    nc(S, f)
+    for i in range(0, n, max(1, n // 3)):
+        k = (i + .5) / n; p = a + (b - a) * k + V(0, -sag * 4 * k * (1 - k) - .2, .3)
+        add_light(S, tuple(p), cols[i % len(cols)], .55, 2.2)
+def cork_board(S, p, w=1.1, h=.75, seed=4):
+    rng = random.Random(seed)
+    def f():
+        box(S, p, (w, h, .03), '#b8865a', .1)
+        box(S, (p[0], p[1], p[2] - .01), (w + .06, h + .06, .025), '#5a3a22', .2)
+        for i in range(9):
+            x = p[0] + rng.uniform(-w * .8, w * .8); y = p[1] + rng.uniform(-h * .7, h * .7)
+            box(S, (x, y, p[2] + .035), (rng.uniform(.1, .17), rng.uniform(.08, .13), .004), rng.choice(('#f6f4ee', '#ffe45a', '#ff8ac0', '#7ae8ff', '#ffffff')), .1, R=Rz(rng.uniform(-.2, .2)))
+            S.rs.ell(V(x, y + .08, p[2] + .045), V(.015, .015, .015), M(rng.choice(('#d82a2a', '#2a5ad8', '#2a9a4a')), .5))
+    nc(S, f)
+def floor_clutter(S, x0, x1, z0, z1, n=8, seed=6):
+    """things lying around near the walls: book stacks, a backpack, a trash bin, sneakers, a cardboard box"""
+    rng = random.Random(seed)
+    for i in range(n):
+        x = rng.uniform(x0, x1); z = rng.uniform(z0, z1); k = rng.random()
+        if k < .3:
+            for j in range(rng.randint(2, 5)): box(S, (x, .06 + j * .1, z), (.22, .045, .16), rng.choice(('#a83a2a', '#2a4a8a', '#e8c040', '#3a7a4a', '#5a2a5a')), .2, R=Ry(rng.uniform(-.4, .4)))
+        elif k < .5: box(S, (x, .3, z), (.3, .3, .3), '#c89a5a', .1, R=Ry(rng.uniform(0, 1)))
+        elif k < .65: SX.trash_bin(S, (x, 0, z))
+        elif k < .8:
+            S.rs.cvx(V(x, 0, z), cvx.hull([(sx * .25, y, sz * .14) for sx in (-1, 1) for sz in (-1, 1) for y in (0, .55)] + [(0, .65, 0)]), M(rng.choice(('#2a4a6a', '#8a2a2a', '#3a3a40')), .15), Ry(rng.uniform(0, 3)))
+        else:
+            for sx in (-.1, .1): box(S, (x + sx, .07, z), (.07, .07, .16), '#f4f4f0', .3, R=Ry(.3))
 def gable_roof(S, c, w, d, h, col='#5a3a2e', wall='#e8dcc8', over=.35, th=.14):
     """closed gable roof: two roof slabs that MEET at the ridge + filled triangular gable ends (no open/unfinished roof).
     c = centre of the roof base (top of the walls), w = half width (x), d = half depth (z), h = ridge height above c."""
@@ -286,7 +348,10 @@ def big_screen(S, p, w=1.6, h=.9, t=0.0, kind='search'):
 
 # ====================================================================== GOOGLE sets
 def dorm96(S, t=0.0, lego=True, screens=('code', 'site', 'code')):
-    window_wall(S, -4.4, [(-3.6, 4.4, 1.7, 1.9), (3.6, 4.4, 1.7, 1.9)], col='#5a6a7a', tex=mat('#5a6a7a', .05, 0, tx_stripes, dict(cols=['#5a6a7a', '#526272'], w=.4)), curtains='#c8a050')
+    window_wall(S, -4.4, [(-3.6, 4.4, 1.7, 1.9), (3.6, 4.4, 1.7, 1.9)], col='#5a6a7a', tex=mat('#5a6a7a', .05, 0, tx_stripes, dict(cols=['#5a6a7a', '#526272'], w=.4)), curtains='#c8a050', motes_t=t)
+    string_lights(S, (-7.6, 7.6, -4.1), (7.6, 7.6, -4.1), 22, .5, t)
+    cork_board(S, (-6.0, 5.6, -4.15), .9, .6, 2)
+    floor_clutter(S, -7.0, -4.8, -3.6, -.4, 6, 3); floor_clutter(S, 6.0, 7.2, -1.0, 1.5, 4, 8)
     side_walls(S, '#56636f'); ceiling(S, 8.8, '#cfc8b8')
     outside_campus(S, -6.0, t)
     def deco():
@@ -318,7 +383,10 @@ def dorm_ground(): return rug_ground(('#6a6a72', '#62626a'), ('#8a2a2a', '#d8b05
 
 def garage98(S, t=0.0, door=1.0):
     # back wall = the open roller door onto the street (big opening) + side window
-    window_wall(S, -4.4, [(-1.0, 2.6, 3.0, 2.6), (5.2, 4.2, 1.2, 1.2)], col='#c8c0b0', tex=mat('#c8c0b0', .05, 0, tx_brick, dict(mortar='#8a8478', bw=.6, bh=.3)), frame='#f4f2ec', glare=False)
+    window_wall(S, -4.4, [(-1.0, 2.6, 3.0, 2.6), (5.2, 4.2, 1.2, 1.2)], col='#c8c0b0', tex=mat('#c8c0b0', .05, 0, tx_brick, dict(mortar='#8a8478', bw=.6, bh=.3)), frame='#f4f2ec', glare=False, motes_t=t)
+    cork_board(S, (3.2, 5.0, -4.15), 1.0, .65, 5)
+    floor_clutter(S, 3.6, 7.2, -3.6, -2.4, 6, 4)
+    string_lights(S, (-7.6, 7.4, -3.0), (7.6, 7.4, -3.0), 20, .6, t, ('#ffcf6a',))
     def door_():
         k = door
         for j in range(4): box(S, (-1.0, 5.15 - j * .3 * (1 - k) - .02, -4.3), (3.0, .14, .05), '#e8e6e0', .3)
@@ -389,7 +457,8 @@ def porch_ground():
     return f
 
 def gplex(S, t=0.0):
-    window_wall(S, -4.4, [(-4.6, 4.5, 2.2, 3.2), (0.0, 4.5, 2.0, 3.2), (4.6, 4.5, 2.2, 3.2)], col='#f4f2ec', frame='#2a2a30', sill=False)
+    window_wall(S, -4.4, [(-4.6, 4.5, 2.2, 3.2), (0.0, 4.5, 2.0, 3.2), (4.6, 4.5, 2.2, 3.2)], col='#f4f2ec', frame='#2a2a30', sill=False, motes_t=t)
+    floor_clutter(S, -7.2, -5.6, -3.6, -2.0, 4, 9)
     side_walls(S, '#f0eee8'); ceiling(S, 9.0, '#f4f2ec')
     outside_campus(S, -6.0, t)
     cols = ('#4285f4', '#db4437', '#f4b400', '#0f9d58')
