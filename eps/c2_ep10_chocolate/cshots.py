@@ -654,14 +654,15 @@ def s08(u, lt, Tn):
         img = wkd(S, dof=(2.9, .06))
         return holo(img, S, (VH[0], 3.9, VH[2]), pan_big('INVENTOR', 'C. J. VAN HOUTEN', 'chemist, Amsterdam', CYAN, WHT, 'DUTCH', ORG, 44), (480, 150), k=st / .2)
     if i == 2:
-        c = cam(k, ((.6, 3.4, 3.6), (-1.6, 2.6, -2.2), 44), ((.2, 3.2, 2.8), (-1.7, 2.6, -2.3), 40), pb=1.0)
+        c = cam(k, ((1.3, 3.1, 2.6), (-1.3, 2.4, -2.3), 42), ((1.0, 3.0, 2.0), (-1.3, 2.45, -2.3), 38), pb=1.0)
         S = WK(c, lt)
         a = PI / 2 + .6 * math.sin(lt * 1.5)
         e = (-1.9 + math.cos(a) * .9, 2.75 - .18 * (.5 + .5 * math.sin(lt * 2.2)), -2.6 - math.sin(a) * .9)
-        p = (-2.4, 0, -3.85)
-        P = I.reach('vanh', p, .25, pz(handR='grab', handL='grab', head=(-.05, 0, 0), lean=(.04, 0)), 'r', e)
-        P = I.reach('vanh', p, .25, P, 'l', (-1.9 + math.cos(a) * .7, e[1], -2.6 - math.sin(a) * .7))
-        guy(S, 'vanh', p, .25, P=P, expr='determined')
+        f = (-1.9 - math.cos(a) * .9, e[1], -2.6 + math.sin(a) * .9); f2 = (-1.9 - math.cos(a) * .65, e[1], -2.6 + math.sin(a) * .65)
+        p = (-.75, 0, -2.35); yw = -1.15
+        P = I.reach('vanh', p, yw, pz(handR='grab', handL='grab', head=(-.05, .2, 0), lean=(.06, 0)), 'r', f)
+        P = I.reach('vanh', p, yw, P, 'l', f2)
+        guy(S, 'vanh', p, yw, P=P, expr='determined')
         img = wkd(S, dof=(3.4, .05))
         def pan(P):
             P.header('THE COCOA PRESS', CYAN, 'SQUEEZE', ORG)
