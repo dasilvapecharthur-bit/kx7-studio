@@ -72,7 +72,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [x] Potato chips (ep7, 01/12 01:00 slot, scheduled run) (George Crum legend, Saratoga)
 - [x] Google (ep8, 01/12 14:00 slot, scheduled run) ('BackRub' at Stanford, garage, name from 'googol')
 - [x] Netflix (ep9, made in chat 01/12, posted 01/12 ~21:40 on Arthur's request: YouTube https://www.youtube.com/watch?v=d9I9BV6zqbY) (Arthur 30/11: 01/12 night slot = 02/12 01:00) (DVD by mail, $40 late fee, Blockbuster laughed)
-- [ ] Chocolate (Aztec drink for kings -> chocolate bar for everyone)
+- [x] Chocolate (ep10, CLAIMED 02/12 19:00 slot, scheduled run) (Aztec drink for kings -> chocolate bar for everyone)
 - [ ] Pepsi (Brad's Drink, the Pepsi Challenge vs Coca-Cola)
 - [ ] Ferrero (Rocher, Kinder, family empire)
 - [ ] Starbucks (3 friends selling beans in Seattle -> Howard Schultz)
