@@ -530,8 +530,8 @@ def s04(u, lt, Tn):
         img = sparkle(img, S, hand(h, 'r', (0, .1, .1)), st)
         return holo(img, S, (-.6, 4.3, .3), pan_big('MICHELE LAUNCHES', 'NUTELLA', None, RED, WHT, 'NEW', GRN, 70), (460, 120), k=st / .2, col=RED)
     if i == 2:
-        c = mid(k, (.4, 0, -.2), -.2, 6.8, 2.9, 44, 2.4); S = PL(c, lt, 'nutella')
-        for nm, pp, yy, P in I.high_five('michele', 'wkf1', (.4, 0, -.2), st, .3):
+        c = mid(k, (.4, 0, -.2), .25, 6.8, 2.9, 44, 2.4); S = PL(c, lt, 'nutella')
+        for nm, pp, yy, P in I.high_five('michele', 'wkf1', (.4, 0, -.2), st, .3, d=.95):
             h = guy(S, nm, pp, yy, P=P, expr='laugh')
             if nm == 'michele': pin(S, h, 'l', 'jar', 1.3)
         img = pld(S)
@@ -883,11 +883,7 @@ def s16(u, lt, Tn):
     if i == 0:
         c = cam(k, ((-1.0, 3.4, 6.6), (.9, 2.4, -1.5), 44), ((0, 3.0, 5.4), (.9, 2.5, -1.5), 40), pb=1.0)
         S = AL(c, lt)
-        for nm, pp, yy, P in I.hug('pietro', 'giovanni', (.9, 0, -.4), st, d=1.25):
-            if nm == 'pietro':
-                P = pv(P, head=(.05, 0, 0)); P = I.reach('pietro', pp, yy, P, 'r', (pp[0] + 1.45, 1.62, pp[2] - .22)); P = I.reach('pietro', pp, yy, P, 'l', (pp[0] + 1.45, 1.62, pp[2] + .22))
-            if nm == 'giovanni':
-                P = pv(P, head=(-.1, 0, 0)); P = I.reach('giovanni', pp, yy, P, 'r', (pp[0] - 1.45, 2.36, pp[2] - .2)); P = I.reach('giovanni', pp, yy, P, 'l', (pp[0] - 1.45, 2.36, pp[2] + .2))
+        for nm, pp, yy, P in I.handshake('pietro', 'giovanni', (.9, 0, -.4), st):
             guy(S, nm, pp, yy, P=P, expr='love')
         img = ald(S)
         img = grey(img, .25)
@@ -905,7 +901,7 @@ def s16(u, lt, Tn):
         Pn.big(Pn.w * .2, 100, 'NUTELLA', 30, RED if st > 0 else WHT)
         if st > Wd('s16', 'kinder', 2.8) - t1: Pn.big(Pn.w * .5, 100, 'KINDER', 30, ORG)
         if st > Wd('s16', 'rocher', 3.5) - t1: Pn.big(Pn.w * .8, 100, 'ROCHER', 30, YEL)
-    return holo(img, S, (0, 5.4, .2), pan, (480, 150), k=st / .2, col=YEL, top=30)
+    return holo(img, S, (0, 5.8, .2), pan, (480, 150), k=st / .2, col=YEL, top=30)
 
 # ================================================================== s17 next time you unwrap a golden Rocher, think of Lourdes. What next? comments
 @shot('s17')
