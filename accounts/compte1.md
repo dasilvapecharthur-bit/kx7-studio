@@ -18,3 +18,4 @@
 - ep13 Snowmen (C2 village horror, 94 s): rendered 29/11 evening, sent to Arthur, NOT scheduled (needs his OK; slot 30/11 02:00). MP4 kx7-media/v20261130.mp4. Source eps/ep13_c2. Story: snowmen creep closer each night, Otto's snowman guards the door, melts at sunrise.
 - 2026-12-01 ep14 The Present (91 s, HQ) livré à Arthur, pas posté (attente OK).
 - 2026-12-01: Arthur veut le STYLE D'AVANT (moteur 3D clair, eps/ep15_wall = modèle), sans intro, sa musique, voix +vite/+aiguë (rubberband tempo1.2 pitch1.12), plus de décors, histoire surnaturelle (mur géant → cage). ep15 "The Wall" livré, pas posté.
+- 2026-12-04: ep16 The Eraser (ancien style, 92 s) livré, pas posté. Voix OK explicite d'Arthur requise pour dépenser des crédits ElevenLabs. Source eps/ep16_eraser.
