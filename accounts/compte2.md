@@ -78,7 +78,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [x] Netflix (ep9, made in chat 01/12, posted 01/12 ~21:40 on Arthur's request: YouTube https://www.youtube.com/watch?v=d9I9BV6zqbY) (Arthur 30/11: 01/12 night slot = 02/12 01:00) (DVD by mail, $40 late fee, Blockbuster laughed)
 - [x] Chocolate (ep10, 02/12 19:00 slot, scheduled run) (Aztec drink for kings -> chocolate bar for everyone)
 - [x] Pepsi (ep11, 03/12 19:00 slot, scheduled run) (Brad's Drink, the Pepsi Challenge vs Coca-Cola)
-- [ ] Ferrero (Rocher, Kinder, family empire)
+- [x] Ferrero (ep12, 04/12 19:00 slot, scheduled run — CLAIMED) (Rocher, Kinder, family empire)
 - [ ] Starbucks (3 friends selling beans in Seattle -> Howard Schultz)
 - [ ] Chewing gum (spruce resin, chicle, Wrigley's free gum giveaway)
 - [ ] Ketchup (Chinese fish sauce 'ke-tsiap' -> Heinz)
