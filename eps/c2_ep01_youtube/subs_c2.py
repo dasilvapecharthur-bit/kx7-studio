@@ -113,7 +113,11 @@ def draw(fr, t):
         if alpha < 1:
             r, g, b, aa = im.split(); im.putalpha(aa.point(lambda v: int(v * alpha)))
         dy = int(14 * (1 - min(u, 1)) ** 2)
-        cx, cy = W // 2, int(H * float(os.environ.get("SUBS_Y", ".69"))) + dy
+        yy = float(os.environ.get("SUBS_Y", ".69"))
+        for wnd in filter(None, os.environ.get("SUBS_YWIN", "").split(',')):
+            rng, yv = wnd.split(':'); a_, b_ = map(float, rng.split('-'))
+            if a_ <= w['t0'] < b_: yy = float(yv)
+        cx, cy = W // 2, int(H * yy) + dy
         base.alpha_composite(im, (cx - im.width // 2, cy - im.height // 2))
     return np.array(base.convert('RGB'))
 

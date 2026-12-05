@@ -39,8 +39,8 @@ echo "duration=$D  tiktok_maxrate=${VK}k  youtube_maxrate=${VKY}k"
 
 COL="-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv"
 # cap.mp4 was made from rgb24 by swscale defaults = BT.601 matrix, untagged -> convert to 709 matrix and tag it
-TT_VF="hqdn3d=1:1:4:4,scale=1080:1920:flags=lanczos:in_color_matrix=bt601:out_color_matrix=bt709,unsharp=5:5:0.6:5:5:0.0,format=yuv420p"
-YT_VF="hqdn3d=1:1:4:4,scale=1440:2560:flags=lanczos:in_color_matrix=bt601:out_color_matrix=bt709,unsharp=5:5:0.7:5:5:0.0,format=yuv420p"
+TT_VF="hqdn3d=1:1:4:4,noise=c0s=2:c0f=t,scale=1080:1920:flags=lanczos:in_color_matrix=bt601:out_color_matrix=bt709,unsharp=5:5:0.6:5:5:0.0,format=yuv420p"
+YT_VF="hqdn3d=1:1:4:4,noise=c0s=2:c0f=t,scale=1440:2560:flags=lanczos:in_color_matrix=bt601:out_color_matrix=bt709,unsharp=5:5:0.7:5:5:0.0,format=yuv420p"
 
 # TikTok: 1080x1920, 30 fps, CRF 16 under a duration-based ceiling
 ffmpeg -v error -y -i cap.mp4 -i mix.m4a -map 0:v -map 1:a -vf "$TT_VF" -r 30 \
