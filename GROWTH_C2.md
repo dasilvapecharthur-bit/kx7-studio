@@ -32,7 +32,11 @@ R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once).
 ## Technical (v5 template changes, made 05/12 in eps/c2_ep13_fanta and the template)
 - `NOTITLE=1 python3 c2_audio.py "-" 1.18` → narration only (no announcer, timing not shifted, title=0, title_words.json = []). The shot list then starts at s01 = 0.
 - `hooktext(img, txt, lt)` in the v5 head draws the top-third hook text on frame 0 → 2.5 s.
-- finish_c2.sh: SUBS_FS=78 SUBS_Y=.64, max 2 words per caption (SUBS_MAXW=2 if supported).
+- QUALITY (Arthur 05/12: "sur TikTok la qualité est divisée par trois"): render NATIVE 1080x1920 (run_c2.sh RSCALE=1.5, grender.py size from RSCALE, intermediate x264 crf 12), NO 60 fps minterpolate (it warped text at cuts), final = finish_v5.sh: 1080x1920 30 fps, BT.709 tagged, crf 16 -tune animation, bitrate capped so the file stays < 95 MB; YouTube _hq = 1440x2560 30 fps. light3.py LOOKS: grain 0, bokeh .25, bloom .42–.45, vign .2, auto-DOF .25/.1 (mobile-friendly, less to compress). Episode finish_c2.sh = 4-line wrapper calling finish_v5.sh with NAME/OUTDIR/SUBS_* (see eps/c2_ep13_fanta/finish_c2.sh). Write finals to the work dir (OUTDIR=$E/final), then copy — never let a step read a file in /mnt/user-data/outputs while it is still being written.
+- Captions: SUBS_FS=112 (at 1080 w), SUBS_Y=.64, one word at a time.
+- Props: sets_v3._cyl(r, h, n, r2) grows UPWARD from its base point — place props by their base, never by their centre (ep13 OURS found every prop floating by h/2).
+- Overlays: ≤ 1 per ~6–8 s, header '' (no tiny labels), BIG words only.
+- Render cost at RSCALE 1.5: ~2.2x the 720p time → a 58 s episode ≈ 1750 frames; start the render ≥ 2 h before 19:00.
 
 ## Results (log +24 h numbers here, newest first)
 - (05/12) baseline eps 1–12: YouTube 1.1–1.4k views each, TikTok 220–1,510.

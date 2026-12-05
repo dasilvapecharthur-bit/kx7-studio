@@ -13,6 +13,15 @@ TEMPO = sys.argv[2] if len(sys.argv) > 2 else '1.08'
 HERE = os.path.dirname(os.path.abspath(__file__))
 def run(c): subprocess.run(c, shell=True, check=True)
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
+if os.environ.get('NOTITLE'):   # v5 (05/12): no announcer, narration only, starts at t=0
+    run(f'python3 prep_voice.py {TEMPO}')
+    run('python3 align5.py > align.log')
+    run("ffmpeg -v error -y -i voice.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=9 -ar 44100 -ac 1 voice_full.wav")
+    run("mv voice.mp3 narr_voice.mp3; mv voice.wav narr_voice.wav; ffmpeg -v error -y -i voice_full.wav -b:a 192k voice.mp3; ffmpeg -v error -y -i voice_full.wav -ar 16000 -ac 1 voice.wav")
+    d = json.load(open('timing.json')); d['dur'] = dur('voice.mp3'); d['title'] = 0.0
+    json.dump(d, open('timing.json', 'w')); json.dump([0.0], open('title_words.json', 'w'))
+    print('NOTITLE dur', round(d['dur'], 2)); print({k: round(v, 2) for k, v in sorted(d['shots'].items(), key=lambda kv: kv[1])})
+    sys.exit(0)
 run(f'python3 prep_voice.py {TEMPO}')
 run('python3 align5.py > align.log')
 run("ffmpeg -v error -y -i title_raw.mp3 -af \"silenceremove=start_periods=1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_threshold=-40dB,areverse\" -ar 44100 -ac 1 title_dry.wav")

@@ -29,20 +29,20 @@ def _norm(v): v = np.asarray(v, f32); return v / (np.linalg.norm(v) + 1e-9)
 # lift: colour of the blacks · sh/hi: split-tone colours + amount · sat · expo · bloom · rays · vign · grain
 LOOKS = {
     'night': dict(amb=.70, key=1.12, wrap=.26, rim=('#5fb4ff', 1.6), bg=.45, haze=('#0e1c5a', .014, 5.0), lift='#02040e',
-                  sh=('#1c3a88', .2), hi=('#ffb878', .14), sat=1.2, con=.42, expo=.92, bloom=.55, bth=.86, rays=.3, vign=.32,
-                  grain=.006, spot=(2.0, 6.5, .38), top=(4.0, 8.0, .4), fillc=('#3a4a9a', .3), auto=1.0, bokeh=.45, stars=.8),
+                  sh=('#1c3a88', .2), hi=('#ffb878', .14), sat=1.2, con=.42, expo=.92, bloom=.42, bth=.86, rays=.3, vign=.2,
+                  grain=0.0, spot=(2.0, 6.5, .38), top=(4.0, 8.0, .4), fillc=('#3a4a9a', .3), auto=1.0, bokeh=.25, stars=.4),
     'warm':  dict(amb=.70, key=1.10, wrap=.26, rim=('#7fd4ff', 1.55), bg=.30, haze=('#1a0e10', .016, 4.0), lift='#040208',
-                  sh=('#1e3a6a', .28), hi=('#ffb070', .18), sat=1.2, con=.42, expo=.95, bloom=.75, bth=.76, rays=.4, vign=.34,
-                  grain=.006, spot=(1.8, 6.0, .35), top=(3.0, 6.5, .45), fillc=('#4a5aa0', .35), auto=1.0, bokeh=.45),
+                  sh=('#1e3a6a', .28), hi=('#ffb070', .18), sat=1.2, con=.42, expo=.95, bloom=.45, bth=.76, rays=.4, vign=.2,
+                  grain=0.0, spot=(1.8, 6.0, .35), top=(3.0, 6.5, .45), fillc=('#4a5aa0', .35), auto=1.0, bokeh=.25),
     'hall':  dict(amb=.72, key=1.08, wrap=.28, rim=('#9ec6ff', .8), bg=.32, haze=('#1e2436', .012, 6.0), lift='#03050a',
-                  sh=('#203a70', .20), hi=('#ffd8a8', .10), sat=1.10, con=.40, expo=1.0, bloom=.5, bth=.8, rays=.25, vign=.30,
-                  grain=.005, spot=(2.5, 8.0, .45), top=(4.5, 9.0, .35), fillc=('#4a5aa0', .35), auto=1.0, bokeh=.45),
+                  sh=('#203a70', .20), hi=('#ffd8a8', .10), sat=1.10, con=.40, expo=1.0, bloom=.5, bth=.8, rays=.25, vign=.2,
+                  grain=0.0, spot=(2.5, 8.0, .45), top=(4.5, 9.0, .35), fillc=('#4a5aa0', .35), auto=1.0, bokeh=.25),
     'dusk':  dict(amb=.72, key=1.15, wrap=.28, rim=('#ffb27a', 1.3), bg=.25, haze=('#7a4a6a', .012, 7.0), lift='#06030c',
-                  sh=('#3a2a88', .22), hi=('#ffc080', .14), sat=1.14, con=.38, expo=1.0, bloom=.5, bth=.82, rays=.35, vign=.28,
-                  grain=.005, spot=(3.0, 10.0, .6), top=None, fillc=('#4a4aa0', .35), auto=1.0, bokeh=.45, clouds=.3, cloud_col='#ffb890'),
+                  sh=('#3a2a88', .22), hi=('#ffc080', .14), sat=1.14, con=.38, expo=1.0, bloom=.5, bth=.82, rays=.35, vign=.2,
+                  grain=0.0, spot=(3.0, 10.0, .6), top=None, fillc=('#4a4aa0', .35), auto=1.0, bokeh=.25, clouds=.3, cloud_col='#ffb890'),
     'day':   dict(amb=.55, key=1.0, wrap=.24, rim=('#fff0d0', .5), bg=.05, haze=('#a8ccf4', .0015, 9.0), lift='#03060e',
-                  sh=('#2a58a8', .10), hi=('#ffe0a8', .12), sat=1.25, con=.55, expo=.92, bloom=.35, bth=.95, rays=.30, vign=.22,
-                  grain=.005, spot=(4.0, 14.0, .75), top=None, fillc=('#7aa0e8', .25), auto=.6, bokeh=.15, clouds=.35),
+                  sh=('#2a58a8', .10), hi=('#ffe0a8', .12), sat=1.25, con=.55, expo=.92, bloom=.35, bth=.95, rays=.30, vign=.2,
+                  grain=0.0, spot=(4.0, 14.0, .75), top=None, fillc=('#7aa0e8', .25), auto=.6, bokeh=.15, clouds=.35),
 }
 
 def detect_look(L):
@@ -436,7 +436,7 @@ def finish3(s, outline=True, ocol=None, thick=1, vign=0.18, bloom=0.0, dof=None)
         zc = gb.z[int(H_ * .3):int(H_ * .75), int(W_ * .3):int(W_ * .7)]
         zc = zc[zc < 1e8]
         foc = float(np.percentile(zc, 30)) if zc.size else dist
-        dof = (max(foc, 2.0), .45 if foc < 20 else .2)
+        dof = (max(foc, 2.0), .25 if foc < 20 else .1)
     LK = look_of(s)
     pl = list(getattr(s, 'plights', []))
     if LK.get('auto', 0) and getattr(s, 'auto_lights', True):

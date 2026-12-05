@@ -7,7 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 vid, tj, wav, out = sys.argv[1:5]
 T0, T1 = float(sys.argv[5]), float(sys.argv[6])
-W, H, FPS = 720, 1280, 30
+_wh = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', vid], capture_output=True, text=True).stdout.strip().split(',')
+W, H, FPS = int(_wh[0]), int(_wh[1]), 30
 LEAD = .08  # captions land a hair before the sound, so they feel in sync
 FONT = '/usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf'
 KEY = set(os.environ['SUBS_KEYS'].split(',')) if os.environ.get('SUBS_KEYS') else {'swap', 'boom', 'eyes', 'rule', 'bodies', 'them', 'you', 'pigeon', 'dog', 'king', 'reflection', 'otto', 'nobody'}
@@ -120,7 +121,7 @@ rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(T0), '-t', str(T1 - T
                       stdout=subprocess.PIPE)
 wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                        '-ss', str(T0), '-t', str(T1 - T0), '-i', vid, '-map', '0:v', '-map', '1:a',
-                       '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
+                       '-c:v', 'libx264', '-preset', 'medium', '-crf', '12', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
                        '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 n = 0
 while True:
