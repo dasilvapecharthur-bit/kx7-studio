@@ -23,10 +23,10 @@ R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once).
 
 ## TOPIC QUEUE v5 (in this order; hook line; re-check facts each time)
 1. Fanta — "This soda was made from cheese leftovers… and you've probably drunk it." (WWII Germany, Max Keith, whey + apple pomace, Joe Knipp "Fanta!", 1943 3M cases, used to sweeten soups, Naples orange 1955). Say "WWII Germany", never swastikas/Hitler imagery; Coca-Cola: "no association with the Nazi Party".
-1b. [x] (ep14, claimed 05/12 17:20, posts 06/12 14:00 on Arthur's request) Lamborghini — "Ferrari Insulted a Tractor Maker 🚜" / "His Ferrari kept breaking… so he opened it himself." (topic scout 05/12: biggest demand 29M/11M/8.7M Shorts; Enzo quote = Ferruccio's own account)
+1b. [ ] (NEXT; voice ALREADY generated 05/12 = assets/voice_lambo_raw.mp3 + assets/voice_lambo_script.py, reuse it, prep_voice tempo 1.17 with gap threshold .28 -> 59.4 s) Lamborghini — "Ferrari Insulted a Tractor Maker 🚜" / "His Ferrari kept breaking… so he opened it himself." (topic scout 05/12: biggest demand 29M/11M/8.7M Shorts; Enzo quote = Ferruccio's own account)
 1c. Disney/Oswald — "Disney Traded a Man for a Rabbit 🐰" (scout #1: Oswald Shorts 6.2M/3.2M; 2006 Al Michaels trade barely used; never draw Oswald/Mickey designs — generic rabbit only)
 1d. Play-Doh — "Play-Doh Was Wallpaper Cleaner 🧽" (8.9M/5.2M; Kutol, Kay Zufall)
-2. Minecraft — "One guy made this game in about a week… and sold it for 2.5 billion dollars."
+2. [x] (ep14, 05/12 live, posts 06/12 14:00; Arthur chose it over Lambo) "This Tweet Sold Minecraft for $2.5 Billion 🐦" Minecraft — "One guy made this game in about a week… and sold it for 2.5 billion dollars."
 3. Instant noodles — "This man lost everything… so he went into his backyard shed and fed the planet." (Momofuku Ando, 1958; confirm ages/dates)
 4. Barbie — "Barbie is a copy… of a German doll that was sold to adults." (Bild Lilli)
 5. Disney — "Walt Disney's first star was stolen from him… so he made a mouse." (Oswald; the train story is a legend: say so)
