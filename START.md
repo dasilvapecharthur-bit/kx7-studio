@@ -14,6 +14,8 @@ This vault/repo is Arthur's video studio. Any Claude account that reads this fil
 - Arthur tells you in the first message which file is yours: [[accounts/compte1]] or [[accounts/compte2]].
 - That file has YOUR channels, schedule and series. Never post to another account's channels.
 
+## v5 (05/12) — compte 2: read GROWTH_C2.md right after your account file; it overrides title/hook/length/caption rules.
+
 ## Order of reading
 1. This file.
 2. Your account file in `accounts/`.

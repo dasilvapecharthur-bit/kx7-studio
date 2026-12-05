@@ -27,6 +27,10 @@
 
 **SCHEDULE CHANGE (Arthur 01/12 20:50, low on credits): ONE video per day, posted at 19:00 Paris ONLY (TikTok + YouTube). No more 14:00 and no more 01:00 posts. The daily task starts at 15:32. Netflix (ep9) posted 01/12 evening.**
 **Netflix (ep9) was published on 01/12 ~21:40 (Arthur: "pose-la maintenant"): YouTube d9I9BV6zqbY made public, TikTok posted now. The 02/12 15:32 run makes the NEXT unchecked topic normally, posted at 19:00.**
+## v5 "PERCER" (Arthur 05/12) — READ GROWTH_C2.md FIRST: IT WINS OVER EVERYTHING BELOW
+Arthur 05/12: "je veux que la prochaine vidéo perce, tu as tous les droits, change la vidéo si tu veux". From ep13 every episode follows GROWTH_C2.md: hook title (never "How was X created?"), NO announcer/title card, hook image + top-third hook text on frame 0, 55–60 s (~170–190 words, tempo ~1.15–1.2), one story with a twist (max 3 dates), captions SUBS_Y .64 size 78, loop ending (no spoken comment CTA), new TikTok caption / YouTube title formats, topic queue v5 (GROWTH_C2.md) replaces the old queue order. The steps below still apply for setup, sets, v4 animation quality, OURS, render, publishing, logging — except where GROWTH_C2.md says otherwise.
+- If accounts/compte2.md already logs an episode SCHEDULED for today's 19:00 slot (vidIQ post ids present), do NOT produce another one: check its vidIQ status, and stop.
+
 ## DAILY PRODUCTION (compte 2) — follow exactly
 **v4 (Arthur 30/11 night) — MANDATORY from ep8: read STYLE_C2.md §15 first.** Characters interact (handshake, hug, high-five, piggyback, arms over shoulders, group jump + exploding money, kneeling when sad), hands always hold/touch real props (interact.prop_in_hand / interact.reach), 2–4 NEW detailed sets per episode with real see-through windows (sets_v4.window_wall + outside_*), light v4 (automatic), louder hype announcer via `python3 c2_audio.py "HOW WAS X CREATED"` (replaces the manual title/timing work of step 4). Google sets are ready in sets_v4.py (dorm96, garage98, porch98, gplex).
 **OURS (Arthur 01/12) — MANDATORY:** after writing the shots and BEFORE `run_c2.sh`, launch the agent OURS (Agent tool, general-purpose, prompt in OURS.md) and apply every CRITICAL/MAJOR fix it gives, re-run OURS until PASS (max 3 rounds; keep the 01:00 / 14:00 slot safe). After the render, run OURS in POST-RENDER mode on the MP4, delete the segments it lists and re-run run_c2.sh (resumes) if there is time before the slot. Log OURS's verdicts in the episode line. Plan time: start the render at the latest 95 min before the slot.
@@ -68,6 +72,8 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 
 - Ep12 "How was Ferrero created?" (04/12 19:00 slot, scheduled run): sources eps/c2_ep12_ferrero (ferrero_sets.py = alba46 1946 pastry lab w/ Langhe hills view, plant factory hall w/ conveyor of nutella/kinder/tictac/egg/rocher, kidroom 1970s, grotto Lourdes night exterior w/ candle racks, office12 head office; props njar/kbar/tictac/kegg(open halves+capsule)/toy/rocher(unwrap)/candle; body12.py = shots, cshots.py = cat head11+body12+tail11; new CAST michele70/gio2/exec12/kidf1/kidf2/rep1/rep2/wkf1/wkf2/cust12 in body12.py). Facts: Pietro Ferrero Alba 1946, dies 1949, brother Giovanni then son Michele (1957), Nutella 1964, Kinder chocolate 1968, Tic Tac 1969, Kinder Surprise 1974 (US ban, 1938 food law), Rocher 1982 (name from the Lourdes grotto rock), Michele rarely gave interviews, richest man in Italy, Giovanni buys Nestle US candy 2018 $2.8B, family-owned, 170+ countries. Interactions: group_jump+money_burst x3, money_rain, handshake x3, high_five x2, kneel_sad, kneel_beg, manual shoulders x2, confetti, jump. OURS: R1 FAIL (9 crit/6 maj) -> fixed; R2 FAIL (2/6) -> fixed; post-render FAIL (1 crit hug in s16, 3 maj) -> hug replaced by handshake, Nutella/high-five fixed, seg_00600 + seg_02400 re-rendered (~17 min); not fixed (no time): s07 think-fist touches cheek, s07 jump 0.5 high stiff legs, panel box fades in before its text, s17 wave hand near Michele's head. Render RSCALE 1.0 ~12-20 min per 300-frame segment on 2 CPUs (~70 min). Tempo 1.1 (97 s). BUG: finish_c2.sh HQ step read the final MP4 in /mnt/user-data/outputs while it was still settling -> truncated 73 s HQ; rebuilt HQ from the kx7-media copy (check HQ duration before upload!). Media kx7-media/c2_v20261204.mp4 + _hq (89 MB). vidIQ: TikTok post 56ef3669 scheduled 19:00; YouTube CYiikN-tWGg (post de140fc1) private+publishAt 19:00 (HQ). Credits: title 57 + voice 1476.
 
+- 05/12: Fanta (ep13, v5 format) CLAIMED for 05/12 19:00 — produced in the live session with Arthur.
+
 ## TOPIC QUEUE (check when done) — Arthur's list (29/11). One topic per episode, in this order. Title/caption always "How Was X Created?". Arthur is NOT keen on Post-it: never do it. Arthur dropped Pokémon (30/11): never do it.
 - [x] YouTube (ep1, 29/11 01:00)
 - [x] LEGO (ep2, 29/11 14:00)
@@ -90,7 +96,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 - [ ] Instant noodles (Momofuku Ando, 1958, backyard shed)
 - [ ] Oreo (1912, copied Hydrox, best-selling cookie)
 - [ ] Haribo (Hans Riegel, one sack of sugar, a copper kettle, the dancing bear)
-- [ ] Fanta (born in Nazi-era Germany when Coca-Cola syrup was cut off — tell it factually)
+- [x] Fanta (ep13, 05/12 19:00, v5) (born in Nazi-era Germany when Coca-Cola syrup was cut off — tell it factually)
 - [ ] Soda / fizzy drinks (Joseph Priestley carbonated water)
 - [ ] Breakfast cereal (Kellogg brothers' sanatorium accident)
 - [ ] Popcorn at the movies (Depression, cinemas banned it first)

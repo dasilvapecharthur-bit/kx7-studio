@@ -1,0 +1,35 @@
+# GROWTH_C2 — v5 "PERCER" rulebook (Arthur 05/12: "je veux que la prochaine vidéo perce, tu as tous les droits")
+
+This file WINS over every older rule in accounts/compte2.md, STYLE_C2.md §8 (title intro) and §9 (captions position), and over Arthur's 29/11 title/caption format. Arthur explicitly allowed changing anything in the video.
+
+## Why we were stuck (data 05/12, eps 1–12)
+- YouTube: every Short stuck at 1.1–1.4k views (initial test pool only). Viewed-vs-swiped ≈ 63 % (winners: 70–90 %). Relative retention vs similar Shorts 0.50 at 1 %, 0.27 at ~14 s → the OPENING kills us. Avg view duration 38–56 s of 87–100 s.
+- TikTok: 220–1,510 views, ~0 shares. Best = Pepsi (opened on a surprise: "first called Brad's Drink"). Worst = famous brands told as a timeline (Coca-Cola 220, YouTube 253, LEGO 254).
+- Causes (ranked): 1) 2.2 s black announcer title card "HOW WAS X CREATED?!" = loading screen, no promise. 2) Hook is a dull question and line 1 gives the ending away. 3) Timeline of dates instead of ONE story with a twist. 4) 90–100 s at ~155 wpm (60–90 s is the weakest length bucket). 5) Packaging not curious/searchable (#originstory nobody searches). 6) Captions at y .80 under the TikTok overlay; wide shots with tiny faces; "comment" CTA instead of a loop.
+- References that explode in our exact format: Zack D. Films (3D, brand + disaster/money titles: "The Pepsi Contest That Killed 5 People" 12M), Ricks Clips (animated true stories, ~64 s, ~220 words, mystery titles, 1–2-word bold captions), Jake Fellman (~30 s, 85 % viewed).
+
+## RULES (check every one on the final file before publishing)
+R1 TOPIC: only topics with ≥ 2 of: villain/rivalry · money figure · near-death of the company (bankrupt, banned, stolen, war) · gross/absurd fact · kids' mass brand. The hook must work for someone who knows nothing about the brand. No generic categories (bottled water, energy drinks, hamburger, soda, sneakers, malls, logos…).
+R2 TITLE = HOOK: [brand or "this X"] + [shocking concrete fact], 3–7 words, exactly 1 emoji, reason held back. Never "How was X created?". The first spoken line = the same idea in ≤ 12 words, and it must NOT reveal the ending.
+R3 FRAME 0: the strangest image of the story, mid-action, a face ≥ 30 % of frame height (close/medium shot), camera already moving. Big hook text (3–6 words, e.g. "MADE FROM CHEESE?!") in the top third from frame 0 to ~2.5 s. Narration starts at ≤ 0.1 s. NO announcer, NO title card, NO black dimming, NO "Origin Story · Ep" badge.
+R4 LENGTH: target 55–60 s, hard cap 62 s. ~170–190 words, voice tempo so that it reads ≈ 200–210 wpm (prep_voice tempo ~1.15–1.2). No pause > 0.3 s.
+R5 STRUCTURE: 0–2 s hook (strange act) · 2–8 s who/where + one number + why it concerns YOU ("you've drunk it") · 8–20 s disaster/obstacle · 20–35 s weird fix + a doubter/joke · 35–48 s escalation, a new mini-reveal every 6–8 s · 48–56 s biggest fact · last 2 s loop line that flows back into line 1. Max 3 dates in the whole script, max 1 in the first 20 s. Punchy lines of 4–10 words, a joke beat (~"Yum." / "Seriously.") every ~10 s.
+R6 CAPTIONS: 1–2 words at a time, bold white + dark stroke, keyword yellow, SUBS_Y = .64 (clear of the TikTok overlay), SUBS_FS 78. Holo panels max 1 per ~8 s, 1–3 HUGE words, no tiny labels. Chips row only if it is readable on a phone.
+R7 SHOTS: every reveal in close-up or medium shot (faces big). No static wide shot > 2 s. One "waouh" shot (impossible camera move / the gross or absurd image) in the middle. Keep v4 quality (interactions, props in hands, sets, OURS).
+R8 ENDING = LOOP: no spoken "comment" CTA. The last line ends mid-sentence and connects to line 1; the last frame mirrors frame 0 (same set/framing). The "what next?" question goes in the caption/pinned comment, not in the audio.
+R9 TIKTOK CAPTION: one searchable sentence with the hook keyword + 1 emoji + 3–4 specific hashtags (#brand #parentbrand #history #theme). Example: "Fanta was first made from cheese whey and apple scraps 🧀 #fanta #cocacola #history #ww2". Drop #originstory/#funfacts.
+R10 YOUTUBE: title = the R2 title (< 45 chars, no #shorts). Description = one keyword sentence + 3 hashtags.
+R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once). Judge at +1 h and +48 h (target viewed-vs-swiped ≥ 70 %, avg viewed ≥ 70 %). If a hook pattern wins, reuse it 3 times in a row.
+
+## TOPIC QUEUE v5 (in this order; hook line; re-check facts each time)
+1. Fanta — "This soda was made from cheese leftovers… and you've probably drunk it." (WWII Germany, Max Keith, whey + apple pomace, Joe Knipp "Fanta!", 1943 3M cases, used to sweeten soups, Naples orange 1955). Say "WWII Germany", never swastikas/Hitler imagery; Coca-Cola: "no association with the Nazi Party".
+2. Minecraft — "One guy made this game in about a week… and sold it for 2.5 billion dollars."
+3. Instant noodles — "This man lost everything… so he went into his backyard shed and fed the planet." (Momofuku Ando, 1958; confirm ages/dates)
+4. Barbie — "Barbie is a copy… of a German doll that was sold to adults." (Bild Lilli)
+5. Disney — "Walt Disney's first star was stolen from him… so he made a mouse." (Oswald; the train story is a legend: say so)
+6. Kinder Surprise ban / Haribo (one sack of sugar) / Champagne ("a wine that kept exploding") / Beanie Babies millionaires / Jeans (rivets) — only with an R2 hook written first.
+
+## Technical (v5 template changes, made 05/12 in eps/c2_ep13_fanta and the template)
+- `NOTITLE=1 python3 c2_audio.py "-" 1.18` → narration only (no announcer, timing not shifted, title=0, title_words.json = []). The shot list then starts at s01 = 0.
+- `hooktext(img, txt, lt)` in the v5 head draws the top-third hook text on frame 0 → 2.5 s.
+- finish_c2.sh: SUBS_FS=78 SUBS_Y=.64, max 2 words per caption (SUBS_MAXW=2 if supported).
