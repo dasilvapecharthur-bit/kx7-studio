@@ -33,3 +33,6 @@ R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once).
 - `NOTITLE=1 python3 c2_audio.py "-" 1.18` → narration only (no announcer, timing not shifted, title=0, title_words.json = []). The shot list then starts at s01 = 0.
 - `hooktext(img, txt, lt)` in the v5 head draws the top-third hook text on frame 0 → 2.5 s.
 - finish_c2.sh: SUBS_FS=78 SUBS_Y=.64, max 2 words per caption (SUBS_MAXW=2 if supported).
+
+## Results (log +24 h numbers here, newest first)
+- (05/12) baseline eps 1–12: YouTube 1.1–1.4k views each, TikTok 220–1,510.
