@@ -813,7 +813,7 @@ def person(S, nm, pos, yaw=0.0, P=None, mouth=0.0, blink=0.0, look=None, smile=N
     # hair sway (secondary motion): explicit P['hair'] + a gentle idle drift
     hsw = P.get('hair', (0.0, 0.0))
     swx = hsw[0] + .012 * math.sin(t * 1.9 + c['seed']); swy = hsw[1] + .008 * math.sin(t * 2.7 + c['seed'] * .7)
-    if c.get('hat') in ('toque', 'tophat'):
+    if c.get('hat') in ('toque', 'tophat', 'fedora'):
         ring0 = [(x, z) for (x, y, z) in hpts if abs(y - HY * .24) < .01]
         topy = max(y for (x, y, z) in hpts) * 1.1
         hcol = c.get('hatcol', '#f4f2ec')
@@ -825,9 +825,11 @@ def person(S, nm, pos, yaw=0.0, P=None, mouth=0.0, blink=0.0, look=None, smile=N
             for j, (ox, oz) in enumerate(((0, 0), (-.12, .02), (.12, .02), (0, -.1), (0, .1))):
                 S.rs.cvx(hc + Rh @ (V(ox + swx * .5, topy + .42, oz) * hs), blob(random.Random(11 + j), .2 * hs, 12), M(hcol, .06), Rh)
         else:
-            rim = [(x * 1.55, yy, z * 1.55) for (x, z) in ring0 for yy in (HY * .24 + .1, HY * .24 + .14)]
+            fd = c['hat'] == 'fedora'
+            rk = 1.6 if fd else 1.55
+            rim = [(x * rk, yy, z * rk) for (x, z) in ring0 for yy in (HY * .24 + .1, HY * .24 + .14)]
             S.rs.cvx(hc, hull(np.array(rim, f32) * hs), MC(hcol, .1, .1), Rh)
-            crown = [(x * 1.02, yy, z * 1.02) for (x, z) in ring0 for yy in (HY * .24 + .12, topy + .38)]
+            crown = [(x * (1.02 if not fd or yy < topy else .8), yy, z * (1.02 if not fd or yy < topy else .6)) for (x, z) in ring0 for yy in (HY * .24 + .12, topy + (.2 if fd else .38))]
             S.rs.cvx(hc, hull(np.array(crown, f32) * hs), MC(hcol, .1, .1), Rh)
             band = [(x * 1.04, yy, z * 1.04) for (x, z) in ring0 for yy in (HY * .24 + .14, HY * .24 + .24)]
             S.rs.cvx(hc, hull(np.array(band, f32) * hs), MC(c.get('bandcol', '#6a2a2a'), .1, .1), Rh)

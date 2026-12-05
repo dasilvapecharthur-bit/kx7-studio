@@ -74,3 +74,12 @@
 - Ep6 Red Bull made 0 views on YouTube; Arthur deleted and re-uploaded it several times, still 0, then deleted it. McDonald's (ep4) was also uploaded twice (original + HQ re-upload) and is no longer on the channel.
 - Rule: NEVER re-upload the same file to YouTube (deleted or not). YouTube recognises the identical video and does not push it again (duplicate / repetitive content), and it can slow down the whole channel. If a video flops, make a NEW cut (new hook/first 2 s, new title, new thumbnail frame) instead of re-uploading. Only upload a "HQ re-upload" if the first one is deleted within minutes and never got views.
 - Before blaming the content: check privacy (a 'private + publishAt' upload that never went public = 0 views by definition), and wait 12–24 h (Shorts are tested in waves).
+
+## ep14 Minecraft (05/12) lessons
+- Arm poses: armL/armR yaw (2nd value) is POSITIVE = outward for both arms. A negative armL yaw (e.g. armL=(2.5,-.8,.3)) swings the arm across the face (Fanta/old shrug poses with -.6 at low pitch are OK; never for raised arms).
+- Captions SUBS_Y .64 sit on beards/mouths in close-ups: use .72 (chest) and .76 on hook/loop windows.
+- money_burst adds +1.8 to the source y: pass y -.3 to spawn at ~1.5 (desk). For a hook frame 0 with flying cash, use burst time lt+.35 (no max()) so the loop end rebuilds exactly the frame-0 state.
+- Window glare strips (sets_v4.window_wall glare=True) read as broken poles on big windows: glare=False on wide glass walls; pendant(beam=0) if beams look like rods.
+- Outdoor scenes: check the sun side (V3.TROPIC sun put faces in shadow in blockworld); a dict copy of TROPIC with sun=(.42,.78,.45) + manual sun_col/fill lights the faces.
+- Never run two finish_v5.sh at once (the old HQ ffmpeg was still reading cap.mp4): kill old ffmpeg first.
+- Topic: Arthur wants topics with stronger built-in curiosity; run a topic scout (demand = big Shorts on the same story) before picking.
