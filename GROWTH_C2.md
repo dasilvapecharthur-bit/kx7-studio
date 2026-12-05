@@ -40,4 +40,5 @@ R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once).
 - Render cost at RSCALE 1.5: ~2.2x the 720p time → a 58 s episode ≈ 1750 frames; start the render ≥ 2 h before 19:00.
 
 ## Results (log +24 h numbers here, newest first)
+- 05/12 ep13 Fanta (first v5, posted by Arthur himself on YouTube ~14:55): 655 views in the first 1 h 23 = #1 of the last 10 Shorts at the same age (previous best Netflix 488, Ferrero 181, Pepsi 126). The v5 hook format works: keep it and keep pushing the hook.
 - (05/12) baseline eps 1–12: YouTube 1.1–1.4k views each, TikTok 220–1,510.
