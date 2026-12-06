@@ -43,6 +43,7 @@ R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once).
 - Render cost at RSCALE 1.5: ~2.2x the 720p time → a 58 s episode ≈ 1750 frames; start the render ≥ 2 h before 19:00.
 
 ## Results (log +24 h numbers here, newest first)
+- 06/12 ep14 Minecraft (YouTube public 10:55, Arthur screenshots at +52 min): 348 views = #1 of the last 10 Shorts at that age (Nutella 218, Google 206, Fanta 69). Avg view 0:54 of 0:59 = ~92 % (+0:23 vs usual; the loop works). BUT viewed-vs-swiped only 51.2 % (Fanta 66 %): the first frame loses half the feed. Likely cause: frame 0 = dark night room + man at a laptop, nothing that says MINECRAFT at a glance. NEXT HOOK RULE: frame 0 must show the instantly recognizable thing (the brand's object/world, bright colours) + the face; avoid dark night frames at 0 s.
 - 05/12 ep13 Fanta, YouTube at ~2 h 10 (Arthur's screenshot 17:06): 1,253 views (+843 vs usual), 66.4 % viewed-vs-swiped (was ~63 %), avg view 0:33 of 58 s ≈ 57 % (was ~33–50 %). Shorter v5 format clearly lifts % viewed; next lever = topic + first 2 s (swipe 33.6 %). Arthur thinks the topic is now the bottleneck -> topic scout (Minecraft chosen for ep14).
 - 04/12 ep12 Ferrero (old format, YouTube CYiikN-tWGg) at +24 h: 1,043 views, 30 likes, 2 comments (vidIQ, 5 credits).
 - 05/12 ep13 Fanta (first v5, posted by Arthur himself on YouTube ~14:55): 655 views in the first 1 h 23 = #1 of the last 10 Shorts at the same age (previous best Netflix 488, Ferrero 181, Pepsi 126). The v5 hook format works: keep it and keep pushing the hook.
