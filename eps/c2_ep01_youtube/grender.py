@@ -11,7 +11,7 @@ for s0 in range(a0, a1, 300):
     import os
     if os.path.exists(fn): continue
     tmp = fn + '.part.mp4'
-    if time.time() - T_START > 5400: print('TIME LIMIT', flush=True); break
+    if time.time() - T_START > 12000: print('TIME LIMIT', flush=True); break
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (FW, FH), '-r', str(FPS), '-i', '-',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '12', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     t0 = time.time()

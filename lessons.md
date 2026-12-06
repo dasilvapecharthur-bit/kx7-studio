@@ -83,3 +83,4 @@
 - Outdoor scenes: check the sun side (V3.TROPIC sun put faces in shadow in blockworld); a dict copy of TROPIC with sun=(.42,.78,.45) + manual sun_col/fill lights the faces.
 - Never run two finish_v5.sh at once (the old HQ ffmpeg was still reading cap.mp4): kill old ffmpeg first.
 - Topic: Arthur wants topics with stronger built-in curiosity; run a topic scout (demand = big Shorts on the same story) before picking.
+- 06/12 ep15: grender.py had a 5400 s TIME LIMIT per worker: on a NATIVE 1080 render (≈8 s/frame) worker A stopped after 2 segments and the missing segment only restarted at pass 2 (+40 min). Limit raised to 12000 s in the template. If a worker logs TIME LIMIT, start `python3 grender.py <seg> <seg+300>` by hand at once (and stop run_c2.sh first: its pass loop deletes *.part.mp4).
