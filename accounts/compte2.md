@@ -76,6 +76,7 @@ Template = eps/c2_ep01_youtube (BRIEF.md explains every file). Style = low-poly 
 
 - 06/12: Arthur (live, 05/12 17:10): next video = ep14 Minecraft (Arthur switched from Lamborghini), posted 06/12 at 14:00 Paris (made live on 05/12). The 06/12 15:32 scheduled run must check this line: ep14 IS SCHEDULED for 06/12 14:00 (vidIQ post e8323d1e) -> the 06/12 run must NOT produce another video that day (just check status and stop).
 - 06/12 15:34 scheduled run: ep14 already out (YouTube UHEI4dExfs0 completed; TikTok vidIQ cancelled on purpose, Arthur posts it) -> nothing produced, no failure.
+- 06/12 LIVE: Arthur wants ep15 PlayStation posted TODAY 06/12 at 20:00 (made live now, 720p render to make it). The 07/12 lines below are obsolete for the topic: on 07/12 the 15:32 run takes the NEXT topic (Lamborghini) at 19:00.
 - 07/12 — ep15 **PlayStation** (Arthur live 06/12 17:45-18:00; GROWTH_C2.md queue 1a). Lamborghini stays queued after it (voice kept). ARTHUR'S ORDERS FOR THIS EPISODE:
   * POSTING TIME = **20:00 Paris** (not 19:00), 07/12.
   * **TikTok: do NOT post it** (no vidIQ TikTok destination). Send Arthur the final MP4 with SendUserFile + the ready-to-paste TikTok caption (R9) in one short French message; he posts it himself at 20:00.
