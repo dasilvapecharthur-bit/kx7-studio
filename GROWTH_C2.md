@@ -18,7 +18,7 @@ R6 CAPTIONS: 1–2 words at a time, bold white + dark stroke, keyword yellow, SU
 R7 SHOTS: every reveal in close-up or medium shot (faces big). No static wide shot > 2 s. One "waouh" shot (impossible camera move / the gross or absurd image) in the middle. Keep v4 quality (interactions, props in hands, sets, OURS).
 R8 ENDING = LOOP: no spoken "comment" CTA. The last line ends mid-sentence and connects to line 1; the last frame mirrors frame 0 (same set/framing). The "what next?" question goes in the caption/pinned comment, not in the audio.
 R9 TIKTOK CAPTION: one searchable sentence with the hook keyword + 1 emoji + 3–4 specific hashtags (#brand #parentbrand #history #theme). Example: "Fanta was first made from cheese whey and apple scraps 🧀 #fanta #cocacola #history #ww2". Drop #originstory/#funfacts.
-R10 YOUTUBE: title = the R2 title (< 45 chars, no #shorts). Description = one keyword sentence + 3 hashtags.
+R10 YOUTUBE (Arthur 06/12, standing): it is a Short, so the TITLE carries everything = R2 hook title + 1 emoji + 3 hashtags + #shorts, e.g. "Fanta Was Made From Cheese Leftovers 🧀 #fanta #cocacola #history #shorts" (Arthur's own Fanta upload) / "This Tweet Sold Minecraft for $2.5 Billion 🐦 #minecraft #microsoft #gaming #shorts". Max 100 chars. Description = one keyword sentence + emoji + hashtags incl. #shorts. Never a bare title without hashtags.
 R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once). Judge at +1 h and +48 h (target viewed-vs-swiped ≥ 70 %, avg viewed ≥ 70 %). If a hook pattern wins, reuse it 3 times in a row.
 
 ## TOPIC QUEUE v5 (in this order; hook line; re-check facts each time)
