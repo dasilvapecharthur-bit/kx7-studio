@@ -84,3 +84,10 @@
 - Never run two finish_v5.sh at once (the old HQ ffmpeg was still reading cap.mp4): kill old ffmpeg first.
 - Topic: Arthur wants topics with stronger built-in curiosity; run a topic scout (demand = big Shorts on the same story) before picking.
 - 06/12 ep15: grender.py had a 5400 s TIME LIMIT per worker: on a NATIVE 1080 render (≈8 s/frame) worker A stopped after 2 segments and the missing segment only restarted at pass 2 (+40 min). Limit raised to 12000 s in the template. If a worker logs TIME LIMIT, start `python3 grender.py <seg> <seg+300>` by hand at once (and stop run_c2.sh first: its pass loop deletes *.part.mp4).
+
+## ep17 Disney (08/12) lessons
+- The 15:32 run is too late for a NATIVE 1080 render of ~58 s on 2 CPUs: ~45 min per 300-frame segment, 3 segments per worker -> render ends ~1h50 after launch; even launched at 16:51 the post went out ~19:40. Launch the render <= 16:15 (reuse an existing hook set, write shots straight away) or move the task start earlier.
+- stage91 flashes(z=.8) and the crowd=True flashes sit right in front of the lens on close shots: on stage close-ups use crowd=False and flashes z -2.2/-3.3.
+- People "behind a desk" must stand at z < desk back edge (desk box z range), otherwise they are inside it; artists at a drawing desk: put them BEHIND the desk facing camera, paper flat on the desk, pencil tip on the paper.
+- Held sheets (PAPERP) at y 1.95 cover the mouth: use y ~1.72.
+- Emissive wall screens in bright boardrooms: em .4, not 1.1 (blown to white).
