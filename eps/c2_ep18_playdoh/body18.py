@@ -251,7 +251,7 @@ def home50(S, t=0.0, soot=True, swipe=0.0, stove=True, heater=False):
     pendant(S, (0, 8.6, -1.4), 1.0, 1.0, '#ffe8c0', 3.4, '#c8402a')
 def home_ground(): return V4.rug_ground(('#9a7a58', '#927250'), ('#c8402a', '#f0d8a0'), rx=(-3.0, 3.0), rz=(-1.6, 2.6))
 def HM(c, lt, soot=True, swipe=0.0, stove=True, heater=False, shake=0.0):
-    S = V4.scene_int(c, lt, shake=shake); S.look = dict(V4.LOOK_INT, expo=1.08); home50(S, lt, soot, swipe, stove, heater); return S
+    S = V4.scene_int(c, lt, shake=shake); S.look = dict(V4.LOOK_INT, expo=(1.08 if soot else 0.80)); home50(S, lt, soot, swipe, stove, heater); return S
 def hmd(S, dof=None): return done(S, home_ground(), dof)
 
 def office50(S, t=0.0, kind='chart'):
@@ -414,7 +414,7 @@ def MOMWIPE(lt, pos=M0, yaw=PI - .3):
     return I.reach('mom50', pos, yaw, P, 'r', tip)
 @shot('s05')
 def s05(u, lt, Tn):
-    t1 = Wd('s05', 'wipe', 1.6) - .1
+    t1 = Wd('s05', 'water', 2.2) + .05
     i, st, sd = sub(lt, [0, t1]); k = st / sd
     if i == 0:
         c = cam(k, ((-1.0, 3.1, 1.8), (.9, 2.7, -4.1), 44), ((-.6, 3.0, 1.2), (.9, 2.7, -4.1), 42), pb=1.0)
