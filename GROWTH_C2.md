@@ -28,7 +28,7 @@ R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once).
 1c. [x] (ep17, CLAIMED 08/12 15:36 scheduled run, 19:00 TikTok+YouTube) Disney/Oswald — "Disney Traded a Man for a Rabbit 🐰" (scout #1: Oswald Shorts 6.2M/3.2M; 2006 Al Michaels trade barely used; never draw Oswald/Mickey designs — generic rabbit only)
 1d. [x] (ep18, CLAIMED 09/12 15:35 scheduled run, 19:00 TikTok+YouTube) Play-Doh — "Play-Doh Was Wallpaper Cleaner 🧽" (8.9M/5.2M; Kutol, Kay Zufall)
 2. [x] (ep14, 05/12 live, posts 06/12 14:00; Arthur chose it over Lambo) "This Tweet Sold Minecraft for $2.5 Billion 🐦" Minecraft — "One guy made this game in about a week… and sold it for 2.5 billion dollars."
-3. Instant noodles — "This man lost everything… so he went into his backyard shed and fed the planet." (Momofuku Ando, 1958; confirm ages/dates)
+3. [x] (ep19, CLAIMED 10/12 15:36 scheduled run, 19:00 TikTok+YouTube) Instant noodles — "This man lost everything… so he went into his backyard shed and fed the planet." (Momofuku Ando, 1958; confirm ages/dates)
 4. Barbie — "Barbie is a copy… of a German doll that was sold to adults." (Bild Lilli)
 5. Disney — "Walt Disney's first star was stolen from him… so he made a mouse." (Oswald; the train story is a legend: say so)
 6. Kinder Surprise ban / Haribo (one sack of sugar) / Champagne ("a wine that kept exploding") / Beanie Babies millionaires / Jeans (rivets) — only with an R2 hook written first.
