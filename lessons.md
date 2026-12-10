@@ -91,3 +91,11 @@
 - People "behind a desk" must stand at z < desk back edge (desk box z range), otherwise they are inside it; artists at a drawing desk: put them BEHIND the desk facing camera, paper flat on the desk, pencil tip on the paper.
 - Held sheets (PAPERP) at y 1.95 cover the mouth: use y ~1.72.
 - Emissive wall screens in bright boardrooms: em .4, not 1.1 (blown to white).
+
+## ep19 Instant noodles (10/12) lessons
+- V3.kettle is a 0.9 m boiler drum with a glowing burner ring, not a hand kettle: use kettle19() (body19.py) for a held kettle.
+- In M(col, gloss, em) the 3rd arg is EMISSION: steam ellipsoids with it render as glowing white balls. Use thin caps (wisps) or no steam.
+- Workers at a bench against the back wall must stand BEHIND the bench facing camera (z < bench back edge); never place them in front reaching backwards.
+- Holo panels with top=10 always land in the 15–28 % band: keep faces below ~30 % of frame height in panel shots.
+- Overhead close shots of white shirts on yellow benches blow out: expo .78 there. Captions .72 still hit faces on low medium shots (s14): keep faces above y .55 when captions run.
+- Run OURS pre-render right after the first peeks (it took 10 min) and start the NATIVE render by ~16:00: 7 segments (60 s) finished 18:13 on 2 CPUs.
