@@ -20,3 +20,4 @@
 - 2026-12-01: Arthur veut le STYLE D'AVANT (moteur 3D clair, eps/ep15_wall = modèle), sans intro, sa musique, voix +vite/+aiguë (rubberband tempo1.2 pitch1.12), plus de décors, histoire surnaturelle (mur géant → cage). ep15 "The Wall" livré, pas posté.
 - 2026-12-04: ep16 The Eraser (ancien style, 92 s) livré, pas posté. Voix OK explicite d'Arthur requise pour dépenser des crédits ElevenLabs. Source eps/ep16_eraser.
 - 2026-12-11: ep17 The Snow Globe (ancien style, 94 s, 665 crédits voix). Arthur (10/12 23:15): « OK voix » puis « fais tout sans moi »: voix, rendu, envoi ET publication autonomes désormais (plus d'attente d'OK). Source eps/ep17_globe. Rappel quotidien: toujours produire sans demander.
+- 2026-12-11: ep18 The Remote (ancien style, 100 s, 709 crédits voix). Voix autorisée d'avance par Arthur (« fais tout sans moi »). Brouillon TikTok+YouTube créé pour 12/12 02:00, attend son OK de publication (outil vidIQ). Source eps/ep18_remote.
