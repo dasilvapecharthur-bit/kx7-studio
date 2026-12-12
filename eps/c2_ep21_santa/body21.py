@@ -59,13 +59,23 @@ def _tex21(kind):
         for j, col in enumerate(((46, 138, 74), (42, 90, 216), (138, 90, 50), (214, 32, 42))):
             _santaface(d, 180 + j * 310, 330, 1.3, coat=col)
         d.text((W_ / 2, 640), 'WHICH SANTA?', font=fnt(90, 'black'), fill=(40, 40, 60), anchor='mm'); return im
+    if kind == 'cola':
+        W_, H_ = 1280, 720; im = Image.new('RGB', (W_, H_), (214, 20, 30)); d = ImageDraw.Draw(im)
+        d.ellipse((840, 30, 960, 150), fill=(255, 210, 60))
+        d.text((W_ / 2, 150), 'COCA-', font=fnt(150, 'black'), fill=(255, 255, 255), anchor='mm', stroke_width=6, stroke_fill=(120, 0, 10))
+        d.text((W_ / 2, 300), 'COLA', font=fnt(150, 'black'), fill=(255, 255, 255), anchor='mm', stroke_width=6, stroke_fill=(120, 0, 10))
+        d.text((W_ / 2, 470), 'SUMMER', font=fnt(100, 'black'), fill=(255, 230, 120), anchor='mm')
+        d.text((W_ / 2, 590), 'DRINK', font=fnt(100, 'black'), fill=(255, 230, 120), anchor='mm'); return im
+    if kind == 'label':
+        im = Image.new('RGB', (400, 200), (214, 20, 30)); d = ImageDraw.Draw(im)
+        d.text((200, 100), 'COCA-COLA', font=fnt(76, 'black'), fill=(255, 255, 255), anchor='mm'); return im
     if kind == 'holly':
         im = Image.new('RGB', (900, 200), (30, 90, 50)); d = ImageDraw.Draw(im)
         d.text((450, 100), 'MERRY CHRISTMAS', font=fnt(80, 'black'), fill=(255, 230, 140), anchor='mm'); return im
     return Image.new('RGB', (64, 64), (200, 200, 200))
 def tex21(kind): return stimg('ep21_' + kind, lambda: _tex21(kind))
 _scr20 = scr
-def scr(kind): return tex21(kind) if kind in ('flag', 'which', 'bill') else _scr20(kind)
+def scr(kind): return tex21(kind) if kind in ('flag', 'which', 'bill', 'cola') else _scr20(kind)
 
 # ---------------- props
 def xtree(S, p, s=1.0, t=0.0):
@@ -79,9 +89,9 @@ def xtree(S, p, s=1.0, t=0.0):
         S.rs.ell(O + V(math.cos(a) * r * s, y * s, math.sin(a) * r * s), V(.07, .07, .07) * s, M(('#d8202a', '#f0c040', '#3a8ad8', '#ffffff')[j % 4], .7, .3 + .2 * math.sin(t * 3 + j)))
     S.rs.ell(O + V(0, 2.65 * s, 0), V(.13, .13, .05) * s, M('#ffd23a', .5, 1.2))
 def staff(S, h, side='r'):
-    a = np.asarray(hand(h, side, (0, .1, .04))); b = np.asarray(hand(h, side, (0, -1.6, .06)))
-    S.rs.cap(V(*b), V(*(a + V(0, .55, 0))), .035, M('#d8b050', .8))
-    S.rs.ell(V(*(a + V(.08, .62, 0))), V(.1, .1, .04), M('#d8b050', .8))
+    a = np.asarray(hand(h, side, (0, -.02, .05)))
+    S.rs.cap(V(a[0], .03, a[2]), V(a[0], a[1] + .75, a[2]), .035, M('#d8b050', .8))
+    S.rs.ell(V(a[0] + .08, a[1] + .82, a[2]), V(.1, .1, .04), M('#d8b050', .8))
 def redhat(S, h, side='r', col='#d8202a'):
     a = np.asarray(hand(h, side, (0, .06, .08)))
     S.rs.cvx(V(a[0], a[1], a[2]), _cyl(.15, .3, 10, .03), M(col, .2))
@@ -137,7 +147,27 @@ def hook_shot(lt, k, hook=True, c=None, tl=None):
     if hook: img = hooktext(img, [('SANTA WAS', WHT), ('GREEN?!', GRN)], lt if tl is None else tl, y=.11, settle=False)
     return img
 
-# ================================================================== s01 Santa Claus used to be green. Seriously.
+
+def colabottle(S, h, side='r', s=1.3):
+    bottle(S, h, side, '#5a2a1e', s)
+    a = np.asarray(hand(h, side, (0, -.02, .06)))
+    stbox(S, (a[0], a[1] - .14 * s + .1 * s, a[2] + .07 * s), (.11 * s, .055 * s, .004), '#ffffff', tex21('label'), em=.15)
+C0 = (-.3, 0, .55)
+def CHOLD(lt):
+    P = pz(handR='grab', armL=(1.2, .5, 1.5), handL='point', head=(-.12, -.15, .05), shrug=.5, lean=(-.04, 0.))
+    return I.reach('sred', C0, .15, P, 'r', (C0[0] + .42, 2.35 + .03 * math.sin(lt * 3), C0[2] + .48))
+def hook_shot(lt, k, hook=True, c=None, tl=None):
+    """FRAME 0 / LOOP: bright Christmas living room; red Santa big in the foreground, shocked-excited,
+    holding up a cola bottle with a plain 'COCA-COLA' label and pointing at it"""
+    c = c or cam(k, ((-.05, 2.75, 3.85), (-.1, 2.55, -2.4), 44), ((-.15, 2.7, 3.5), (-.12, 2.57, -2.4), 43), pb=1.0)
+    S = LIV(c, lt)
+    h = guy(S, 'sred', C0, .15, P=CHOLD(lt), expr='shock', mouth=.6, eyes='wide', blink=0.0)
+    colabottle(S, h, 'r', 1.5)
+    img = hmd(S, dof=(2.6, .05))
+    if hook: img = hooktext(img, [('COCA-COLA', RED), ('MADE HIM RED?!', WHT)], lt if tl is None else tl, y=.11, settle=False)
+    return img
+
+# ================================================================== s01 Why did Coca-Cola turn Santa red? Seriously.
 @shot('s01')
 def s01(u, lt, Tn):
     t1 = Wd('s01', 'seriously', 1.8) - .1
@@ -146,29 +176,58 @@ def s01(u, lt, Tn):
     img = hook_shot(lt, kk, hook=False)
     return hooktext(img, [('SERIOUSLY.', YEL)], lt - t1, y=.11, settle=True)
 
-# ================================================================== s02 Today every Santa wears red. But for centuries, he wore whatever color artists wanted.
+# ================================================================== s02 In the 1920s, Coca-Cola has a problem: people mostly drink it in summer.
+GRC = (.95, 0, -.2)
 @shot('s02')
 def s02(u, lt, Tn):
-    t1 = Wd('s02', 'but', 1.6) - .1
+    t1 = Wd('s02', 'people', 2.2) - .1
     i, st, sd = sub(lt, [0, t1]); k = st / sd
     if i == 0:
-        c = cam(k, ((-.3, 3.2, 5.6), (0, 2.4, -1.2), 46), ((-.2, 3.0, 4.6), (0, 2.4, -1.2), 44), pb=1.0); S = LIV(c, lt)
-        guy(S, 'sred', (0, 0, -.6), 0.0, P=ST(pz(armR=(2.4, .6, .6), handR='open', armL=(2.4, .6, .6), handL='open', head=(-.1, 0, 0)), st), expr='laugh')
-        for nm, pp, yy, P in I.group_jump(['kidnow', 'kidnow2'], (0, 0, .4), st, .2, gap=2.0):
-            guy(S, nm, pp, yy, P=P, expr='laugh')
-        img = hmd(S)
-        return holo(img, S, (0, 4.6, -.6), pan_big('', 'ALWAYS RED?', None, RED, RED, '', None, 100), (420, 130), k=st / .1, col=RED, top=10)
-    c = cam(k, ((0, 3.6, 7.4), (0, 2.8, -2.0), 50), ((0, 3.4, 6.6), (0, 2.8, -2.0), 48), pb=1.0); S = STG(c, lt, 'which', False)
-    for j, nm in enumerate(('sgreen', 'sblue', 'sbrown')):
-        guy(S, nm, (-1.25 + j * 1.25, 0, -.6), 0.0, P=ST(pz(armR=(.6 + .4 * j, .3, .9), armL=(.6, .3, .9), head=(0, .2 * math.sin(lt * 3 + j), 0)), st), expr=('happy', 'think', 'sceptic')[j])
-    img = stgd(S)
-    return holo(img, S, (0, 4.6, -.6), pan_big('', 'ANY COLOR', None, YEL, YEL, '', None, 100), (420, 130), k=st / .1, col=YEL, top=10)
+        c = cam(k, ((.3, 3.6, 7.6), (.1, 3.4, -2.0), 52), ((.2, 3.4, 6.8), (.1, 3.4, -2.0), 50), pb=1.0); S = STG(c, lt, 'cola', False)
+        guy(S, 'grocer', GRC, -.4, P=ST(pz(armR=(2.6, .5, .4), handR='point', armL=(.5, .3, .8), head=(.3, .3, 0)), st), expr='think', talk=True)
+        img = stgd(S)
+        return datehit(img, '1920s', st - .02, .3, YEL, 1.2)
+    c = ccu(GRC, k, -.3, y=2.75, ty=.05); S = STG(c, lt, 'cola', False)
+    guy(S, 'grocer', GRC, -.1, P=ST(pz(armR=(.9, .3, 1.5), handR='open', armL=(.9, .3, 1.5), handL='open', head=(.15, 0, 0), shrug=.9), st), expr='sad', talk=True)
+    img = stgd(S, dof=(2.6, .05))
+    return holo(img, S, (GRC[0], 4.1, GRC[2]), pan_big('', 'SUMMER ONLY', None, YEL, YEL, '', None, 100), (420, 130), k=st / .1, col=YEL, top=10)
 
-# ================================================================== s03 It starts with a real man: Saint Nicholas, a bishop in what's now Turkey, in red bishop robes.
-NI = (0, 0, -.8)
+# ================================================================== s03 So it needs a winter hero. And it picks... Santa Claus.
 @shot('s03')
 def s03(u, lt, Tn):
-    t1 = Wd('s03', 'saint', 1.4) - .1; t2 = Wd('s03', 'in', 3.6, 1) - .1
+    t1 = Wd('s03', 'santa', 2.4) - .1
+    i, st, sd = sub(lt, [0, t1]); k = st / sd
+    if i == 0:
+        c = ccu(GRC, k, .3, y=2.75, ty=.05); S = STG(c, lt, 'cola', False)
+        guy(S, 'grocer', GRC, -.1, P=ST(pz(armR=(.4, .3, .6), armL=(1.4, .4, 1.3), handL='open', head=(.25, .1, 0)), st), expr='think')
+        img = stgd(S, dof=(2.6, .05))
+        return holo(img, S, (GRC[0], 4.1, GRC[2]), pan_big('', 'WINTER HERO?', None, CYAN, CYAN, '', None, 96), (420, 130), k=st / .1, col=CYAN, top=10)
+    c = two(k, 6.4, 0, 2.7, 44, -.5, 0); S = LIV(c, lt)
+    for nm, pp, yy, P in I.group_jump(['sred'], (0, 0, -.5), st, .05, h=.7):
+        guy(S, nm, pp, yy, P=P, expr='laugh')
+    I.confetti(S, (0, 0, -.5), st, .05)
+    img = hmd(S)
+    return holo(img, S, (0, 4.6, -.5), pan_big('', 'SANTA!', None, RED, RED, '', None, 120), (320, 130), k=st / .08, col=RED, top=10)
+
+# ================================================================== s04 But here's the twist: back then, Santa wasn't always red.
+G0 = (-.3, 0, .55)
+@shot('s04')
+def s04(u, lt, Tn):
+    k = cl(lt / Tn)
+    c = cam(k, ((-.05, 2.75, 3.85), (-.1, 2.55, -2.4), 44), ((-.15, 2.7, 3.4), (-.12, 2.57, -2.4), 42), pb=1.0)
+    S = LIV(c, lt)
+    h = guy(S, 'sgreen', G0, .15, P=GHOLD(lt), expr='shock', mouth=.6, eyes='wide')
+    redhat(S, h, 'r')
+    img = hmd(S, dof=(2.6, .05))
+    t1 = Wd('s04', 'santa', 1.6) - .1
+    if lt > t1: return holo(img, S, (G0[0], 4.2, G0[2]), pan_big('', 'NOT ALWAYS RED', None, GRN, GRN, '', None, 90), (460, 130), k=(lt - t1) / .1, col=GRN, top=10)
+    return holo(img, S, (G0[0], 4.2, G0[2]), pan_big('', 'TWIST', None, YEL, YEL, '', None, 110), (300, 130), k=lt / .1, col=YEL, top=10)
+
+# ================================================================== s05 It starts with a real man: Saint Nicholas, a bishop in what's now Turkey, in red bishop robes.
+NI = (0, 0, -.8)
+@shot('s05')
+def s05(u, lt, Tn):
+    t1 = Wd('s05', 'saint', 1.4) - .1; t2 = Wd('s05', 'in', 3.6, 1) - .1
     i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
     if i == 0:
         c = cam(k, ((0, 3.6, 6.2), (0, 2.8, -2.0), 50), ((0, 3.4, 5.4), (0, 2.8, -2.0), 48), pb=1.0); S = CRT(c, lt)
@@ -184,10 +243,10 @@ def s03(u, lt, Tn):
     word = 'SAINT NICHOLAS' if i == 1 else 'RED ROBES'
     return holo(img, S, (NI[0], 4.1, NI[2]), pan_big('', word, None, YEL if i == 1 else RED, WHT, '', None, 84), (460, 120), k=st / .1, col=YEL if i == 1 else RED, top=10)
 
-# ================================================================== s04 Then England's Father Christmas shows up... in a long green robe with holly.
-@shot('s04')
-def s04(u, lt, Tn):
-    t1 = Wd('s04', 'in', 1.6, 0) - .1
+# ================================================================== s06 Then England's Father Christmas shows up... in a long green robe with holly.
+@shot('s06')
+def s06(u, lt, Tn):
+    t1 = Wd('s06', 'in', 1.6, 0) - .1
     i, st, sd = sub(lt, [0, t1]); k = st / sd
     if i == 0:
         c = cam(k, ((-.3, 3.2, 5.6), (0, 2.4, -1.2), 46), ((-.2, 3.0, 4.6), (0, 2.4, -1.2), 44), pb=1.0); S = LIV(c, lt)
@@ -199,10 +258,10 @@ def s04(u, lt, Tn):
     img = hmd(S, dof=(2.6, .05))
     return holo(img, S, (-.2, 4.1, -.4), pan_big('', 'GREEN ROBE', None, GRN, GRN, '', None, 100), (420, 130), k=st / .1, col=GRN, top=10)
 
-# ================================================================== s05 In America, Santa is a tiny elf. Then a skinny guy. Green, blue, brown. Total chaos.
-@shot('s05')
-def s05(u, lt, Tn):
-    t1 = Wd('s05', 'then', 1.6) - .1; t2 = Wd('s05', 'green', 2.6) - .1; t3 = Wd('s05', 'total', 3.8) - .1
+# ================================================================== s07 In America, Santa is a tiny elf. Then a skinny guy. Green, blue, brown. Total chaos.
+@shot('s07')
+def s07(u, lt, Tn):
+    t1 = Wd('s07', 'then', 1.6) - .1; t2 = Wd('s07', 'green', 2.6) - .1; t3 = Wd('s07', 'total', 3.8) - .1
     i, st, sd = sub(lt, [0, t1, t2, t3]); k = st / sd
     if i == 0:
         c = cam(k, ((.1, 2.4, 3.6), (0, 1.6, -1.0), 46), ((.1, 2.2, 3.0), (0, 1.6, -1.0), 44), pb=1.0); S = LIV(c, lt)
@@ -214,20 +273,20 @@ def s05(u, lt, Tn):
         guy(S, 'sblue', (0, 0, -.6), 0.0, P=ST(pz(armR=(.5, .3, .8), armL=(.5, .3, .8), head=(.1, .2, 0)), st), expr='think')
         img = hmd(S, dof=(2.6, .05))
         return holo(img, S, (0, 4.2, -.6), pan_big('', 'SKINNY', None, CYAN, CYAN, '', None, 110), (320, 130), k=st / .1, col=CYAN, top=10)
-    c = cam(k, ((0, 3.6, 7.4), (0, 2.8, -2.0), 50), ((0, 3.4, 6.6), (0, 2.8, -2.0), 48), pb=1.0); S = STG(c, lt, 'which', False)
+    c = cam(k, ((0, 3.5, 9.6), (0, 3.0, -2.0), 52), ((0, 3.3, 8.8), (0, 3.0, -2.0), 50), pb=1.0); S = STG(c, lt, 'which', False)
     if i == 2:
         for j, nm in enumerate(('sgreen', 'sblue', 'sbrown')):
-            guy(S, nm, (-1.25 + j * 1.25, 0, -.6), 0.0, P=ST(pz(armR=(.6, .3, .9), armL=(.6, .3, .9), head=(0, .2, 0)), st), expr='happy')
+            guy(S, nm, (-1.6 + j * 1.6, 0, .2), 0.0, P=ST(pz(armR=(.6, .3, .9), armL=(.6, .3, .9), head=(0, .2, 0)), st), expr='happy')
         return stgd(S)
     for j, nm in enumerate(('sgreen', 'sblue', 'sbrown')):
-        guy(S, nm, (-1.25 + j * 1.25, 0, -.6), (-.4, 0, .4)[j], P=ST(pz(armR=(1.6, .5, 1.2), handR='flat', armL=(1.6, .5, 1.2), handL='flat', head=(0, .35 * math.sin(lt * 7 + j), 0)), st), expr='angry', talk=True)
+        guy(S, nm, (-1.6 + j * 1.6, 0, .2), (-.4, 0, .4)[j], P=ST(pz(armR=(1.4, .4, .7), handR='flat', armL=(1.4, .4, .7), handL='flat', head=(0, .35 * math.sin(lt * 7 + j), 0)), st), expr='angry', talk=True)
     img = stgd(S)
-    return holo(img, S, (0, 4.6, -.6), pan_big('', 'CHAOS!', None, RED, RED, '', None, 120), (340, 130), k=st / .08, col=RED, top=10)
+    return holo(img, S, (0, 5.4, .2), pan_big('', 'CHAOS!', None, RED, RED, '', None, 120), (340, 130), k=st / .08, col=RED, top=10)
 
-# ================================================================== s06 During the Civil War, a cartoonist even dresses him in stars and stripes.
-@shot('s06')
-def s06(u, lt, Tn):
-    t1 = Wd('s06', 'a', 1.4) - .1; t2 = Wd('s06', 'stars', 2.9) - .1
+# ================================================================== s08 During the Civil War, a cartoonist even dresses him in stars and stripes.
+@shot('s08')
+def s08(u, lt, Tn):
+    t1 = Wd('s08', 'a', 1.4) - .1; t2 = Wd('s08', 'stars', 2.9) - .1
     i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
     if i < 2:
         c = cam(k, ((0, 3.6, 6.2), (0, 3.0, -2.0), 50), ((0, 3.4, 5.4), (0, 3.0, -2.0), 48), pb=1.0); S = STG(c, lt, 'flag', False)
@@ -239,17 +298,17 @@ def s06(u, lt, Tn):
     img = stgd(S, dof=(2.6, .05))
     return holo(img, S, (0, 4.1, -.6), pan_big('', 'STARS + STRIPES', None, CYAN, WHT, '', None, 80), (480, 120), k=st / .1, col=CYAN, top=10)
 
-# ================================================================== s07 Then color printing gets cheap, and magazines start putting a red Santa on their covers.
+# ================================================================== s09 Then color printing gets cheap, and magazines start putting a red Santa on their covers.
 PR = (1.2, 0, -.5)
-@shot('s07')
-def s07(u, lt, Tn):
-    t1 = Wd('s07', 'and', 1.8) - .1
+@shot('s09')
+def s09(u, lt, Tn):
+    t1 = Wd('s09', 'magazines', 1.0) - .1
     i, st, sd = sub(lt, [0, t1]); k = st / sd
     if i == 0:
         c = cam(k, ((0, 3.4, 5.6), (0, 2.4, -1.8), 46), ((0, 3.2, 4.8), (0, 2.4, -1.8), 44), pb=1.0); S = WRK(c, lt)
         guy(S, 'printer', (.5, 0, -.5), -.4, P=ST(pz(armR=(1.6, .5, 1.0), handR='open', armL=(.5, .3, .8), head=(.1, -.3, 0)), st), expr='happy', talk=True)
         img = wkd(S)
-        return holo(img, S, (0, 4.4, -1.8), pan_big('', 'COLOR PRINTING', None, YEL, WHT, '', None, 80), (480, 120), k=st / .1, col=YEL, top=10)
+        return holo(img, S, (0, 4.4, -1.8), pan_big('', 'MAGAZINES', None, YEL, WHT, '', None, 96), (480, 120), k=st / .1, col=YEL, top=10)
     c = ccu(PR, k, -.3, y=2.6, ty=0.0); S = WRK(c, lt)
     P = pz(handR='grab', handL='grab', head=(0, 0, 0))
     P = I.reach('printer', PR, 0.0, P, 'r', (PR[0] + .22, 1.85, PR[2] + .45)); P = I.reach('printer', PR, 0.0, P, 'l', (PR[0] - .22, 1.85, PR[2] + .45))
@@ -259,10 +318,10 @@ def s07(u, lt, Tn):
     img = wkd(S, dof=(2.6, .05))
     return holo(img, S, (PR[0], 4.0, PR[2]), pan_big('', 'RED SANTA', None, RED, RED, '', None, 100), (400, 120), k=st / .1, col=RED, top=10)
 
-# ================================================================== s08 Even a soda brand, White Rock, sells drinks with a red Santa.
-@shot('s08')
-def s08(u, lt, Tn):
-    t1 = Wd('s08', 'sells', 1.6) - .1
+# ================================================================== s10 Even a soda brand, White Rock, sells drinks with a red Santa.
+@shot('s10')
+def s10(u, lt, Tn):
+    t1 = Wd('s10', 'sells', 1.6) - .1
     i, st, sd = sub(lt, [0, t1]); k = st / sd
     SP = (-.3, 0, -.4)
     c = ccu(SP, k, .3 if i == 0 else -.3, y=2.75, ty=.05)
@@ -273,14 +332,14 @@ def s08(u, lt, Tn):
     img = hmd(S, dof=(2.6, .05))
     return holo(img, S, (SP[0], 4.1, SP[2]), pan_big('', 'SODA SANTA' if i == 0 else 'WHITE ROCK', None, CYAN, WHT, '', None, 96), (420, 120), k=st / .1, col=CYAN, top=10)
 
-# ================================================================== s09 And in 1931, Coca-Cola hires the painter Haddon Sundblom.
+# ================================================================== s11 And in 1931, Coca-Cola hires the painter Haddon Sundblom.
 PT = (-.8, 0, -1.2)
-@shot('s09')
-def s09(u, lt, Tn):
-    t1 = Wd('s09', 'hires', 1.8) - .1
+@shot('s11')
+def s11(u, lt, Tn):
+    t1 = Wd('s11', 'hires', 1.8) - .1
     i, st, sd = sub(lt, [0, t1]); k = st / sd
     if i == 0:
-        c = cam(k, ((0, 3.4, 5.6), (.2, 2.6, -1.6), 46), ((0, 3.2, 4.8), (.2, 2.6, -1.6), 44), pb=1.0); S = STUDIO(c, lt)
+        c = cam(k, ((-.1, 3.4, 6.0), (.05, 2.6, -1.6), 48), ((-.1, 3.2, 5.2), (.05, 2.6, -1.6), 46), pb=1.0); S = STUDIO(c, lt)
         tip = (.75, 1.75 + .1 * math.sin(lt * 4), -1.5)
         P = I.reach('painter', PT, .6, pz(handR='grab', armL=(.5, .3, .8), head=(.2, -.5, 0)), 'r', (tip[0] - .25, tip[1] - .1, tip[2] + .1))
         h = guy(S, 'painter', PT, .6, P=P, expr='happy')
@@ -292,11 +351,11 @@ def s09(u, lt, Tn):
     img = hmd(S, dof=(2.6, .05))
     return holo(img, S, (PT[0], 4.1, PT[2]), pan_big('', 'SUNDBLOM', None, YEL, YEL, '', None, 100), (400, 120), k=st / .1, col=YEL, top=10)
 
-# ================================================================== s10 His Santa is big, jolly, chubby... red and white. Just like the bottle.
+# ================================================================== s12 His Santa is big, jolly, chubby... red and white. Just like the bottle.
 SR = (-.6, 0, -.3)
-@shot('s10')
-def s10(u, lt, Tn):
-    t1 = Wd('s10', 'red', 1.6) - .1; t2 = Wd('s10', 'just', 2.8) - .1
+@shot('s12')
+def s12(u, lt, Tn):
+    t1 = Wd('s12', 'red', 1.6) - .1; t2 = Wd('s12', 'just', 2.8) - .1
     i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
     if i == 0:   # waouh: camera flies around the easel onto the painted Santa
         c = cam(k, ((2.6, 2.6, .6), (.9, 1.8, -1.5), 46), ((1.1, 2.0, -.3), (.9, 1.8, -1.5), 40), pb=1.0); S = STUDIO(c, lt)
@@ -310,22 +369,22 @@ def s10(u, lt, Tn):
     img = hmd(S, dof=(2.6, .05))
     return holo(img, S, (SR[0], 4.2, SR[2]), pan_big('', 'RED + WHITE' if i == 1 else 'LIKE THE BOTTLE', None, RED, WHT, '', None, 90), (440, 120), k=st / .1, col=RED, top=10)
 
-# ================================================================== s11 Coca-Cola puts him everywhere, every Christmas, for thirty-three years.
-@shot('s11')
-def s11(u, lt, Tn):
-    t1 = Wd('s11', 'for', 2.4) - .1
+# ================================================================== s13 Coca-Cola puts him everywhere, every Christmas, for thirty-three years.
+@shot('s13')
+def s13(u, lt, Tn):
+    t1 = Wd('s13', 'for', 2.4) - .1
     i, st, sd = sub(lt, [0, t1]); k = st / sd
-    c = cam(k, ((.3, 3.6, 6.2), (.1, 3.6, -2.0), 52), ((.2, 3.4, 5.2), (.1, 3.6, -2.0), 50), pb=1.0); S = STG(c, lt, 'bill', False)
+    c = cam(k, ((.3, 3.8, 8.0), (.1, 3.8, -2.0), 60), ((.2, 3.6, 7.0), (.1, 3.8, -2.0), 58), pb=1.0); S = STG(c, lt, 'bill', False)
     guy(S, 'sred', (0, 0, -.6), 0.0, P=ST(pz(armR=(2.6, .6, .5), handR='open', armL=(2.6, .6, .5), handL='open', head=(-.1, 0, 0)), st), expr='laugh')
     I.confetti(S, (0, 0, -.6), lt, .1)
     img = stgd(S)
     if i == 1: return holo(img, S, (0, 4.6, -.6), pan_big('', '33 YEARS', None, YEL, YEL, '', None, 110), (360, 130), k=st / .1, col=YEL, top=10)
     return img
 
-# ================================================================== s12 Billboards, magazines, shop windows. The whole world sees the same Santa.
-@shot('s12')
-def s12(u, lt, Tn):
-    t1 = Wd('s12', 'magazines', .9) - .1; t2 = Wd('s12', 'the', 2.6) - .1
+# ================================================================== s14 Billboards, magazines, shop windows. The whole world sees the same Santa.
+@shot('s14')
+def s14(u, lt, Tn):
+    t1 = Wd('s14', 'whole', .5) - .1; t2 = Wd('s14', 'same', 1.3) - .1
     i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
     if i == 0:
         c = cam(k, ((0, 3.4, 6.4), (0, 4.2, -2.0), 52), ((0, 3.3, 5.8), (0, 4.4, -2.0), 50), pb=1.0); S = STG(c, lt, 'bill', False)
@@ -333,20 +392,20 @@ def s12(u, lt, Tn):
         return stgd(S)
     if i == 1:
         c = ccu((0, 0, -.4), k, .3, y=2.45, ty=-.05, d0=2.5, d1=2.2); S = LIV(c, lt)
-        P = I.reach('kidnow2', (0, 0, -.4), 0.0, pz(handR='grab', handL='open', armL=(1.0, .4, 1.4), head=(.1, .2, 0)), 'r', (.3, 1.95, .1))
+        P = I.reach('kidnow2', (0, 0, -.4), 0.0, pz(handR='grab', handL='open', armL=(1.0, .4, 1.4), head=(.1, .2, 0)), 'r', (.45, 1.5, .1))
         h = guy(S, 'kidnow2', (0, 0, -.4), 0.0, P=ST(P, st), expr='laugh')
-        mag(S, h, 'cover2', 'r', 1.0)
+        mag(S, h, 'cover2', 'r', .85)
         return hmd(S, dof=(2.3, .05))
-    c = two(k, 7.2, 0, 2.8, 44, -.5, 0); S = LIV(c, lt)
-    for nm, pp, yy, P in I.group_jump(['kidnow', 'sred', 'kidnow2'], (0, 0, -.5), st, .15, gap=1.6):
+    c = two(k, 9.0, 0, 2.6, 46, -.5, 0); S = LIV(c, lt)
+    for nm, pp, yy, P in I.group_jump(['kidnow', 'sred', 'kidnow2'], (0, 0, -.5), st, .15, gap=1.3):
         guy(S, nm, pp, yy, P=P, expr='laugh')
     img = hmd(S)
-    return holo(img, S, (0, 4.6, -.5), pan_big('', 'SAME SANTA', None, RED, RED, '', None, 100), (420, 130), k=st / .1, col=RED, top=10)
+    return holo(img, S, (0, 5.6, -.5), pan_big('', 'SAME SANTA', None, RED, RED, '', None, 100), (420, 130), k=st / .1, col=RED, top=10)
 
-# ================================================================== s13 So no, Coca-Cola didn't invent the red Santa. It just made sure nobody ever forgot him.
-@shot('s13')
-def s13(u, lt, Tn):
-    t1 = Wd('s13', 'it', 2.4) - .1
+# ================================================================== s15 So no, Coca-Cola didn't invent the red Santa. It just made sure nobody ever forgot him.
+@shot('s15')
+def s15(u, lt, Tn):
+    t1 = Wd('s15', 'it', 2.4) - .1
     i, st, sd = sub(lt, [0, t1]); k = st / sd
     SP = (-.2, 0, -.4)
     if i == 0:
@@ -360,9 +419,9 @@ def s13(u, lt, Tn):
     img = hmd(S)
     return holo(img, S, (0, 4.6, -.5), pan_big('', 'NEVER FORGOT', None, YEL, YEL, '', None, 96), (420, 130), k=st / .1, col=YEL, top=10)
 
-# ================================================================== s14 And to think, once upon a time... -> LOOP to frame 0
-@shot('s14')
-def s14(u, lt, Tn):
+# ================================================================== s16 And to think, once upon a time... -> LOOP to frame 0
+@shot('s16')
+def s16(u, lt, Tn):
     kk = cl(lt / Tn)
     c = cam(kk, ((.1, 2.82, 4.3), (-.05, 2.53, -2.4), 45), ((-.05, 2.75, 3.85), (-.1, 2.55, -2.4), 44), pb=1.0)
     return hook_shot(lt - Tn, 0.0, hook=(Tn - lt < .55), c=c, tl=0.0)
