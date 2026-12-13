@@ -99,3 +99,10 @@
 - Holo panels with top=10 always land in the 15–28 % band: keep faces below ~30 % of frame height in panel shots.
 - Overhead close shots of white shirts on yellow benches blow out: expo .78 there. Captions .72 still hit faces on low medium shots (s14): keep faces above y .55 when captions run.
 - Run OURS pre-render right after the first peeks (it took 10 min) and start the NATIVE render by ~16:00: 7 segments (60 s) finished 18:13 on 2 CPUs.
+
+## ep22 Jeans (13/12) lessons
+- I.confetti pieces cast dark shadow blotches on faces in close two-shots: spawn the burst behind the people (z -1.6) or skip it on close shots.
+- pan_big word size 110 in a 130-px holo cuts the letters' bottoms: use bsz <= 86 with height 140.
+- person.py round glasses stick out of the face in 3/4/profile views (OURS fix: rims at front_z + .008, cx .078, radius .05) — apply before the next ep with glasses.
+- Render timing: 55 s NATIVE = 6 segments, ~38-40 min each on 2 CPUs; render started 15:50 -> ALLDONE 18:26. A last segment full of close-ups can take 55 min: the tail worker decides the end time.
+- Facts: popular numbers ('$68 patent fee', '200 pairs') were not in any source read -> left out of the script.
