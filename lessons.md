@@ -106,3 +106,10 @@
 - person.py round glasses stick out of the face in 3/4/profile views (OURS fix: rims at front_z + .008, cx .078, radius .05) — apply before the next ep with glasses.
 - Render timing: 55 s NATIVE = 6 segments, ~38-40 min each on 2 CPUs; render started 15:50 -> ALLDONE 18:26. A last segment full of close-ups can take 55 min: the tail worker decides the end time.
 - Facts: popular numbers ('$68 patent fee', '200 pairs') were not in any source read -> left out of the script.
+
+## ep23 Champagne (14/12) lessons
+- A 191-word script read by fBD19 at [excited] = 78 s raw; prep_voice with gap threshold .22 / keep .1 s + tempo 1.21 -> 59.6 s. Keep scripts <= 185 words.
+- Wd(shot, 'a'/'the', d, nth): count the nth carefully — OURS caught 2 cuts landing on the wrong 'a'/'the'.
+- Cross-body reach (right hand to a target on the left of the body) fails silently: use the near-side hand (toasts, clinks).
+- Bubbles inside an opaque bottle are invisible: put them just in front of the glass surface (z + r + .02).
+- Render 15:56 -> 17:55 for 60 s NATIVE on 2 CPUs (~38 min/segment); peeks + OURS R1 done in ~25 min by reusing the jeans template structure.
