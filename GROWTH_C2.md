@@ -31,7 +31,7 @@ R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once).
 3. [x] (ep19, CLAIMED 10/12 15:36 scheduled run, 19:00 TikTok+YouTube) Instant noodles — "This man lost everything… so he went into his backyard shed and fed the planet." (Momofuku Ando, 1958; confirm ages/dates)
 4. [x] (ep20, CLAIMED 11/12 15:37 scheduled run, 19:00 TikTok+YouTube) Barbie — "Barbie is a copy… of a German doll that was sold to adults." (Bild Lilli)
 5. Disney — "Walt Disney's first star was stolen from him… so he made a mouse." (Oswald; the train story is a legend: say so)
-6. [jeans CLAIMED ep22 13/12 15:38 scheduled run, 19:00 TikTok+YouTube: "The Real Inventor of Jeans Isn't Levi 👖" (Jacob Davis, horse-blanket rivets, $68 patent fee)] Kinder Surprise ban / Haribo (one sack of sugar) / Champagne ("a wine that kept exploding") / Beanie Babies millionaires / Jeans (rivets) — only with an R2 hook written first.
+6. [champagne CLAIMED ep23 14/12 15:36 scheduled run, 19:00] [jeans CLAIMED ep22 13/12 15:38 scheduled run, 19:00 TikTok+YouTube: "The Real Inventor of Jeans Isn't Levi 👖" (Jacob Davis, horse-blanket rivets, $68 patent fee)] Kinder Surprise ban / Haribo (one sack of sugar) / Champagne ("a wine that kept exploding") / Beanie Babies millionaires / Jeans (rivets) — only with an R2 hook written first.
 
 ## Technical (v5 template changes, made 05/12 in eps/c2_ep13_fanta and the template)
 - `NOTITLE=1 python3 c2_audio.py "-" 1.18` → narration only (no announcer, timing not shifted, title=0, title_words.json = []). The shot list then starts at s01 = 0.
