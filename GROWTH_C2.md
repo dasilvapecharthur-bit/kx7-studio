@@ -21,6 +21,22 @@ R9 TIKTOK CAPTION: one searchable sentence with the hook keyword + 1 emoji + 3�
 R10 YOUTUBE (Arthur 06/12, standing): it is a Short, so the TITLE carries everything = R2 hook title + 1 emoji + 3 hashtags + #shorts, e.g. "Fanta Was Made From Cheese Leftovers 🧀 #fanta #cocacola #history #shorts" (Arthur's own Fanta upload) / "This Tweet Sold Minecraft for $2.5 Billion 🐦 #minecraft #microsoft #gaming #shorts". Max 100 chars. Description = one keyword sentence + emoji + hashtags incl. #shorts. Never a bare title without hashtags.
 R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once). Judge at +1 h and +48 h (target viewed-vs-swiped ≥ 70 %, avg viewed ≥ 70 %). If a hook pattern wins, reuse it 3 times in a row.
 
+## TOPIC QUEUE v6 (Arthur 14/12, live: "change complètement les sujets… utilise des sujets connus, pas des trucs inutiles") — REPLACES queue v5
+RULE T1: only subjects EVERYONE knows (world-famous brand, app, game, console, celebrity company). The name alone must make a 12-year-old stop scrolling. NO niche/old-history topics (champagne, Play-Doh, wallpaper, chips, sushi, ketchup, Kellogg, Haribo… = banned). Hook = that famous name + a shocking money/betrayal/absurd fact. Never draw real logos/mascots/products' trademark designs (generic objects, names only in text). Pokémon and Post-it stay banned. Re-check facts each time.
+1. Adidas vs Puma — "Two brothers hated each other so much… they made Adidas AND Puma." (Dassler brothers, Herzogenaurach)
+2. Nike — "Nike's logo cost $35." (Carolyn Davidson 1971, Phil Knight sold shoes from his car)
+3. Nintendo — "Nintendo started by selling playing cards." (1889, Kyoto)
+4. Samsung — "Samsung started by selling dried fish." (1938 Daegu trading store)
+5. KFC — "The Colonel was rejected over 1,000 times." (Harland Sanders, started franchising at 62; check the 1,009 figure, say it as legend if unsourced)
+6. iPhone / Apple — "Apple fired Steve Jobs… then begged him to come back." (1985 ousted, 1997 return, iPhone 2007)
+7. Instagram — "13 employees sold an app for $1 billion." (Facebook 2012)
+8. WhatsApp — "Facebook rejected him… then paid him $19 billion." (Brian Acton rejected by Facebook 2009, deal 2014)
+9. Monopoly — "Monopoly was stolen from a woman." (Lizzie Magie, The Landlord's Game 1904)
+10. Doritos — "Doritos were invented from Disneyland's trash." (Casa de Fritos, Disneyland, tortilla scraps)
+11. Amazon — "Amazon started in a garage… and almost went bankrupt."
+12. GTA / Rockstar, Fortnite, Roblox, Tesla, Spotify, YouTube's $1.65B sale, Burger King vs McDonald's — only with an R2 hook written first.
+(Queue v5 below is OBSOLETE.)
+
 ## TOPIC QUEUE v5 (in this order; hook line; re-check facts each time)
 1. Fanta — "This soda was made from cheese leftovers… and you've probably drunk it." (WWII Germany, Max Keith, whey + apple pomace, Joe Knipp "Fanta!", 1943 3M cases, used to sweeten soups, Naples orange 1955). Say "WWII Germany", never swastikas/Hitler imagery; Coca-Cola: "no association with the Nazi Party".
 1a. [x] (ep15, made LIVE 06/12, posted 06/12 20:00 — Arthur 06/12 17:45: "plus grand public" than Lamborghini, chose PlayStation for 07/12 19:00) PlayStation — "Nintendo Humiliated Sony… So Sony Made the PlayStation 🎮" / "Nintendo betrayed them on live stage… so they built their own console." (Sony was building a CD add-on for the Super Nintendo with Ken Kutaragi; CES June 1991: Sony announces the "Play Station"; the NEXT DAY Nintendo announces it is partnering with Philips instead; Sony goes alone; PlayStation launches Dec 1994 in Japan; PS1 sells 100M+ units — re-check facts). Never draw Mario/Nintendo or PlayStation logos/real console designs: generic grey console + generic controller, generic 'rival company' signage; names only in captions/panels.
