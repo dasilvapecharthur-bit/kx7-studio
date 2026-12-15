@@ -177,10 +177,10 @@ def outd(S, dof=None):
 A0 = (-.48, 0, .45); R0 = (.48, 0, .45)
 def AHOLD(lt):
     P = pz(handR='grab', armL=(.9, .3, 1.5), handL='fist', head=(-.08, -.1, 0), lean=(.06, 0.))
-    return I.reach('adi', A0, .7, P, 'r', (A0[0] + .18, 2.45 + .02 * math.sin(lt * 3), A0[2] + .62))
+    return I.reach('adi', A0, .7, P, 'r', (A0[0] + .18, 2.47, A0[2] + .62))
 def RHOLD(lt):
     P = pz(handR='grab', armL=(.9, .3, 1.5), handL='fist', head=(-.08, .1, 0), lean=(.06, 0.))
-    return I.reach('rudi', R0, -.7, P, 'r', (R0[0] - .2, 2.36 + .02 * math.sin(lt * 3 + 1), R0[2] + .62))
+    return I.reach('rudi', R0, -.7, P, 'r', (R0[0] - .2, 2.377, R0[2] + .62))
 def hook_shot(lt, k, hook=True, c=None, tl=None):
     c = c or cam(k, ((.05, 2.85, 4.3), (0, 2.55, -2.4), 48), ((.0, 2.8, 3.9), (0, 2.57, -2.4), 47), pb=1.0)
     S = SHP(c, lt, 'split', expo=1.15)

@@ -113,3 +113,10 @@
 - Cross-body reach (right hand to a target on the left of the body) fails silently: use the near-side hand (toasts, clinks).
 - Bubbles inside an opaque bottle are invisible: put them just in front of the glass surface (z + r + .02).
 - Render 15:56 -> 17:55 for 60 s NATIVE on 2 CPUs (~38 min/segment); peeks + OURS R1 done in ~25 min by reusing the jeans template structure.
+
+## ep24 Adidas vs Puma (15/12) lessons
+- MEMORY: 3 NATIVE grender workers at once get OOM-killed (each 0.9-1.8 GB + ffmpeg): never run more than 2 render processes (no extra peeks/OURS sheets during a 2-worker render either if avoidable).
+- grender imports cshots once: editing body files during a render changes nothing for running workers; delete the affected segments and re-render them with new processes.
+- I.reach with a target that moves every frame (sin wobble) can flip between two IK solutions -> the held prop jumps frame to frame. Use a constant target for held-prop hook poses and check 4-6 consecutive frames (0, .5, 1, 1.5, 2 s).
+- A red prop held against a red shirt disappears: give held props a contrasting colour (white sneaker with a red sole).
+- `finish_c2.sh` can take > 10 min (TikTok + 1440p HQ): run it with nohup, never in a foreground call with a 10-min timeout (the HQ export was killed once).
