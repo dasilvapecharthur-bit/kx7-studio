@@ -4,7 +4,7 @@ NAVY = '#24345a'; MUST = '#e0a030'; GOLD = '#f4c430'
 PM.CAST.update({
  'phil':  dict(skin='#f0c8a4', hair='#6a4a2a', top='#2e3e66', pants='#2a2a34', shoes='#1e1612', glasses=False, hairstyle='slick', beard=None, detail='crew', tie='#c8282a',
                tuck=True, h=1.0, w=1.0, jaw=1.02, seed=2501),
- 'bow':   dict(skin='#e8b898', hair='#c8c8c8', top='#c8282a', pants='#2a2a34', shoes='#f2f0ea', glasses=False, hairstyle='curly', beard=None, detail='crew',
+ 'bow':   dict(skin='#e8b898', hair='#c8c8c8', top='#c8282a', pants='#2a2a34', shoes='#f2f0ea', glasses=False, hairstyle='slick', hat='fedora', beard=None, detail='crew',
                h=1.04, w=1.06, jaw=1.08, seed=2502),
  'caro':  dict(skin='#f4cfae', hair='#8a5a2a', top=MUST, pants='#3a4a7a', shoes='#1e1612', glasses=False, hairstyle='long', beard=None, detail='crew',
                h=.92, w=.92, jaw=.9, seed=2503),
@@ -97,10 +97,11 @@ def _waffle_on_stove(S, p, s=1.0, t=0.0): waffle_iron(S, (p[0], p[1], p[2] + .05
 def _nobottle(*a, **k): pass
 def KIT25(c, lt, open_=1.0, glued=0.0):
     S = V4.scene_int(c, lt); S.look = dict(V4.LOOK_INT, expo=1.0); WI[0] = open_; WI[1] = glued
-    g = F.kitchen43.__globals__; old = (g['soup_pot'], g['fbottle']); g['soup_pot'] = _waffle_on_stove; g['fbottle'] = _nobottle
+    g = F.kitchen43.__globals__; old = (g['soup_pot'], g['fbottle'], g['pendant']); g['soup_pot'] = _waffle_on_stove; g['fbottle'] = _nobottle; g['pendant'] = _nobottle
+    _ww = V4.window_wall; V4.window_wall = lambda *A, **K: _ww(*A, **dict(K, glare=False))
     try: F.kitchen43(S, lt)
-    finally: g['soup_pot'], g['fbottle'] = old
-    _al(S, (0, 5.0, 1.5), '#fff0d8', .7, 8)
+    finally: g['soup_pot'], g['fbottle'], g['pendant'] = old; V4.window_wall = _ww
+    _al(S, (0, 5.0, 1.5), '#fff0d8', .7, 8); _al(S, (0, 5.4, -1.2), '#ffd8a0', .8, 7)
     return S
 def ROAD(c, lt):
     S = V4.scene_out(c, lt); CS.road30(S, lt, car=False)
@@ -180,15 +181,16 @@ def s04(u, lt, Tn):
     B2 = (-.95, 0, -2.2)
     c = cam(k, ((-1.0, 2.85, 2.5), (-1.35, 2.3, -2.3), 54), ((-1.05, 2.8, 2.1), (-1.35, 2.28, -2.3), 52), pb=1.0); S = KIT25(c, lt, 1.0, 0.0)
     if i == 1:
-        P = I.reach('bow', B2, -1.1, pz(handR='grab', handL='open', armL=(.6, .4, .8), head=(.3, .2, 0)), 'r', (-1.76, 1.50, -2.2))
-        guy(S, 'bow', B2, -1.1, P=ST(P, st), expr='excited', talk=True)
+        P = I.reach('bow', B2, -.6, pz(handR='grab', handL='grab', head=(.08, 0, 0)), 'r', (-1.88, 1.47, -2.12))
+        P = I.reach('bow', B2, -.6, P, 'l', (-2.12, 1.47, -2.12))
+        guy(S, 'bow', B2, -.6, P=ST(P, st), expr='excited', talk=True)
         img = done(S, F.kitchen_ground(), (2.2, .05))
-        return holo(img, S, (-2.0, 3.4, -2.4), pan_big('', 'WAFFLE IRON', None, YEL, YEL, '', None, 86), (440, 120), k=st / .1, col=YEL, top=10)
-    P = I.reach('bow', B2, -1.1, pz(handR='grab', handL='open', armL=(.6, .4, .8), head=(.35, .2, 0), torso=(.15, 0)), 'r', (-1.65, 1.95, -2.15))
-    h = guy(S, 'bow', B2, -1.1, P=P, expr='excited')
+        return holo(img, S, (-2.0, 3.4, -2.4), pan_big('', 'WAFFLE IRON', None, YEL, YEL, '', None, 86), (440, 120), k=st / .1, col=YEL, top=10, beam_=False)
+    P = I.reach('bow', B2, -.6, pz(handR='grab', handL='open', armL=(.6, .4, .8), head=(.08, 0, 0), torso=(.15, 0)), 'r', (-1.65, 1.95, -2.15))
+    h = guy(S, 'bow', B2, -.6, P=P, expr='excited')
     jug(S, h, 'r', 1.0, (-1.95, 1.58, -2.35))
     img = done(S, F.kitchen_ground(), (2.2, .05))
-    return holo(img, S, (-2.0, 3.4, -2.4), pan_big('', 'HOT PLASTIC', None, RED, WHT, '', None, 86), (440, 120), k=st / .1, col=RED, top=10)
+    return holo(img, S, (-2.0, 3.4, -2.4), pan_big('', 'HOT PLASTIC', None, RED, WHT, '', None, 86), (440, 120), k=st / .1, col=RED, top=10, beam_=False)
 
 # s05 The waffle iron? Glued shut. Breakfast? Ruined.
 @shot('s05')
@@ -298,8 +300,8 @@ def s10(u, lt, Tn):
     if i == 0:
         c = two(k, 6.2, 0, 2.6, 42, -.4, 0); S = OFC(c, lt, 'chart')
         Pc = I.reach('caro', (.75, 0, -.4), -.7, pz(handR='grab', armL=(.5, .3, .8), head=(-.05, -.2, 0)), 'r', (.18, 1.58, -.05))
-        hc = guy(S, 'caro', (.75, 0, -.4), -.7, P=Pc, expr='happy', talk=True); invoice(S, hc, 'r', 1.0)
-        Pp = I.reach('phil', (-.75, 0, -.4), .7, pz(handL='grab', armR=(.5, .3, .8), head=(-.05, .2, 0)), 'l', (.0, 1.76, -.02))
+        hc = guy(S, 'caro', (.75, 0, -.4), -.7, P=Pc, expr='happy', talk=True); a = np.asarray(hand(hc, 'r', (0, .1, .07))); stbox(S, (a[0], a[1] + .19, a[2] + .03), (.17, .23, .005), '#ffffff', tex25('invoice'), em=.15)
+        Pp = I.reach('phil', (-.75, 0, -.4), .7, pz(handL='grab', handR='open', armR=(.3, .2, .4), head=(-.05, .2, 0)), 'l', (.06, 1.86, .0))
         guy(S, 'phil', (-.75, 0, -.4), .7, P=Pp, expr='think')
         img = ofcd(S)
         return holo(img, S, (0, 4.4, -.4), pan_big('', 'THE BILL', None, YEL, WHT, '', None, 100), (400, 130), k=st / .08, col=YEL, top=10)
@@ -317,9 +319,9 @@ def s11(u, lt, Tn):
     tn = Wd('s11', 'nike', 3.0); tg = Wd('s11', 'greek', 3.6)
     i, st, sd = sub(lt, [0, tn - .1]); k = st / sd
     if i == 0:   # Jeff dozing at the desk, then wakes
-        c = ccu(JF, k, .3, y=2.6, ty=.0); S = OFC(c, lt, 'chart', expo=.9)
+        c = ccu(JF, k, .3, y=2.1, ty=.0); S = OFC(c, lt, 'chart', expo=.9)
         nod = .25 + .1 * math.sin(lt * 2)
-        guy(S, 'jeff', JF, .1, P=pz(armR=(.3, .2, 1.2), armL=(.3, .2, 1.2), head=(nod + .15, 0, .18), shrug=.35, lean=(.18, 0.)), expr='sleep', blink=1.0)
+        guy(S, 'jeff', JF, .1, P=pz(armR=(.3, .2, 1.2), armL=(.3, .2, 1.2), handR='open', handL='open', head=(nod * .6, 0, .25), shrug=.35, lean=(.1, 0.)), expr='sleep', blink=1.0)
         img = ofcd(S, dof=(2.6, .05))
         return holo(img, S, (JF[0], 4.0, JF[2]), pan_big('', 'Z Z Z', None, CYAN, CYAN, '', None, 100), (360, 130), k=st / .1, col=CYAN, top=10)
     c = ccu(JF, .6 + .4 * k, .3, y=2.6, ty=.0); S = OFC(c, lt, 'chart')
@@ -359,7 +361,7 @@ def s13(u, lt, Tn):
         return holo(img, S, (0, 4.4, -.5), pan_big('', 'EVERYWHERE', None, YEL, YEL, '', None, 104), (420, 130), k=st / .08, col=YEL, top=10)
     c = cam(k, ((.3, 2.6, 4.6), (0, 2.6, -1.0), 46), ((.0, 2.7, 3.6), (0, 2.7, -1.0), 44), pb=1.0); S = STAD(c, lt, 1.0)
     up = .15 * math.sin(lt * 5)
-    guy(S, 'ath', O0, 0.0, P=pz(armR=(2.9, .4, .3 + up), armL=(2.9, .4, .3 + up), handR='fist', handL='fist', head=(-.2, 0, 0), shrug=.2), expr='laugh', mouth=.7)
+    guy(S, 'ath', O0, 0.0, P=pz(armR=(2.5, .55, .3 + up), armL=(2.5, .55, .3 + up), handR='fist', handL='fist', head=(-.2, 0, 0), shrug=.2), expr='laugh', mouth=.7)
     S.rs.cvx(V(O0[0], 2.0, O0[2] + .35), _cyl(.1, .025, 14), M(GOLD, .9, .1), Rx(PI / 2))
     S.rs.cap(V(O0[0] - .12, 2.45, O0[2] + .24), V(O0[0], 2.08, O0[2] + .33), .015, M(RD, .3)); S.rs.cap(V(O0[0] + .12, 2.45, O0[2] + .24), V(O0[0], 2.08, O0[2] + .33), .015, M(RD, .3))
     img = stadd(S, dof=(3.6, .05))
@@ -371,13 +373,13 @@ def s14(u, lt, Tn):
     t1 = Wd('s14', 'gold', 2.0) - .1; t2 = Wd('s14', 'five', 4.0) - .1
     i, st, sd = sub(lt, [0, t1, t2]); k = st / sd
     if i == 0:
-        c = two(k, 7.0, 0, 2.6, 44, -.5, 0); S = OFC(c, lt, 'chart')
-        guy(S, 'caro', (.8, 0, -.5), -.5, P=ST(pz(armR=(.5, .3, .8), armL=(.5, .3, .8), head=(-.05, -.2, 0)), st), expr='happy')
-        guy(S, 'phil', (-.8, 0, -.5), .5, P=ST(pz(armR=(.5, .3, .8), armL=(.5, .3, .8), head=(-.05, .2, 0)), st), expr='laugh', talk=True)
+        c = two(k, 7.0, 0, 2.3, 44, -.5, 0); S = OFC(c, lt, 'chart')
+        guy(S, 'caro', (.95, 0, -.5), -.5, P=ST(pz(armR=(.2, .1, .3), armL=(.2, .1, .3), head=(-.05, -.2, 0)), st), expr='happy')
+        guy(S, 'phil', (-.95, 0, -.5), .5, P=ST(pz(armR=(.2, .1, .3), armL=(.2, .1, .3), head=(-.05, .2, 0)), st), expr='laugh', talk=True)
         img = ofcd(S)
         return datehit(img, '12 YEARS LATER', st - .02, .13, YEL, 1.5)
     if i == 1:   # the ring close-up
-        c = two(k, 4.8, 0, 2.4, 42, -.5, 0); S = OFC(c, lt, 'chart')
+        c = two(k, 5.6, -.15, 2.4, 42, -.5, 0); S = OFC(c, lt, 'chart')
         P = I.reach('phil', (-.8, 0, -.5), .5, pz(handR='open', armL=(.5, .3, .8), head=(.1, .3, 0)), 'r', (-.15, 1.95, -.3))
         h = guy(S, 'phil', (-.8, 0, -.5), .5, P=P, expr='happy')
         ring(S, h, 'r')
