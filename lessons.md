@@ -120,3 +120,9 @@
 - I.reach with a target that moves every frame (sin wobble) can flip between two IK solutions -> the held prop jumps frame to frame. Use a constant target for held-prop hook poses and check 4-6 consecutive frames (0, .5, 1, 1.5, 2 s).
 - A red prop held against a red shirt disappears: give held props a contrasting colour (white sneaker with a red sole).
 - `finish_c2.sh` can take > 10 min (TikTok + 1440p HQ): run it with nohup, never in a foreground call with a 10-min timeout (the HQ export was killed once).
+
+## ep26 Nintendo (17/12) lessons
+- stbox needs a cached texture (stimg(key, fn)), never a raw PIL image from SX._sign_img: it crashed the render at the first frame using it.
+- When you change a shot after the render started, every segment that contains part of that shot must be re-rendered (seg_00900 kept the old s12 camera -> 0.4 s camera pop at 39.6 s). Check which segments a shot spans (t*30/300) before deleting.
+- The 15:32 run really starts at 15:32 Paris: voice at 15:35, render launched 15:49 after OURS R1 -> ALLDONE 18:12. Starting the render before OURS (then stopping it) wasted nothing; OURS R1 + fixes took ~12 min.
+- Light-coloured hair/shirts ('#e4e4e4', '#e8e8ea') blow out under light v4: use mid greys (#b4b4ba, #a8b8ca).
