@@ -358,14 +358,14 @@ def s12(u, lt, Tn):
         guy(S, 'hiro', P[0], P[1], P=P[2], expr='think')
         img = facd(S)
         return holo(img, S, (0, 4.5, -.4), pan_big('', 'CARD FACTORY', None, CYAN, WHT, '', None, 84), (440, 120), k=st / .1, col=CYAN, top=10)
-    kk = k if i == 1 else .4 + .6 * k; c = cam(kk, ((.75, 2.35, 3.3), (.7, 1.85, -.9), 50), ((.75, 2.3, 2.8), (.7, 1.85, -.9), 48), pb=1.0); S = FAC(c, lt)
+    kk = k if i == 1 else .4 + .6 * k; c = cam(kk, ((.5, 2.75, 3.9), (.45, 2.3, -.9), 56), ((.5, 2.7, 3.5), (.45, 2.3, -.9), 54), pb=1.0); S = FAC(c, lt)
     h = guy(S, 'yok', YK, 0.0, P=YHOLD(lt), expr='laugh' if i == 1 else 'excited', talk=(i == 2))
     ext = 0.15 if i == 1 else cl(.15 + .85 * (.5 - .5 * math.cos(st * 3.0)))
     tip = ultrahand(S, h, 'r', ext)
     if i == 2: S.rs.ell(V(tip[0], tip[1], tip[2]), V(.06, .06, .06), M('#2a8ae0', .5))
     img = facd(S, dof=(2.4, .05))
-    if i == 1: return holo(img, S, (.6, 3.6, YK[2]), pan_big('', 'A TOY?', None, YEL, YEL, '', None, 110), (360, 130), k=st / .08, col=YEL, top=10)
-    return holo(img, S, (.6, 3.6, YK[2]), pan_big('', 'STRETCH + GRAB', None, YEL, WHT, '', None, 80), (480, 120), k=st / .1, col=YEL, top=10)
+    if i == 1: return holo(img, S, (.45, 3.6, YK[2]), pan_big('', 'A TOY?', None, YEL, YEL, '', None, 110), (360, 130), k=st / .08, col=YEL, top=10)
+    return holo(img, S, (.45, 3.6, YK[2]), pan_big('', 'STRETCH + GRAB', None, YEL, WHT, '', None, 80), (480, 120), k=st / .1, col=YEL, top=10)
 
 # s13 Hiroshi says: "Make it a product. For Christmas."
 @shot('s13')
@@ -377,7 +377,7 @@ def s13(u, lt, Tn):
     guy(S, 'hiro', (-.8, 0, -.4), .6, P=Ph, expr='excited', talk=True)
     P = I.reach('yok', (.8, 0, -.4), -.6, pz(handL='grab', armR=(.5, .3, .8), head=(-.05, -.2, 0)), 'l', (.45, 1.6, -.05))
     h = guy(S, 'yok', (.8, 0, -.4), -.6, P=P, expr='shock' if i == 0 else 'laugh', eyes='wide', mouth=(.15 if i == 0 else .5))
-    ultrahand(S, h, 'l', .35, -1)
+    ultrahand(S, h, 'l', .1, -1)
     img = facd(S)
     w = 'MAKE IT A PRODUCT' if i == 0 else 'FOR CHRISTMAS!'
     return holo(img, S, (0, 4.4, -.4), pan_big('', w, None, YEL, WHT if i == 0 else YEL, '', None, 74 if i == 0 else 90), (480, 130), k=st / .08, col=YEL, top=10)
