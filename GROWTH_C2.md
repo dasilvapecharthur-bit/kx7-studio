@@ -25,7 +25,7 @@ R11 POSTING: keep 1 video/day at 19:00 Paris (do not change two things at once).
 RULE T1: only subjects EVERYONE knows (world-famous brand, app, game, console, celebrity company). The name alone must make a 12-year-old stop scrolling. NO niche/old-history topics (champagne, Play-Doh, wallpaper, chips, sushi, ketchup, Kellogg, Haribo… = banned). Hook = that famous name + a shocking money/betrayal/absurd fact. Never draw real logos/mascots/products' trademark designs (generic objects, names only in text). Pokémon and Post-it stay banned. Re-check facts each time.
 1. [x] (ep24, CLAIMED 15/12 15:34 scheduled run, 19:00 TikTok+YouTube) Adidas vs Puma — "Two brothers hated each other so much… they made Adidas AND Puma." (Dassler brothers, Herzogenaurach)
 2. [x] (ep25, CLAIMED 16/12 15:3x scheduled run, 19:00 TikTok+YouTube) Nike — "Nike's logo cost $35." (Carolyn Davidson 1971, Phil Knight sold shoes from his car)
-3. Nintendo — "Nintendo started by selling playing cards." (1889, Kyoto)
+3. [x] (ep26, CLAIMED 17/12 15:35 scheduled run, 19:00 TikTok+YouTube) Nintendo — "Nintendo started by selling playing cards." (1889, Kyoto)
 4. Samsung — "Samsung started by selling dried fish." (1938 Daegu trading store)
 5. KFC — "The Colonel was rejected over 1,000 times." (Harland Sanders, started franchising at 62; check the 1,009 figure, say it as legend if unsourced)
 6. iPhone / Apple — "Apple fired Steve Jobs… then begged him to come back." (1985 ousted, 1997 return, iPhone 2007)
