@@ -26,7 +26,7 @@ RULE T1: only subjects EVERYONE knows (world-famous brand, app, game, console, c
 1. [x] (ep24, CLAIMED 15/12 15:34 scheduled run, 19:00 TikTok+YouTube) Adidas vs Puma — "Two brothers hated each other so much… they made Adidas AND Puma." (Dassler brothers, Herzogenaurach)
 2. [x] (ep25, CLAIMED 16/12 15:3x scheduled run, 19:00 TikTok+YouTube) Nike — "Nike's logo cost $35." (Carolyn Davidson 1971, Phil Knight sold shoes from his car)
 3. [x] (ep26, CLAIMED 17/12 15:35 scheduled run, 19:00 TikTok+YouTube) Nintendo — "Nintendo started by selling playing cards." (1889, Kyoto)
-4. Samsung — "Samsung started by selling dried fish." (1938 Daegu trading store)
+4. [x] (ep27, CLAIMED 18/12 15:37 scheduled run, 19:00 TikTok+YouTube) Samsung — "Samsung started by selling dried fish." (1938 Daegu trading store)
 5. KFC — "The Colonel was rejected over 1,000 times." (Harland Sanders, started franchising at 62; check the 1,009 figure, say it as legend if unsourced)
 6. iPhone / Apple — "Apple fired Steve Jobs… then begged him to come back." (1985 ousted, 1997 return, iPhone 2007)
 7. Instagram — "13 employees sold an app for $1 billion." (Facebook 2012)
