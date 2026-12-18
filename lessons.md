@@ -126,3 +126,10 @@
 - When you change a shot after the render started, every segment that contains part of that shot must be re-rendered (seg_00900 kept the old s12 camera -> 0.4 s camera pop at 39.6 s). Check which segments a shot spans (t*30/300) before deleting.
 - The 15:32 run really starts at 15:32 Paris: voice at 15:35, render launched 15:49 after OURS R1 -> ALLDONE 18:12. Starting the render before OURS (then stopping it) wasted nothing; OURS R1 + fixes took ~12 min.
 - Light-coloured hair/shirts ('#e4e4e4', '#e8e8ea') blow out under light v4: use mid greys (#b4b4ba, #a8b8ca).
+
+## ep27 Samsung (18/12) lessons
+- Thin props (dried fish) must be flat FACING the camera (ellipsoid thin in z, not x) or they read as a stick; hold them up beside the face for frame 0.
+- store26 shop at expo 1.15-1.25 + key light .9 blows faces white: SHOP expo .92, key .65, hook 1.0. Fire yard shots need expo ~.75 (fire light 1.1).
+- Hand-local axes of `hand(h, side, off)` point along the arm: build long held tools (sledgehammer) from world-space directions between the two hands, and reach both hands to one target at chest height for a wind-up.
+- person() returns h['head'] (centre): a headband sits at head y + .3 (at +.1 it covers the eyes).
+- Container clock is right: voice 15:36, render 15:49 (after OURS R1 restart) -> ALLDONE 17:51 for 57.5 s NATIVE (6 segments, ~40 min each).
