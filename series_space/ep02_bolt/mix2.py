@@ -1,5 +1,6 @@
 import numpy as np, subprocess, json, wave
 from beats import BEATS
+DUCK = 2.0
 SR = 48000; tl = json.load(open('timeline.json')); D = tl[-1]['end'] + .3; N = int(D * SR)
 def load(f, ch=2):
     a = np.frombuffer(subprocess.run(f'ffmpeg -v error -i {f} -ac {ch} -ar {SR} -f f32le -', shell=True, capture_output=True).stdout, np.float32)
@@ -10,7 +11,7 @@ rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-4] ** 2))
 v *= 10 ** (-18 / 20) / rms(v); m *= 10 ** (-MDB / 20) / rms(m)
 # duck music 4 dB under speech
 hop = 480; e = np.sqrt(np.convolve(v[:, 0] ** 2, np.ones(hop) / hop, 'same')); sp = (e > 10 ** (-42 / 20)).astype(np.float32)
-sp = np.convolve(sp, np.ones(SR // 5) / (SR // 5), 'same'); m *= (1 - (1 - 10 ** (-4 / 20)) * np.clip(sp, 0, 1))[:, None]
+sp = np.convolve(sp, np.ones(SR // 5) / (SR // 5), 'same'); m *= (1 - (1 - 10 ** (-DUCK / 20)) * np.clip(sp, 0, 1))[:, None]
 s = np.zeros((N, 2), np.float32); S = {k: load(f'sfx/{k}.mp3') for k in ['whoosh', 'impact', 'riser', 'pistol', 'crowd', 'shutter', 'glitch', 'tick']}
 import random as _r
 def place(k, t, db):

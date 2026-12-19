@@ -350,6 +350,54 @@ def counter_text(fx, k):
 
 # ---------------------------------------------------------------- scene
 STYLES = ['up', 'pop', 'wipe', 'up', 'pop']
+_FLAG = None
+def flag_img(w=900, h=450):
+    global _FLAG
+    if _FLAG is None:
+        im = Image.new('RGB', (w, h), (0, 155, 58)); d = ImageDraw.Draw(im)
+        d.polygon([(0, 0), (w / 2, h / 2), (0, h)], fill=(0, 0, 0)); d.polygon([(w, 0), (w / 2, h / 2), (w, h)], fill=(0, 0, 0))
+        t = h * .13
+        d.polygon([(0, 0), (t, 0), (w, h - t * w / h * .5), (w, h), (w - t, h), (0, t * w / h * .5)], fill=(254, 209, 0))
+        d.polygon([(w, 0), (w, t * w / h * .5), (t, h), (0, h), (0, h - t * w / h * .5), (w - t, 0)], fill=(254, 209, 0))
+        _FLAG = np.asarray(im).astype(np.float32)
+    return _FLAG
+def wave_flag(t, scale):
+    f = flag_img(); h, w = f.shape[:2]; nw, nh = int(w * scale), int(h * scale)
+    f = cv2.resize(f, (nw, nh)); pad = int(40 * scale)
+    xs, ys = np.meshgrid(np.arange(nw, dtype=np.float32), np.arange(nh + 2 * pad, dtype=np.float32))
+    amp = (xs / nw) * 26 * scale
+    dy = amp * np.sin(xs / nw * 2 * math.pi * 1.2 - t * 6)
+    mapy = ys - pad - dy; mapx = xs
+    out = cv2.remap(f, mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+    m = cv2.remap(np.ones((nh, nw), np.float32), mapx, mapy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    shade = 1 + .28 * np.cos(xs / nw * 2 * math.pi * 1.2 - t * 6)   # folds lighting
+    return out * shade[..., None], m
+def put_flag(img, t, cx, cy, scale, alpha):
+    f, m = wave_flag(t, scale); h, w = f.shape[:2]; x0, y0 = int(cx - w / 2), int(cy - h / 2)
+    xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + w), min(H, y0 + h)
+    if xb <= xa or yb <= ya: return img
+    mm = m[ya - y0:yb - y0, xa - x0:xb - x0][..., None] * alpha
+    img[ya:yb, xa:xb] = img[ya:yb, xa:xb] * (1 - mm) + f[ya - y0:yb - y0, xa - x0:xb - x0] * mm
+    return img
+SCORE = None
+def scoreboard(img, t):
+    i0 = [i for i, b in enumerate(BEATS) if b[1] == 'BANG'][0]; i1 = [i for i, b in enumerate(BEATS) if b[1] == '9.58'][0]
+    t0, t1 = TL[i0]['start'], TL[i1]['start'] + .05; tend = TL[i1]['end']
+    if not (t0 <= t < tend): return img
+    v = 9.58 * min(1, (t - t0) / (t1 - t0)); done = t >= t1
+    pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert('RGBA'); ov = Image.new('RGBA', pil.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    bw, bh = 560 * U, 210 * U; x0 = W - bw - 50 * U if FMT == 'yt' else (W - bw) / 2; y0 = 50 * U if FMT == 'yt' else 170 * U
+    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), int(18 * U), fill=(10, 0, 4, 215), outline=(224, 16, 46, 255), width=max(2, int(4 * U)))
+    fl = Image.fromarray(np.clip(flag_img(), 0, 255).astype(np.uint8)).resize((int(84 * U), int(42 * U)))
+    ov.paste(fl, (int(x0 + 24 * U), int(y0 + 22 * U)))
+    d.text((x0 + 122 * U, y0 + 16 * U), 'BOLT  JAM  ·  100 M', font=font(SUBF, 34 * U), fill=(248, 236, 237, 255))
+    f = font(ANTON, 118 * U); txt = f'{v:05.2f}'.lstrip('0') if v >= 1 else f'{v:.2f}'
+    d.text((x0 + 26 * U, y0 + 66 * U), txt + 's', font=f, fill=(224, 16, 46, 255) if not done else (255, 255, 255, 255))
+    if done:
+        d.rounded_rectangle((x0 + bw - 160 * U, y0 + 92 * U, x0 + bw - 26 * U, y0 + 172 * U), int(10 * U), fill=(224, 16, 46, 255))
+        d.text((x0 + bw - 140 * U, y0 + 92 * U), 'WR', font=font(ANTON, 70 * U), fill=(255, 255, 255, 255))
+    return np.asarray(Image.alpha_composite(pil, ov).convert('RGB')).astype(np.float32)
+
 def scene(bi, lt, T):
     frag, word, sub, kind, media, els, fx = BEATS[bi]
     t_abs = TL[bi]['start'] + lt
@@ -372,6 +420,8 @@ def scene(bi, lt, T):
     if kind == 'video': bg = bg * (1 - .35 * np.clip((np.arange(H)[:, None, None] / H - .35) * 2, 0, 1)) * .92
     # overlays under text
     if 'speedlines' in els: bg = speedlines(bg, t_abs, 1.0 if kind != 'video' else .8, bi)
+    if 'flag_big' in els: bg = put_flag(bg, t_abs, W / 2, H * (.36 if FMT == 'yt' else .30), 1.15 * U * (1.25 if FMT == 'yt' else 1.0), min(1, lt / .2) * .92)
+    if 'flag_small' in els: bg = put_flag(bg, t_abs, W * (.85 if FMT == 'yt' else .5), H * (.17 if FMT == 'yt' else .14), .42 * U, min(1, lt / .2))
     if 'embers' in els or kind in ('space', 'black'): bg = embers(bg, t_abs, bi, 60 if 'embers' not in els else 110)
     if 'flashes' in els: bg = flashes(bg, t_abs, bi)
     # text
@@ -386,7 +436,7 @@ def scene(bi, lt, T):
     style = 'slam' if 'slam' in fx else STYLES[bi % len(STYLES)]
     if any(f_.startswith('count:') for f_ in fx): style = 'slam' if lt < 4 / FPS else 'none'
     tcx = W / 2 + (-sgn) * 10 * U * (k - .5); tcy = CY + 6 * U * math.sin(k * 2)
-    if media in ('pose', 'finishsil', 'sprint'): tcy = H * (.80 if FMT == 'yt' else .74) + 6 * U * math.sin(k * 2)
+    if media in ('pose', 'finishsil', 'sprint'): tcy = H * ((.70 if 'huge' in fx else .80) if FMT == 'yt' else (.70 if 'huge' in fx else .74)) + 6 * U * math.sin(k * 2)
     size = int(CAP * 1.45) if 'huge' in fx else None
     if llt < 0:
         lay = np.zeros((H, W, 4), np.float32); box = (W / 2, tcy, W / 2, tcy)
@@ -493,6 +543,7 @@ def frame(t):
         img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
     if 'impact' in fx and fi < 3:
         img[..., 0] = np.roll(img[..., 0], int(8 * U), axis=1); img[..., 2] = np.roll(img[..., 2], int(-8 * U), axis=1)
+    img = scoreboard(img, t)
     img = finish(img, t, bi, kind)
     return np.clip(img, 0, 255).astype(np.uint8)
 
