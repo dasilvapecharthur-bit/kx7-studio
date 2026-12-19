@@ -74,7 +74,15 @@ def clip_frames(key):
         os.system(f"ffmpeg -v error -y -i {os.path.join(HERE, 'clips', key + '.mp4')} -vf {vf} -q:v 3 {d}/%04d.jpg")
     return sorted(glob.glob(d + '/*.jpg'))
 _clips = {}
+_stills = {}
 def clip_gray(key, t, speed=.6):
+    p = os.path.join(HERE, 'img', key + '.png')
+    if os.path.exists(p):
+        if key not in _stills:
+            g = cv2.imread(p, cv2.IMREAD_GRAYSCALE); s = max(CW / g.shape[1], CH / g.shape[0])
+            g = cv2.resize(g, (int(g.shape[1] * s) + 1, int(g.shape[0] * s) + 1), interpolation=cv2.INTER_AREA)
+            y0 = (g.shape[0] - CH) // 2; x0 = (g.shape[1] - CW) // 2; _stills[key] = g[y0:y0 + CH, x0:x0 + CW]
+        return _stills[key]
     if key not in _clips: _clips[key] = clip_frames(key)
     fr = _clips[key]; n = len(fr)
     i = int(t * 25 * speed) % (2 * n - 2) if n > 1 else 0
@@ -347,7 +355,7 @@ def scene(bi, lt, T):
     t_abs = TL[bi]['start'] + lt
     if kind == 'video':
         g = clip_gray(media, lt + bi * 3.1, .55)
-        if bi % 2: g = cv2.flip(g, 1)
+        if bi % 2 and not os.path.exists(os.path.join(HERE, 'img', media + '.png')): g = cv2.flip(g, 1)
         img = duo(g, 1.15, 1.4) if media == 'spikes' else duo(g)
         img *= (1 - .45 * np.clip(np.linspace(-.2, 1, CH)[:, None, None], 0, 1) * 0)   # keep
     else:
@@ -378,6 +386,7 @@ def scene(bi, lt, T):
     style = 'slam' if 'slam' in fx else STYLES[bi % len(STYLES)]
     if any(f_.startswith('count:') for f_ in fx): style = 'slam' if lt < 4 / FPS else 'none'
     tcx = W / 2 + (-sgn) * 10 * U * (k - .5); tcy = CY + 6 * U * math.sin(k * 2)
+    if media in ('pose', 'finishsil', 'sprint'): tcy = H * (.80 if FMT == 'yt' else .74) + 6 * U * math.sin(k * 2)
     size = int(CAP * 1.45) if 'huge' in fx else None
     if llt < 0:
         lay = np.zeros((H, W, 4), np.float32); box = (W / 2, tcy, W / 2, tcy)

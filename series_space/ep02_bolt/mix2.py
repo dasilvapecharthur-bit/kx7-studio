@@ -5,9 +5,9 @@ def load(f, ch=2):
     a = np.frombuffer(subprocess.run(f'ffmpeg -v error -i {f} -ac {ch} -ar {SR} -f f32le -', shell=True, capture_output=True).stdout, np.float32)
     return a.reshape(-1, ch)
 def fit(a): return np.pad(a, ((0, max(0, N - len(a))), (0, 0)))[:N]
-v = fit(load('voice.wav')); m = fit(load('music_edit.wav'))
+v = fit(load('voice.wav')); import sys as _s; m = fit(load(_s.argv[1] if len(_s.argv) > 1 else 'music_edit.wav')); MDB = float(_s.argv[2]) if len(_s.argv) > 2 else 24.5
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-4] ** 2))
-v *= 10 ** (-18 / 20) / rms(v); m *= 10 ** (-24.5 / 20) / rms(m)
+v *= 10 ** (-18 / 20) / rms(v); m *= 10 ** (-MDB / 20) / rms(m)
 # duck music 4 dB under speech
 hop = 480; e = np.sqrt(np.convolve(v[:, 0] ** 2, np.ones(hop) / hop, 'same')); sp = (e > 10 ** (-42 / 20)).astype(np.float32)
 sp = np.convolve(sp, np.ones(SR // 5) / (SR // 5), 'same'); m *= (1 - (1 - 10 ** (-4 / 20)) * np.clip(sp, 0, 1))[:, None]
