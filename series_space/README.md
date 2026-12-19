@@ -18,3 +18,8 @@ The reference video itself is NOT in the repo (third-party content). Its analysi
 - Canva: images generated + exported (see step 5).
 - Runway: NOT connected in this session (no tools).
 - ElevenLabs: voice, music, transcription, images.
+
+## YouTube 16:9 (Arthur 19/12)
+- `render_yt.py` = same renderer at 1920x1080 (layout like the original reference: word centred ~y 470, image left / word right for img_top, planet right for planet_low). Frames to frames_yt/. `peek_yt.py` for checks.
+- Loudness (Arthur: "le son est pas assez fort"): music 23.5 dB under full scale (`python3 mix.py <dur> <music> 23.5`, ducking .22), master ≈ −11 LUFS, peak −0.6 dBFS (volume + alimiter level=0; loudnorm single pass undershoots).
+- Arthur's synth track (@drenchrome TikTok) looped 3.70→24.80 s with 60 ms crossfades (music_loop.wav). Not licensed: Content ID / mute risk; safe version uses the generated music.
