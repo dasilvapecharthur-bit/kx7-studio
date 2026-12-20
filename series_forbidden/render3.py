@@ -535,7 +535,9 @@ def scene(bi, lt, T):
         k2 = eout((llt - .12) / .25)
         if k2 > 0:
             pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(pil)
-            su = sub.upper(); fs = font(SUBF, 40 * U if FMT == 'yt' else 44 * U); sw_ = fs.getlength(su)
+            su = sub.upper(); fsz = 40 * U if FMT == 'yt' else 44 * U; fs = font(SUBF, fsz)
+            while fs.getlength(su) > W * .86 and fsz > 20: fsz -= 2; fs = font(SUBF, fsz)
+            sw_ = fs.getlength(su)
             yy = box[3] + 34 * U + (1 - k2) * 18 * U; pad = 14 * U
             ov = Image.new('RGBA', pil.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
             od.rounded_rectangle((W / 2 - sw_ / 2 - pad * 1.6, yy - pad * .6, W / 2 + sw_ / 2 + pad * 1.6, yy + fs.size * 1.15 + pad * .6), int(12 * U), fill=(8, 0, 3, int(195 * k2)))
