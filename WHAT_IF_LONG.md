@@ -16,7 +16,7 @@ En cas de conflit : ce qu'Arthur dit dans la conversation > cette fiche > le res
 - **[ARTHUR]** Vidéos longues, **10 à 12 minutes**, en **anglais**, concept **« What if… »** avec des scénarios **extrêmes**.
 - **[ARTHUR]** Publiées sur **YouTube**, sur un **autre compte** que les chaînes actuelles.
 - **[ARTHUR]** Il a des idées de sujets et de références à montrer : les lui demander avant de choisir.
-- **[ARTHUR]** Il trouve les vidéos faites avec Opus 5.6 nettement meilleures que celles d'avant. Le niveau visuel de départ, c'est donc la série la plus récente (`series_blocks/`), pas les anciens épisodes.
+- **[ARTHUR]** Il trouve les vidéos faites avec Opus 5.6 nettement meilleures que celles d'avant. **La référence, c'est le projet Town** (« In This Town », nouvelle version : `series_blocks/`, Mary et The Mummy), pas les vidéos « top 5 » / Forbidden, ni Space Stories, ni Origin Story.
 - **[ARTHUR]** Objectif général : gagner de l'argent avec ses vidéos, avec du contenu original et monétisable.
 
 ### Pas encore décidé (à demander, en une seule fois)
@@ -175,9 +175,10 @@ En cas de conflit : ce qu'Arthur dit dans la conversation > cette fiche > le res
 
 ### Musique
 - **[ARTHUR]** Forte, presque au niveau de la voix. Réglage validé : musique ~3 dB sous la voix ou au même niveau, baisse de 2 dB quand la voix parle.
-- **[ARTHUR]** Il aime la boucle synthé qu'il a envoyée (TikTok @drenchrome) et la musique de base de « In This Town » (`assets/bg_music.mp3`).
-- **Attention** : la boucle @drenchrome **n'est pas sous licence**. Sur une vidéo YouTube longue, elle peut entraîner une réclamation Content ID et faire perdre les revenus. L'origine des droits de `bg_music.mp3` n'est pas notée dans le dépôt : à vérifier avec lui.
-- **[PROPOSITION]** Musique originale par acte, dans l'esprit de ces deux morceaux. Une boucle unique pendant 11 minutes serait lassante.
+- **[ARTHUR]** Musique de référence : celle de la série Town (`assets/bg_music.mp3`).
+- **[ARTHUR]** La boucle synthé (@drenchrome) vient d'un autre projet (les vidéos « top 5 »). **Ne pas l'utiliser ici.**
+- L'origine des droits de `bg_music.mp3` n'est pas notée dans le dépôt : à vérifier avec lui avant une vidéo longue monétisée.
+- **[PROPOSITION]** Musique originale par acte, dans l'esprit de la musique de Town. Une boucle unique pendant 11 minutes serait lassante.
 - Bruitages sur les événements visibles. Niveau final −14 à −12 LUFS, sans saturation.
 
 ---
