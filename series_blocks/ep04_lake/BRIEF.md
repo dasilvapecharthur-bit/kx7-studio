@@ -45,3 +45,10 @@ Partir de `ep02_mary/` (eau, brume, monstre organique) et `ep03_mummy/` (décors
 
 ## Description
 > In this town, nobody ever drowned in the lake… that's what they tell you 🌫️ Do you remember his name? #inthistown #scarystories #lakemonster #horror #animation
+
+## Etat au 22/12, 17h50
+Decors, creature, 44 plans, sous-titres et son sont faits dans ce dossier. NE PAS REFAIRE. Il manque la voix.
+Quand `relais/town/2026-12-23-lake/voix.mp3` + `mots.json` existent : etat.json = EN_PRODUCTION, `npm i`,
+`python3 tight.py`, `./pk.sh "t1,t2"` pour relire les plans, `node drive.js r 0 N/2` et `r N/2 N` (2 processus max),
+`python3 audio.py`, `post.py`, montage final, envoi a Arthur. Il poste lui-meme.
+Si etat.json est deja EN_PRODUCTION ou LIVREE : une autre conversation s'en occupe, s'arreter.
