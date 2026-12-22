@@ -1,1 +1,1 @@
-{"etat": "VOIX_PRETE", "par": "youtube", "quand": "2026-12-22T18:28+01:00", "note": "Voix générée par Arthur sur le site ElevenLabs (Max, eleven_v4). mots.json arrive ; s'il manque, caler avec votre propre transcription."}
+{"etat": "VOIX_PRETE", "par": "youtube", "quand": "2026-12-22T18:28+01:00", "note": "Voix générée par Arthur sur le site ElevenLabs (Max, eleven_v4), 97,2 s. mots.json : 281 mots, calés localement sur texte.txt. Aucune phrase manquante. Ne pas générer d'autre voix."}
