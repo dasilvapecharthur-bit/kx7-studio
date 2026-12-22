@@ -1,0 +1,8 @@
+node_modules/
+node_modules
+package-lock.json
+elev.f16
+fr*/
+pk/
+*.mp4
+*.wav

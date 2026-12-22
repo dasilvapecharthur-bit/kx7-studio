@@ -9,6 +9,14 @@ Trois niveaux de fiabilité dans cette fiche :
 
 En cas de conflit : ce qu'Arthur dit dans la conversation > cette fiche > le reste du dépôt.
 
+> **Mise à jour du 22/12 au soir. Le point d'entrée est maintenant [[whatif/GO]].** Le dossier `whatif/` gagne sur cette page partout où ils se contredisent :
+> - **Style** : la référence d'Arthur est la chaîne Anatomy of a Disaster (grandes cartes et Terre en 3D), avec le moteur `whatif/kit/`. Les personnages en blocs restent à Town.
+> - **Chaîne** : YouTube VeryBounce, qu'il va renommer. Il l'autorise explicitement.
+> - **Autonomie** : sujet, production, heure et publication sans demander son accord.
+> - **Musique** : originale par acte. Ni la boucle synthé, ni la musique de Town.
+>
+> Cette page reste utile pour ses goûts et les pièges déjà rencontrés.
+
 ---
 
 ## 1. Le projet
@@ -16,7 +24,7 @@ En cas de conflit : ce qu'Arthur dit dans la conversation > cette fiche > le res
 - **[ARTHUR]** Vidéos longues, **10 à 12 minutes**, en **anglais**, concept **« What if… »** avec des scénarios **extrêmes**.
 - **[ARTHUR]** Publiées sur **YouTube**, sur un **autre compte** que les chaînes actuelles.
 - **[ARTHUR]** Il a des idées de sujets et de références à montrer : les lui demander avant de choisir.
-- **[ARTHUR]** Il trouve les vidéos faites avec Opus 5.6 nettement meilleures que celles d'avant. **La référence, c'est le projet Town** (« In This Town », nouvelle version : `series_blocks/`, Mary et The Mummy), pas les vidéos « top 5 » / Forbidden, ni Space Stories, ni Origin Story.
+- **[ARTHUR]** Il trouve les vidéos faites avec Opus 5.6 nettement meilleures que celles d'avant. **Le niveau de qualité à atteindre, c'est le projet Town** (« In This Town », nouvelle version : `series_blocks/`, Mary et The Mummy), pas les vidéos « top 5 » / Forbidden, ni Space Stories, ni Origin Story.
 - **[ARTHUR]** Objectif général : gagner de l'argent avec ses vidéos, avec du contenu original et monétisable.
 
 ### Pas encore décidé (à demander, en une seule fois)

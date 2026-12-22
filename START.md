@@ -10,8 +10,10 @@ This vault/repo is Arthur's video studio. Any Claude account that reads this fil
 ## STYLE (Arthur 29/11 — applies to ALL accounts)
 - The approved visual style is now **[[STYLE_C2]]** (low-poly faceted characters, night city sets, holo panels, slam title intro, word-by-word captions). Read STYLE_C2.md + the images in `style_c2/` and reuse the code in `eps/c2_ep01_youtube/`. Each account keeps its own concept/story but uses this style. This replaces the older "3D engine Otto" look and the hard rule below about style.
 
-## Long YouTube videos ("What if", 10-12 min) -> read [[WHAT_IF_LONG]] first
-For that project WHAT_IF_LONG.md wins over this file (no daily reminder, no auto-publishing, never post on the existing channels).
+## Long YouTube videos ("What if", 10-12 min) -> read [[whatif/GO]] and nothing else first
+That folder wins over this file for the What If project (channel, autonomy, schedule, style).
+
+## Town (blocky 3D) next episode -> [[series_blocks/ep04_krampus/BRIEF]]
 
 ## Which account am I? → open your file
 - Arthur tells you in the first message which file is yours: [[accounts/compte1]] or [[accounts/compte2]].
@@ -39,7 +41,7 @@ For that project WHAT_IF_LONG.md wins over this file (no daily reminder, no auto
 - Arthur sees every video before noon (send it with SendUserFile + description to copy).
 - ElevenLabs: 1 voice take per episode, no retries. Respect the budget in GUIDE.
 - Keep Claude usage low: short answers. Agents: only OURS (motion & objects QC, see OURS.md, compte 2 mandatory since 01/12).
-- After any change to the method, update these files and `git push` (Arthur's Obsidian syncs this repo every 10 min).
+- After any change to the method, update these files and `git push` (Obsidian on Arthur's phone: sync was found broken on 22/12, last copy 28/11; do not rely on it).
 - Two accounts must **never post the same video** (YouTube flags repeated content). Each account has its own series and stories.
 
 ## Where things are
