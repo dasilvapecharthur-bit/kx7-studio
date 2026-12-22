@@ -12,3 +12,10 @@ Three.js 0.170 in headless Chromium (SwiftShader), native 1080x1920, 30 fps, ~0.
 - Lake reflections = whole set duplicated with scale.y=-1 under a transparent water plane.
 - Music = assets/bg_music.mp3 (series base music) for the whole film, muffled only on 4 beats. 24 fps, ~0.75 s/frame.
 - Final export: keep under ~200 MB (maxrate 15M) for phone upload.
+
+## ep03_mummy (22/12) - The Mummy, 75 s
+- Rules from Arthur: NEW characters in every video; huge deep sets (never a small village); 2-sentence pitch before producing; monster never looks like the blocky cast.
+- `city.js` = canyon city, colossi, pyramids. `TnAt(y,z)` puts it behind any set so no shot has an empty sky.
+- `GR` / `TI` tables = per-shot light and exposure lift (dark shots must stay readable on a phone).
+- Moon eye: iris mesh needs `rotation.y=-pi/2` (uvEye faces +x). Beam shader needs `max(1.-u.y,0.)`.
+- Rendering replacements go to `fr2/`; run `enc.sh` in the background (over 2 min).

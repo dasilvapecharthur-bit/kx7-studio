@@ -1,0 +1,1 @@
+ffmpeg -v error -y -i final/full.mp4 -c:v libx264 -preset fast -crf 18 -maxrate 15M -bufsize 30M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart final/In_This_Town_Mummy.mp4 && touch enc_ok

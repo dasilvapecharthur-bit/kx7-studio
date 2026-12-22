@@ -1,0 +1,1 @@
+import re,sys;s=open('shots.js').read();st=sorted({float(x) for x in re.findall(r"shot\(([\d.]+),",s)});e=st[1:]+[75.];f=float(sys.argv[1]) if len(sys.argv)>1 else .6;print(','.join(f'{a+(b-a)*f:.2f}' for a,b in zip(st,e)))
