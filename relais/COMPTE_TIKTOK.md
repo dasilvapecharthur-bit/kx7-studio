@@ -25,8 +25,10 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 4. Écrire la demande du lendemain (ci-dessous), état `A_VOIX`, push.
 
 ## Écrire l'épisode suivant
-- `BRIEF.md` dans `series_blocks/epNN_nom/`, sur le modèle de `ep04_yulecat/BRIEF.md`.
-- 210 à 250 mots en anglais. Règle absurde de la ville dans la première phrase, humiliation du héros, tout bascule, twist sombre, dernière phrase qui reboucle sur la première.
+- `BRIEF.md` dans `series_blocks/epNN_nom/`, sur le modèle de `ep04_lake/BRIEF.md`.
+- 210 à 250 mots en anglais. Règle absurde de la ville dans la première phrase, puis une tension qui monte et un twist que personne ne voit venir. La dernière phrase reboucle sur la première.
+- **Ton (Arthur, 22/12) : de la vraie horreur, avec des monstres.** Les gens doivent avoir peur et vouloir absolument connaître la fin. Pas de blagues, pas de « And me? » suivi de la même humiliation à chaque fois, rien de prévisible. Changer la construction à chaque épisode.
+- Avant de valider : écrire la fin que le spectateur va deviner à la moitié, et vérifier que ce n'est pas la nôtre.
 - Un sujet que tout le monde comprend, lié au moment de l'année quand c'est possible. **Comparer d'abord aux histoires déjà faites** (liste ci-dessous) : une nouvelle idée doit changer au moins trois choses sur quatre entre la règle, le danger, ce que le héros veut protéger et la solution. Arthur a repéré tout de suite un doublon le 22/12.
 - `texte.txt` : seulement le texte à lire, avec quelques balises (`[whispers]`), et `demande.json` complet.
 
@@ -36,9 +38,9 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 | ep01 Names | plus on connaît ton nom, plus tu es grand | être oublié | exister | porté disparu, un double prend sa place |
 | ep02 Mary | miroirs interdits | Bloody Mary | soi-même | l'écho, puis ton écran |
 | ep03 Mummy | lumière interdite la nuit | momie géante à un œil | petit frère | tout allumer ; la lune était la mère |
-| ep04 Yule Cat | vêtement neuf obligatoire | chat géant | grand-mère | il cherchait sa maîtresse ; elle n'a rien de neuf |
+| ep04 The Lake | personne ne s'est jamais noyé | créature du lac qui efface les gens des mémoires | prouver que son ami a existé | sa mère ne le reconnaît plus, son nom est coupé |
 
-Ajouter une ligne à chaque épisode. **Pas de géant dans le prochain** : deux de suite, ça suffit. Voir aussi les anciens épisodes dans `accounts/compte1.md`.
+Ajouter une ligne à chaque épisode. **Refusés par Arthur : Krampus (doublon de The Mummy), Chat de Yule (trop mignon, trop drôle).** Voir aussi les anciens épisodes dans `accounts/compte1.md`.
 
 ## Suivre
 Une fois par semaine, lire les chiffres TikTok avec Windsor (compte verybounce) et noter dans `relais/RESULTATS.md` ce qui marche. Rester sur la même série au moins deux semaines avant de juger.
