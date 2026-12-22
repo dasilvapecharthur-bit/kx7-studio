@@ -96,13 +96,13 @@ class Kid:
     def pose(s,al=(0,0,0),ar=(0,0,0),ll=0,lr=0,h=(0,0,0),b=(0,0,0)):
         for (a,f),q,e in((s.arm[0],al,1),(s.arm[1],ar,-1)):a.rotation_euler=(q[0],e*q[1],0);f.rotation_euler=(q[2],0,0)
         s.leg[0].rotation_euler=(ll,0,0);s.leg[1].rotation_euler=(lr,0,0);s.head.rotation_euler=h;s.body.rotation_euler=b;return s
-cm=None;base=[]
+cm=None;base=[];CSUB=4
 def clouds_init():
     global cm
     cm=bpy.data.materials.new('cl');cm.use_nodes=True;b=cm.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.90,.86,.88,1);b.inputs['Roughness'].default_value=1;b.inputs['Subsurface Weight'].default_value=1;b.inputs['Subsurface Radius'].default_value=(1,.75,.65);b.inputs['Subsurface Scale'].default_value=7
     for k in range(5):
         r=random.Random(k);s=30;bm=bmesh.new()
-        for i in range(17):a=r.uniform(0,2*pi);q=r.random()**.6;bmesh.ops.create_icosphere(bm,subdivisions=4,radius=s*r.uniform(.26,.52)*(1.15-q*.6),matrix=Matrix.Translation((cos(a)*q*s*1.35,sin(a)*q*s*.8,(1-q)*s*.55*r.uniform(.2,1.))))
+        for i in range(17):a=r.uniform(0,2*pi);q=r.random()**.6;bmesh.ops.create_icosphere(bm,subdivisions=CSUB,radius=s*r.uniform(.26,.52)*(1.15-q*.6),matrix=Matrix.Translation((cos(a)*q*s*1.35,sin(a)*q*s*.8,(1-q)*s*.55*r.uniform(.2,1.))))
         me=bpy.data.meshes.new('cl');bm.to_mesh(me);bm.free()
         for v in me.vertices:c=v.co/s;v.co+=v.normal*s*(.075*noise.fractal(c*5+V((k,0,0)),.6,2.,4)+.04*noise.fractal(c*13,.6,2.,3))
         me.shade_smooth();me.materials.append(cm);base.append(me)
