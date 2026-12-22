@@ -15,7 +15,7 @@ def creak(t,db=-20,f=190,d=.7): u=T(d);x=np.sign(np.sin(2*pi*np.cumsum(f*(1+.35*
 def step(t,db=-14,f=70): P(sfx,boom(.3,f),t,db);P(sfx,filt(noise(.09),200,2400)*np.exp(-T(.09)*40),t,db-3)
 def knock(t,db=-6): x=np.sin(2*pi*150*T(.16))*np.exp(-T(.16)*32)+.7*filt(noise(.16),250,2200)*np.exp(-T(.16)*55);P(sfx,x,t,db)
 def breath(t,d=1.1,db=-18): P(sfx,filt(noise(d),600,3800)*np.sin(pi*T(d)/d)**2,t,db)
-def groan(t,d,f=34,db=-9,br=520): u=T(d);p=f*(1+.22*np.sin(2*pi*.27*u)+.10*np.sin(2*pi*.71*u+1));ph=2*pi*np.cumsum(p)/SR;s=sum(np.sin(h*ph+.6*np.sin(h*u*3))/h**.7 for h in range(1,16));P(sfx,filt(s*(1+.35*np.sin(2*pi*19*u)),24,br)*env(len(u),.25*d,.35*d),t,db)
+def groan(t,d,f=34,db=-9,br=520): br=min(br,300);u=T(d);p=f*(1+.22*np.sin(2*pi*.27*u)+.10*np.sin(2*pi*.71*u+1));ph=2*pi*np.cumsum(p)/SR;s=sum(np.sin(h*ph+.6*np.sin(h*u*3))/h**.7 for h in range(1,16));P(sfx,filt(s*(1+.35*np.sin(2*pi*19*u)),24,br)*env(len(u),.25*d,.35*d),t,db)
 def drone(t,d,m=26,db=-16): u=T(d);P(sfx,filt(sum(np.sin(2*pi*n2f(m)*h*u*(1+.002*np.sin(1.7*u+h)))/h for h in(1,1.06,1.5,2,2.03,3.02)),24,420)*E(d,min(1.4,d/3),min(1.,d/4)),t,db)
 def rise(t1,d,db=-17,a=120,b=900): P(sfx,(sweep(a,b,d,2.)+.7*filt(noise(d),500,5000)[:int(d*SR)])*E(d,d*.95,.015),t1-d,db)
 def heart(t,db=-11): P(sfx,boom(.26,52),t,db);P(sfx,boom(.22,46),t+.19,db-4)
@@ -28,7 +28,7 @@ end=N/SR
 # beds : lake wind + water by scene
 S0=[('lake',0,at('i',2)),('home',at('i',2),at('so',2)-.4),('night',at('so',2)-.4,at('i',9)-.1),('dawn',at('i',9)-.1,end)]
 fl=[(at('flat',1),at('it',2)-.15),(at('gone',1)-.02,at('i',2)-.2),(at('flat',2),at('came')-.35)]
-wind=filt(noise(end+1),140,700)[:N]*(.6+.4*np.sin(2*pi*.09*np.arange(N)/SR));wat=filt(noise(end+1),350,2200)[:N]*(.5+.5*np.sin(2*pi*.31*np.arange(N)/SR)**2)
+wind=filt(noise(end+1),140,700)[:N]*(.6+.4*np.sin(2*pi*.09*np.arange(N)/SR));wat=filt(noise(end+1),300,1300)[:N]*(.5+.5*np.sin(2*pi*.31*np.arange(N)/SR)**2)
 g=np.ones(N)
 for a,b in fl: g[int(a*SR):int(b*SR)]=0
 q=np.hanning(int(.12*SR));g=np.convolve(g,q/q.sum(),'same');h=np.zeros(N)
@@ -36,7 +36,7 @@ for n,a,b in S0:
     if n in('lake','night'):h[int(a*SR):int(b*SR)]=1
 h=np.convolve(h,q/q.sum(),'same');P(sfx,wind*g,0,-29);P(sfx,wat*g*h,0,-27)
 # 0 : hook
-groan(.1,2.0,30,-8);drone(0,2.6,24,-13);P(sfx,boom(2.,40),.02,-7);whoosh_(at('drowned')-.2,-15);buoy(at("that's"),-20);creak(at("that's")+.3)
+groan(.1,2.0,30,-14);drone(0,2.6,24,-17);P(sfx,boom(2.,48),.02,-14);whoosh_(at('drowned')-.2,-15);buoy(at("that's"),-20);creak(at("that's")+.3)
 whoosh_(at("it's",1),-19);P(sfx,filt(noise(3),80,700)*np.sin(pi*T(3)/3),at('watched')-.1,-15);groan(at('watched'),2.4,38,-10)
 creak(at('sitting'),-19);[P(sfx,sweep(2300,1700,.13)*np.hanning(int(.13*SR)),at('sitting')+.5+.3*i,-27,.6) for i in range(4)]
 rise(at('flat',1),1.4,-21);P(sfx,boom(1.6,38),at('flat',1),-9)          # then total silence
@@ -91,8 +91,8 @@ k=int(.05*SR);g=np.convolve(np.pad(g,k,'edge'),np.ones(2*k+1)/(2*k+1),'valid')[:
 cu=int((at('is',1,1)+.10)*SR);v[cu:]*=0;v[cu-300:cu]*=np.linspace(1,0,300)[:,None]
 e=np.sqrt(np.convolve(v[:,0]**2,np.ones(960)/960,'same'));sp=np.convolve((e>.006).astype(float),np.hanning(12000)/np.hanning(12000).sum(),'same')[:,None]
 q6=10**(-6/20);env_=np.convolve(np.abs(v[:,0]),np.hanning(1440)/np.hanning(1440).sum(),'same');th=10**(-20/20);cg=np.where(env_>th,(th/np.maximum(env_,1e-6))**.45,1.);cg=np.convolve(cg,np.hanning(1920)/np.hanning(1920).sum(),'same');v*=cg[:,None]
-s2=filt(sfx,42)*q6*.72;pkl=np.maximum(1,np.convolve(np.abs(s2).max(1),np.hanning(2400)/np.hanning(2400).sum(),'same')/.16);pkl=np.convolve(pkl,np.hanning(4800)/np.hanning(4800).sum(),'same');s2/=pkl[:,None]
-B2=bg*q6*1.16;mx=v+B2*(1-.44*sp)+s2*(1-.55*sp);print('crete avant limiteur',np.abs(mx).max());mx/=max(1,np.abs(mx).max()/.98)
+s2=filt(sfx,55)*q6*.72;pkl=np.maximum(1,np.convolve(np.abs(s2).max(1),np.hanning(2400)/np.hanning(2400).sum(),'same')/.11);pkl=np.convolve(pkl,np.hanning(4800)/np.hanning(4800).sum(),'same');s2/=pkl[:,None]
+B2=bg*q6*1.16;mx=v+B2*(1-.44*sp)+s2*(1-.72*sp);print('crete avant limiteur',np.abs(mx).max());mx/=max(1,np.abs(mx).max()/.98)
 with wave.open('mix_raw.wav','wb') as w: w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mx*32767).astype(np.int16).tobytes())
 B_=B2*(1-.44*sp);sfx=s2;print('t voix musique bruitages')
 for a_ in range(0,int(end)-8,8):
