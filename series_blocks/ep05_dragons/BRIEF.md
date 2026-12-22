@@ -1,4 +1,4 @@
-# TOWN ep05 : THE LAST DRAGON (proposé à Arthur le 22/12, en attente de son avis)
+# TOWN ep05 : THE LAST DRAGON (Arthur, 22/12 : « ensuite » les dragons)
 
 Demande d'Arthur : du fantastique dans les nuages, des dragons, « des images de fou », comme au cinéma. Toujours de la vraie tension, aucune blague.
 
@@ -19,3 +19,6 @@ Dans cette ville bâtie au-dessus des nuages, on abat chaque dragon qui approche
 Image 0 : mer de nuages au soleil, un dragon plus long que la ville passe dessous comme une baleine. La chute. Le dessous de la ville. Les dents dans la brume. Le basculement final.
 
 Dragons originaux, organiques, jamais en blocs : lents, vieux, tristes. Ne copier aucun film ni série.
+
+## Texte
+Dans `relais/town/2026-12-24-dragons/texte.txt`. Twist en deux temps : les dragons portent la ville, puis les montagnes sont des dents.

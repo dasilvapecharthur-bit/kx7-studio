@@ -15,6 +15,8 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 - Moteur : partir du dernier épisode de `series_blocks/`. `voix.mp3` et `mots.json` remplacent toute la partie ElevenLabs. **Zéro crédit ElevenLabs ici.**
 - 1080×1920, 24 i/s, 70 à 110 s, moins de 200 Mo. Musique de base de la série (`assets/bg_music.mp3`), forte.
 - Nouveaux personnages, décors immenses, monstre qui ne ressemble jamais aux personnages en blocs.
+- **Rythme : un plan différent toutes les 1,5 s environ (60 plans et plus pour 90 s).** Arthur a trouvé 44 plans trop peu le 22/12.
+- **Détails partout** : Arthur a jugé les premiers plans trop vides. Partir de `series_blocks/ep04_lake/` (`detail.js` pour les matières, ciel, eau, objets), jamais de surfaces lisses ni de fonds nus.
 - **Les 2 premières secondes d'abord** : les regarder en taille réelle et les refaire si elles n'arrêtent pas le pouce.
 - Sauvegarder les sources dans `series_blocks/epNN_nom/` au fur et à mesure, pour qu'un autre passage puisse reprendre.
 
