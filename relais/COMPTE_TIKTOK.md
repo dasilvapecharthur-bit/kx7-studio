@@ -13,7 +13,7 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 ## Fabriquer
 - Le brief est indiqué dans `demande.json`. Lire aussi `series_blocks/README.md`, `research_goopie_zay_2212.md`, et `OURS.md` pour le contrôle.
 - Moteur : partir du dernier épisode de `series_blocks/`. `voix.mp3` et `mots.json` remplacent toute la partie ElevenLabs. **Zéro crédit ElevenLabs ici.**
-- 1080×1920, 24 i/s, 70 à 95 s, moins de 200 Mo. Musique de base de la série (`assets/bg_music.mp3`), forte.
+- 1080×1920, 24 i/s, 70 à 110 s, moins de 200 Mo. Musique de base de la série (`assets/bg_music.mp3`), forte.
 - Nouveaux personnages, décors immenses, monstre qui ne ressemble jamais aux personnages en blocs.
 - **Les 2 premières secondes d'abord** : les regarder en taille réelle et les refaire si elles n'arrêtent pas le pouce.
 - Sauvegarder les sources dans `series_blocks/epNN_nom/` au fur et à mesure, pour qu'un autre passage puisse reprendre.

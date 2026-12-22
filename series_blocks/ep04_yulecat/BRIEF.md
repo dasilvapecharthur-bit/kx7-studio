@@ -36,7 +36,7 @@ Musique de base de la série, forte. Reniflement géant à l'image 0. Vibration 
 Zoom lent sur la vieille robe de la grand-mère, visage de Milo qui comprend, l'ombre du Chat qui se retourne derrière elle. Coupe sur l'image 0 : boucle.
 
 ## Méthode
-Partir de `ep03_mummy/` (`city.js`, moteur, `post.py`), lire `../README.md` et contrôler avec `OURS.md`. 1080×1920, 24 i/s, 80 à 95 s.
+Partir de `ep03_mummy/` (`city.js`, moteur, `post.py`), lire `../README.md` et contrôler avec `OURS.md`. 1080×1920, 24 i/s, 90 à 108 s (la voix fixe la durée).
 
 ## Description
 > In this town, no new clothes for Christmas means the Cat eats you 🐈‍⬛ Are you safe this year? #inthistown #yulecat #christmas #scarystories #animation
