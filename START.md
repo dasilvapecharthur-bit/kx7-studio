@@ -10,6 +10,9 @@ This vault/repo is Arthur's video studio. Any Claude account that reads this fil
 ## STYLE (Arthur 29/11 — applies to ALL accounts)
 - The approved visual style is now **[[STYLE_C2]]** (low-poly faceted characters, night city sets, holo panels, slam title intro, word-by-word captions). Read STYLE_C2.md + the images in `style_c2/` and reuse the code in `eps/c2_ep01_youtube/`. Each account keeps its own concept/story but uses this style. This replaces the older "3D engine Otto" look and the hard rule below about style.
 
+## Long YouTube videos ("What if", 10-12 min) -> read [[WHAT_IF_LONG]] first
+For that project WHAT_IF_LONG.md wins over this file (no daily reminder, no auto-publishing, never post on the existing channels).
+
 ## Which account am I? → open your file
 - Arthur tells you in the first message which file is yours: [[accounts/compte1]] or [[accounts/compte2]].
 - That file has YOUR channels, schedule and series. Never post to another account's channels.
