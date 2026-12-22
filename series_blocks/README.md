@@ -6,3 +6,9 @@ Three.js 0.170 in headless Chromium (SwiftShader), native 1080x1920, 30 fps, ~0.
 - npm i three@0.170.0 @fontsource/lilita-one. words.json must also be copied to w2.json.
 - Script recipe: absurd rule, tiers, "and me?", humiliation, everything changes, status flip, dark twist, loop.
 - To replace a shot: render its frames into fr2/ (post.py prefers fr2 over fr).
+
+## ep02_mary : DARK version (Arthur 22/12: darker, more light play, bigger surreal details, organic monster, base series music)
+- engine.js here = night version (bloom, film grade, FogExp2, crooked houses, dead trees). monster.js = organic giant (sculpted skull, teeth, hair strands, limbs rebuilt per frame; poses stand()/crawl()). world.js adds moon, mist, beam, lantern, ornate frame, cloth with hands pushing.
+- Lake reflections = whole set duplicated with scale.y=-1 under a transparent water plane.
+- Music = assets/bg_music.mp3 (series base music) for the whole film, muffled only on 4 beats. 24 fps, ~0.75 s/frame.
+- Final export: keep under ~200 MB (maxrate 15M) for phone upload.
