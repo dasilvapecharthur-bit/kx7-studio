@@ -19,7 +19,7 @@ Ces voix viennent d'un autre compte ElevenLabs. Si un identifiant est refusé, c
 - Écrire les nombres en lettres dans le texte envoyé à la voix.
 - Écouter tout avant de rendre : prononciation des villes, mot avalé, ton qui change entre deux actes.
 - Garder les silences écrits dans le script. Couper seulement les vides accidentels de plus de 0,6 s.
-- Coût observé : ~8,5 crédits par seconde de voix, soit **~5 500 crédits** par épisode. Vérifier avec `account_get_usage` avant.
+- Coût observé le 22/12 sur The Lake : 1 crédit par caractère (1 489 crédits pour 97 s), soit **~9 000 crédits** par épisode, une prise. Vérifier avec `account_get_usage` avant.
 
 ## La musique
 **Originale, composée pour l'épisode.** Ne pas utiliser la boucle synthé des vidéos « top 5 ». La musique de Town reste à Town, et ses droits ne sont pas connus.

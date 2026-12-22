@@ -10,7 +10,7 @@ Arthur dit **« go »** (avec ou sans heure). Tu fais tout le reste, sans lui po
 
 ## Quand il dit « go »
 0. **Reprendre l'existant.** `git pull`, lire `STATE.md`. Si une vidéo est en cours, la continuer. Si une vidéo est déjà programmée pour ce créneau, ne pas en refaire une.
-1. **Vérifier avant de dépenser** : crédits ElevenLabs (il en faut ~6 000), connexion à la chaîne (section 1 de `06_PUBLICATION_HORAIRES.md`). S'il manque quelque chose, le dire en une ligne et faire tout ce qui est possible sans.
+1. **Vérifier avant de dépenser** : crédits ElevenLabs (il en faut ~9 000), connexion à la chaîne (section 1 de `06_PUBLICATION_HORAIRES.md`). S'il manque quelque chose, le dire en une ligne et faire tout ce qui est possible sans.
 2. **Sujet** : la première ligne non cochée de `05_SUJETS.md`. La première fois, c'est `ep01_spin/` : le script est **déjà écrit et sourcé**, passer directement à l'étape 5.
 3. **Recherche** : 5 à 10 sources sérieuses, chaque chiffre noté dans `SCRIPT.md` avec sa source.
 4. **Script** selon `04_ECRITURE_RETENTION.md`, puis agent `whatif-verificateur`.
