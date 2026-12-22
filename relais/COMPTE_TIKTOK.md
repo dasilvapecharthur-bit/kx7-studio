@@ -25,10 +25,20 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 4. Écrire la demande du lendemain (ci-dessous), état `A_VOIX`, push.
 
 ## Écrire l'épisode suivant
-- `BRIEF.md` dans `series_blocks/epNN_nom/`, sur le modèle de `ep04_krampus/BRIEF.md`.
+- `BRIEF.md` dans `series_blocks/epNN_nom/`, sur le modèle de `ep04_yulecat/BRIEF.md`.
 - 210 à 250 mots en anglais. Règle absurde de la ville dans la première phrase, humiliation du héros, tout bascule, twist sombre, dernière phrase qui reboucle sur la première.
-- Un sujet que tout le monde comprend, lié au moment de l'année quand c'est possible. Vérifier les épisodes déjà faits pour ne pas se répéter.
+- Un sujet que tout le monde comprend, lié au moment de l'année quand c'est possible. **Comparer d'abord aux histoires déjà faites** (liste ci-dessous) : une nouvelle idée doit changer au moins trois choses sur quatre entre la règle, le danger, ce que le héros veut protéger et la solution. Arthur a repéré tout de suite un doublon le 22/12.
 - `texte.txt` : seulement le texte à lire, avec quelques balises (`[whispers]`), et `demande.json` complet.
+
+## Histoires déjà faites
+| Épisode | Règle | Danger | Enjeu | Solution ou twist |
+|---|---|---|---|---|
+| ep01 Names | plus on connaît ton nom, plus tu es grand | être oublié | exister | porté disparu, un double prend sa place |
+| ep02 Mary | miroirs interdits | Bloody Mary | soi-même | l'écho, puis ton écran |
+| ep03 Mummy | lumière interdite la nuit | momie géante à un œil | petit frère | tout allumer ; la lune était la mère |
+| ep04 Yule Cat | vêtement neuf obligatoire | chat géant | grand-mère | il cherchait sa maîtresse ; elle n'a rien de neuf |
+
+Ajouter une ligne à chaque épisode. **Pas de géant dans le prochain** : deux de suite, ça suffit. Voir aussi les anciens épisodes dans `accounts/compte1.md`.
 
 ## Suivre
 Une fois par semaine, lire les chiffres TikTok avec Windsor (compte verybounce) et noter dans `relais/RESULTATS.md` ce qui marche. Rester sur la même série au moins deux semaines avant de juger.
