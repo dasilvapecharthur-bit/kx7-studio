@@ -1,7 +1,7 @@
 # TOWN ep04 : THE LAST LIGHT (Krampus)
 
 Vidéo de Noël pour **TikTok VeryBounce** (vertical, série « In This Town »). À sortir **le 23 ou le 24 décembre** : après Noël, elle perd tout son sens.
-Arthur la lance en collant la phrase de `whatif/README_ARTHUR.md`. Coller cette phrase = pitch validé.
+Pitch validé. La voix est faite par le compte YouTube, la vidéo par le compte TikTok : voir `relais/PROTOCOLE.md`. Ne pas générer la voix soi-même si `relais/town/2026-12-23-krampus/voix.mp3` existe ou est attendue.
 
 ## Pitch
 Le soir de Noël, un Krampus géant marche entre les immeubles d'une ville immense et emporte ceux qui ont laissé leur lumière allumée. Un gamin laisse la sienne allumée exprès, parce que l'an dernier il a pris sa sœur, et il découvre ce que le monstre fait vraiment de ceux qu'il emporte.

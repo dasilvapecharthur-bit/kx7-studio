@@ -1,21 +1,17 @@
-# Pour Arthur : quoi coller, où
+# Pour Arthur : la seule chose à faire
 
-Sur **l'autre compte Claude** (celui qui a les crédits ElevenLabs). Une nouvelle conversation par vidéo.
+Sur **l'autre compte Claude** (celui de l'iPad), une nouvelle conversation, et tu colles :
 
-## 1. La vidéo Town de Noël (à faire en premier)
-> Ajoute le dépôt dasilvapecharthur-bit/kx7-studio et lis series_blocks/ep04_krampus/BRIEF.md en entier. Le pitch est validé, tu peux utiliser les crédits ElevenLabs pour la voix. Produis la vidéo et envoie-la-moi avec la description.
+> Ajoute les dépôts dasilvapecharthur-bit/kx7-studio et dasilvapecharthur-bit/kx7-media avec droit d'écriture, lis relais/COMPTE_YOUTUBE.md en entier et fais tout ce qu'il dit, y compris la tâche programmée de 8 h 07. Tu peux utiliser les crédits ElevenLabs pour les voix.
 
-## 2. La première vidéo What If
-> Ajoute les dépôts dasilvapecharthur-bit/kx7-studio et kx7-media, lis whatif/GO.md en entier, puis go.
+Une seule fois. Ensuite :
+- **ce compte-là** fait les voix Town chaque matin, et les vidéos What If sur YouTube ;
+- **le compte de ton téléphone** fait une vidéo Town par jour et te l'envoie avec la description. Tu la publies sur TikTok.
 
-Avec une heure : remplace « go » par « go pour dimanche 16 h ».
+Pour tout arrêter : dis « stop le relais » à l'un des deux.
 
-## 3. Quand la première vidéo te plaît
-> go auto
-
-Il fera trois vidéos par semaine tout seul.
-
-## À faire une seule fois
-1. Dans vidIQ, connecter ta chaîne YouTube VeryBounce (sur l'autre compte Claude).
-2. Dans YouTube Studio : mettre la photo et la bannière du dossier `brand`, et changer le nom.
-3. Vérifier ta chaîne avec ton numéro de téléphone, sur youtube.com/verify. Sans ça, pas de miniature personnalisée.
+## Pour YouTube, une fois
+1. Connecter la chaîne YouTube VeryBounce à vidIQ sur l'autre compte.
+2. Mettre la photo et la bannière du dossier `whatif/brand`, changer le nom.
+3. Vérifier la chaîne sur youtube.com/verify, sinon pas de miniature personnalisée.
+4. Quand la première What If te plaît, écrire « go auto » là-bas.

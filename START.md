@@ -13,7 +13,8 @@ This vault/repo is Arthur's video studio. Any Claude account that reads this fil
 ## Long YouTube videos ("What if", 10-12 min) -> read [[whatif/GO]] and nothing else first
 That folder wins over this file for the What If project (channel, autonomy, schedule, style).
 
-## Town (blocky 3D) next episode -> [[series_blocks/ep04_krampus/BRIEF]]
+## Two Claude accounts, one relay (22/12) -> [[relais/PROTOCOLE]]
+Town (TikTok) = [[relais/COMPTE_TIKTOK]]. What If (YouTube) + all Town voices = [[relais/COMPTE_YOUTUBE]]. This replaces the old daily reminders in `accounts/`.
 
 ## Which account am I? → open your file
 - Arthur tells you in the first message which file is yours: [[accounts/compte1]] or [[accounts/compte2]].
