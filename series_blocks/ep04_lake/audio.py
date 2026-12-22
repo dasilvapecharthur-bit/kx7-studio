@@ -78,20 +78,22 @@ for s,e in((at('something')-.1,at('it',2)),(at('at',2)-.4,at('flat',2)),(at('loo
 for s,e in fl: rg_(mu,s,e,0)
 rg_(mu,at('please')-.15,x+.05,.0)       # last line : no music at all
 q=np.hanning(int(.30*SR));a=np.convolve(a,q/q.sum(),'same')[:,None];q=np.hanning(int(.10*SR));mu=np.convolve(np.pad(mu,2400,'edge'),q/q.sum(),'same')[2400:-2400][:,None];bg=(bg*(1-a)+lp*a*.95)*mu
-v=load('voice.wav');v=np.pad(v,((0,max(0,N-len(v))),(0,0)))[:N];v=filt(v,85);v+=.15*filt(v,3500,9000);v*=10**(-17/20)/rm(v)
+v=load('voice.wav');v=np.pad(v,((0,max(0,N-len(v))),(0,0)))[:N];v=filt(v,85);v*=10**(-23/20)/rm(v)
 seg=[];s0=W_[0]['start']
 for i,w in enumerate(W_):
     y=W_[i+1] if i+1<len(W_) else None
     if y is None or y['start']-w['end']>.28: seg.append((s0,w['end']));s0=y and y['start']
 g=np.ones(N);vb=filt(v,300,3500)
 for s,e in seg:
-    i,j=int(max(0,s-.05)*SR),int((e+.08)*SR);z=vb[i:j];z=z[np.abs(z).sum(1)>.008]
-    if len(z)>500: g[i:j]=np.clip(10**(-17.2/20)/np.sqrt(np.mean(z**2)),.6,6.)
-k=int(.05*SR);g=np.convolve(np.pad(g,k,'edge'),np.ones(2*k+1)/(2*k+1),'valid')[:N];v*=g[:,None];v=np.tanh(v*1.1)/1.1
+    i,j=int(max(0,s-.05)*SR),int((e+.08)*SR);z=vb[i:j];z=z[np.abs(z).sum(1)>.004]
+    if len(z)>500: g[i:j]=np.clip((10**(-24/20)/np.sqrt(np.mean(z**2)))**.7,.6,2.2)
+k=int(.05*SR);g=np.convolve(np.pad(g,k,'edge'),np.ones(2*k+1)/(2*k+1),'valid')[:N];v*=g[:,None];0
 cu=int((at('is',1,1)+.10)*SR);v[cu:]*=0;v[cu-300:cu]*=np.linspace(1,0,300)[:,None]
-e=np.sqrt(np.convolve(v[:,0]**2,np.ones(960)/960,'same'));sp=np.convolve((e>.012).astype(float),np.hanning(12000)/np.hanning(12000).sum(),'same')[:,None]
-mx=v+bg*(1-.26*sp)+sfx*1.0*(1-.38*sp);mx=np.tanh(mx*1.05)/1.05;mx/=max(1,np.abs(mx).max()/.98)
+e=np.sqrt(np.convolve(v[:,0]**2,np.ones(960)/960,'same'));sp=np.convolve((e>.006).astype(float),np.hanning(12000)/np.hanning(12000).sum(),'same')[:,None]
+q6=10**(-6/20);env_=np.convolve(np.abs(v[:,0]),np.hanning(1440)/np.hanning(1440).sum(),'same');th=10**(-20/20);cg=np.where(env_>th,(th/np.maximum(env_,1e-6))**.45,1.);cg=np.convolve(cg,np.hanning(1920)/np.hanning(1920).sum(),'same');v*=cg[:,None]
+s2=filt(sfx,42)*q6*.72;pkl=np.maximum(1,np.convolve(np.abs(s2).max(1),np.hanning(2400)/np.hanning(2400).sum(),'same')/.16);pkl=np.convolve(pkl,np.hanning(4800)/np.hanning(4800).sum(),'same');s2/=pkl[:,None]
+B2=bg*q6*1.16;mx=v+B2*(1-.44*sp)+s2*(1-.55*sp);print('crete avant limiteur',np.abs(mx).max());mx/=max(1,np.abs(mx).max()/.98)
 with wave.open('mix_raw.wav','wb') as w: w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((mx*32767).astype(np.int16).tobytes())
-B_=bg*(1-.26*sp);print('t voix musique bruitages')
+B_=B2*(1-.44*sp);sfx=s2;print('t voix musique bruitages')
 for a_ in range(0,int(end)-8,8):
     i=slice(a_*SR,(a_+8)*SR);G=sp[i][:,0]>.9;d=lambda x:round(20*np.log10(np.sqrt(np.mean(filt(x[i],300,3500)[G]**2))+1e-9),1);print(a_,d(v),d(B_),d(sfx*1.0))

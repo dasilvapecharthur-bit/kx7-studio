@@ -14,6 +14,7 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 - Le brief est indiqué dans `demande.json`. Lire aussi `series_blocks/README.md`, `research_goopie_zay_2212.md`, et `OURS.md` pour le contrôle.
 - Moteur : partir du dernier épisode de `series_blocks/`. `voix.mp3` et `mots.json` remplacent toute la partie ElevenLabs. **Zéro crédit ElevenLabs ici.**
 - 1080×1920, 24 i/s, 70 à 110 s, moins de 200 Mo. Musique de base de la série (`assets/bg_music.mp3`), forte.
+- **Son : jamais de saturation.** Pas de `tanh` ni de voix poussée. Mixer avec de la marge, puis gain simple et limiteur propre vers -14 LUFS (voir `ep04_lake/audio.py`). Arthur a entendu la saturation du premier mix de The Lake.
 - Nouveaux personnages, décors immenses, monstre qui ne ressemble jamais aux personnages en blocs.
 - **Rythme : un plan différent toutes les 1,5 s environ (60 plans et plus pour 90 s).** Arthur a trouvé 44 plans trop peu le 22/12.
 - **Détails partout** : Arthur a jugé les premiers plans trop vides. Partir de `series_blocks/ep04_lake/` (`detail.js` pour les matières, ciel, eau, objets), jamais de surfaces lisses ni de fonds nus.
