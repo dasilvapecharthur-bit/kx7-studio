@@ -11,6 +11,7 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 6. **Rien que du `A_VOIX`** : attendre 10 minutes, trois fois au maximum, puis terminer. Prévenir Arthur seulement si la voix a plus de 12 h de retard.
 
 ## Fabriquer
+- **`LISTE_NIVEAU.md` (racine) s'applique À LA LETTRE, ordre d'Arthur le 22/12.** Les 56 points sont vérifiés un par un. Blender Cycles (`series_blender/kit/`) remplace Three.js pour Town.
 - Le brief est indiqué dans `demande.json`. Lire aussi `series_blocks/README.md`, `research_goopie_zay_2212.md`, et `OURS.md` pour le contrôle.
 - Moteur : partir du dernier épisode de `series_blocks/`. `voix.mp3` et `mots.json` remplacent toute la partie ElevenLabs. **Zéro crédit ElevenLabs ici.**
 - 1080×1920, 24 i/s, 70 à 110 s, moins de 200 Mo. Musique de base de la série (`assets/bg_music.mp3`), forte.
