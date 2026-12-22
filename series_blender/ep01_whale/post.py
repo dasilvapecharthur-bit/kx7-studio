@@ -1,7 +1,7 @@
 """frames(12fps)->RIFE x2 (24fps, per shot)->1080x1920 grade+bloom+captions+HUD. usage: post.py interp | comp A B | peek f,f"""
 import sys, os, json, math, subprocess, glob, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-H_ = '/home/claude/whale'; CUT = [0, 3.1, 4.8, 7.22, 8.0, 8.93, 12.42, 15.3, 16.42, 17.75, 18.75, 21.72, 22.83, 26.25, 27.6, 29.08, 34.42, 38.2, 40.12, 41.6, 44.5, 46.68, 49.25, 52.15, 55.75, 56.25]
+H_ = '/home/claude/whale'; CUT = [0, 3.1, 4.8, 7.22, 8.0, 8.93, 12.42, 15.3, 16.42, 17.75, 18.75, 21.72, 22.83, 26.25, 27.6, 29.08, 34.42, 38.2, 40.12, 41.6, 44.5, 46.68, 49.25, 50.5833, 52.5833, 55.25, 58.15, 61.75, 62.25]
 B = [int(round(c * 12)) for c in CUT]; NF = B[-1]; W, H, FPS = 1080, 1920, 24
 _dis = None
 def flow(a, b):
@@ -39,9 +39,9 @@ def font(sz, wg=900, _c={}):
 W_ = [x for x in json.load(open(H_ + '/words_t.json')) if x['type'] == 'word' and not x['text'].startswith('[')]
 clean = lambda s: s.strip('.,!?":').rstrip('.').upper()
 YEL, CY, PK, RD = (255, 214, 64), (120, 232, 255), (255, 150, 205), (255, 92, 80)
-KEY = {'GRAVITY': YEL, 'MIDNIGHT': YEL, 'MINUTE': YEL, 'BEDS': YEL, 'COWS': YEL, 'GRANDMA': YEL, 'NEVER': RD, 'RULE': RD, 'DOG': YEL, 'JUMPED': YEL, 'BAKERY': YEL, 'CHURCH': YEL, 'BOB': YEL, 'NOT': RD, 'TOILET': YEL, 'EDGE': YEL, 'NO': RD, 'EYE': CY, 'WHALE': CY, 'MOUNTAIN': CY, 'STOPS': YEL, 'JUMPS': CY, 'FALL': RD, 'WHY': YEL, 'ANOTHER': PK, 'GIRL': PK, 'WAVING': PK, 'HI': PK, 'LONGER': YEL, 'ROPE': YEL}
+KEY = {'GRAVITY': YEL, 'MIDNIGHT': YEL, 'MINUTE': YEL, 'BEDS': YEL, 'COWS': YEL, 'GRANDMA': YEL, 'NEVER': RD, 'RULE': RD, 'DOG': YEL, 'JUMPED': YEL, 'BAKERY': YEL, 'CHURCH': YEL, 'BOB': YEL, 'NOT': RD, 'TOILET': YEL, 'EDGE': YEL, 'NO': RD, 'EYE': CY, 'WHALE': CY, 'MOUNTAIN': CY, 'STOPS': YEL, 'JUMPS': CY, 'FALL': RD, 'WHY': YEL, 'ANOTHER': PK, 'GIRL': PK, 'WAVING': PK, 'HI': PK, 'WAVED': PK, 'TOWN': PK, 'JUMP': YEL, 'SHORT': RD, 'LONGER': YEL, 'ROPE': YEL}
 SOLO = {('BEDS',), ('COWS',), ('GRANDMA',)}
-BIG = {'EYE': 1.9, 'BEDS': 1.45, 'COWS': 1.45, 'GRANDMA': 1.3, 'NOT': 1.35, 'WHALE': 1.35, 'JUMPED': 1.3, 'FALL': 1.6, 'HI': 1.6, 'ROPE': 1.25, 'MOUNTAIN': 1.15, 'NEVER': 1.25}
+BIG = {'EYE': 1.9, 'BEDS': 1.45, 'COWS': 1.45, 'GRANDMA': 1.3, 'NOT': 1.35, 'WHALE': 1.35, 'JUMPED': 1.3, 'FALL': 1.6, 'HI': 1.6, 'ROPE': 1.25, 'MOUNTAIN': 1.15, 'NEVER': 1.25, 'SHORT': 1.6}
 ch, cur = [], []
 for x in W_:
     cur.append(x); w = clean(x['text']); L = sum(len(clean(y['text'])) + 1 for y in cur)
@@ -82,16 +82,16 @@ def caps(pil, t):
 def pill(pil, t):
     if t < 27.4: k = back((t - .15) / .3); lab, val, col = 'GRAVITY OFF', f'0:{max(0, int(60 - t)):02d}', YEL
     elif t < 35.25: return pil
-    elif t < 52.15: k = back((t - 35.25) / .25); lab, val, col = 'FALLING', f'{int(9850 - (t - 35.25) ** 1.6 * 96):,} m', RD
-    elif t > 55.75: return pil
-    else: k = back((t - 52.2) / .3); s = 86399 - int((t - 52.15)); lab, val, col = 'NEXT JUMP', f'{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}', CY
+    elif t < 58.15: k = back((t - 35.25) / .25); lab, val, col = 'FALLING', f'{int(9850 - (t - 35.25) ** 1.6 * 62):,} m', RD
+    elif t > 61.75: return pil
+    else: k = back((t - 58.2) / .3); s = 86399 - int((t - 58.15)); lab, val, col = 'NEXT JUMP', f'{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}', CY
     if t > 27.1 and t < 27.4: k *= 1 - (t - 27.1) / .3
     if k <= .02: return pil
     S = 2; f1, f2 = font(30 * S, 800), font(40 * S, 900); w1, w2 = f1.getlength(lab), f2.getlength('0' * len(val)) if ':' in val else f2.getlength(val); w = int(w1 + w2 + 104 * S); h = 76 * S; im = Image.new('RGBA', (w + 40, h + 40)); sh = Image.new('RGBA', im.size); ImageDraw.Draw(sh).rounded_rectangle((20, 28, 20 + w, 28 + h), h // 2, fill=(4, 6, 24, 150)); im = sh.filter(ImageFilter.GaussianBlur(9)); d = ImageDraw.Draw(im); d.rounded_rectangle((20, 20, 20 + w, 20 + h), h // 2, fill=(14, 18, 54, 226), outline=col + (255,), width=3 * S)
     r = 9 * S * (1 + .25 * math.sin(t * 9)); cx, cy = 20 + 36 * S, 20 + h / 2; d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col); d.text((20 + 58 * S, 20 + h / 2), lab, font=f1, fill=(236, 240, 255), anchor='lm'); d.text((20 + 58 * S + w1 + 16 * S, 20 + h / 2 - S), val, font=f2, fill=col, anchor='lm')
     j = 6 * math.sin(t * 70) * max(0, 1 - (t - 35.25) / .5) if t > 35.25 else 0; q = im.resize((max(1, int(im.width / S * k)), max(1, int(im.height / S * k))), Image.LANCZOS); pil.paste(q, (int(W / 2 - q.width / 2 + j), int(214 - q.height / 2)), q); return pil
 def titles(pil, t):
-    for t0, t1, L in ((0., 2.95, (('MY TOWN IS HIDING', 66, (255, 255, 255)), ('SOMETHING HUGE', 88, YEL))), (54.35, 55.62, (('PART 2?', 120, CY),))):
+    for t0, t1, L in ((0., 2.95, (('MY TOWN IS HIDING', 66, (255, 255, 255)), ('SOMETHING HUGE', 88, YEL))), (60.35, 61.62, (('PART 2?', 120, CY),))):
         if not t0 <= t < t1: continue
         y = 356 if t0 == 0 else 420; k = 1. if t0 == 0 else back((t - t0) / .22); a = min(1, (t1 - t) / .2)
         for i, (w, s, c) in enumerate(L):
@@ -100,7 +100,7 @@ def titles(pil, t):
             pil.paste(q, (int(W / 2 - q.width / 2), int(y + 92 * i - q.height / 2)), q)
     return pil
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VIG = (1 - .30 * np.clip(((xx - W / 2) / (W * .78)) ** 2 + ((yy - H / 2) / (H * .72)) ** 2 - .25, 0, 1))[..., None]; GR = np.random.RandomState(1).normal(0, 1, (H + 64, W + 64)).astype(np.float32); GR = cv2.GaussianBlur(GR, (0, 0), .8) * 3.4
-HIT = {0.02: 1., 28.22: 1.1, 35.05: 1.5, 50.95: 1.}; PUNCH = [4.8, 7.22, 8.0, 15.3, 21.72, 29.08, 34.42, 52.15]
+HIT = {0.02: 1., 28.22: 1.1, 35.05: 1.5, 53.0: 1.3, 56.95: 1.}; PUNCH = [4.8, 7.22, 8.0, 15.3, 21.72, 29.08, 34.42, 50.5833, 58.15]
 def look(t, src=None):
     f = min(int(round(t * FPS)), 2 * NF - 1); p = f'{H_}/f24/{f:05d}.png'
     if not os.path.exists(p): p = f'{H_}/frames/{f // 2:04d}.png'
@@ -113,9 +113,9 @@ def look(t, src=None):
     bl = cv2.GaussianBlur(im, (0, 0), 1.5); im = np.clip(im + .62 * (im - bl), 0, 255)
     sm = cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hi = np.clip(sm - 178, 0, 80) * 2.4; g = cv2.GaussianBlur(hi, (0, 0), 5) * .5 + cv2.GaussianBlur(hi, (0, 0), 20) * .55; g = cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR) * np.array([.86, .95, 1.06], np.float32); im = 255 - (255 - im) * (255 - np.clip(g, 0, 255) * .62) / 255
     x = im / 255; l = x.mean(2, keepdims=True); x = l + (x - l) * 1.10; x = np.clip(x, 0, 1); x = x + .05 * (x - .5) * (1 - np.abs(2 * x - 1)); im = x * 255 * VIG; r = np.random.RandomState(f); a, b = r.randint(0, 64, 2); im = im + GR[a:a + H, b:b + W, None]
-    if abs(t - 55.75) < .15:   # vertical whip hides the loop cut
-        e = 1 - abs(t - 55.75) / .15; n = int(260 * e) | 1; K = np.zeros((n, 1), np.float32) + 1 / n; im = cv2.warpAffine(im, np.float32([[1, 0, 0], [0, 1, (220 if t < 55.75 else -220) * e]]), (W, H), borderMode=cv2.BORDER_REFLECT); im = cv2.filter2D(im, -1, K, borderType=cv2.BORDER_REFLECT)
-    for c, fl in ((29.08, .0), (50.95, .5)):
+    if abs(t - 61.75) < .15:   # vertical whip hides the loop cut
+        e = 1 - abs(t - 61.75) / .15; n = int(260 * e) | 1; K = np.zeros((n, 1), np.float32) + 1 / n; im = cv2.warpAffine(im, np.float32([[1, 0, 0], [0, 1, (220 if t < 61.75 else -220) * e]]), (W, H), borderMode=cv2.BORDER_REFLECT); im = cv2.filter2D(im, -1, K, borderType=cv2.BORDER_REFLECT)
+    for c, fl in ((29.08, .0), (56.95, .5)):
         if 0 <= t - c < .3 and fl: q = fl * (1 - (t - c) / .3) ** 2; im = im * (1 - q) + 255 * q
     return np.clip(im, 0, 255).astype(np.uint8)
 def frame(t, src=None): pil = Image.fromarray(look(t, src)[..., ::-1]); return caps(titles(pill(pil, t), t), t)

@@ -1,7 +1,7 @@
 """full synthesized score + sound design (numpy). only the voice is external; bg track = Arthur's series track."""
 import numpy as np, subprocess, json
 from scipy.signal import butter, sosfilt, fftconvolve
-SR = 48000; CUT = [0, 3.1, 4.8, 7.22, 8.0, 8.93, 12.42, 15.3, 16.42, 17.75, 18.75, 21.72, 22.83, 26.25, 27.6, 29.08, 34.42, 38.2, 40.12, 41.6, 44.5, 46.68, 49.25, 52.15, 55.75, 56.25]
+SR = 48000; CUT = [0, 3.1, 4.8, 7.22, 8.0, 8.93, 12.42, 15.3, 16.42, 17.75, 18.75, 21.72, 22.83, 26.25, 27.6, 29.08, 34.42, 38.2, 40.12, 41.6, 44.5, 46.68, 49.25, 50.5833, 52.5833, 55.25, 58.15, 61.75, 62.25]
 D = CUT[-1]; N = int(D * SR); rg = np.random.RandomState(1); pi = np.pi
 def load(f, ch=2): return np.frombuffer(subprocess.run(f'ffmpeg -v error -i {f} -ac {ch} -ar {SR} -f f32le -', shell=True, capture_output=True).stdout, np.float32).reshape(-1, ch).copy()
 T = lambda d: np.arange(int(d * SR)) / SR
@@ -16,7 +16,9 @@ def ir(sec, bright=6000, seed=2): r = np.random.RandomState(seed); n = int(sec *
 HALL, ROOM = ir(3.6, 5000), ir(.7, 7000, 5)
 def rev(x, I, wet): return x + wet * np.stack([fftconvolve(x[:, c], I[:, c])[:len(x)] for c in (0, 1)], 1)
 sfx, mus = np.zeros((N + SR * 6, 2)), np.zeros((N + SR * 6, 2))
+D0 = 6.0; SH = [True]
 def put(b, x, t, db=-12, pan=0.):
+    if b is sfx and SH[0] and t >= 48.99: t += D0
     x = np.asarray(x, float); x = np.stack([x * np.cos((pan + 1) * pi / 4), x * np.sin((pan + 1) * pi / 4)], 1) * 1.2 if x.ndim == 1 else x
     pk = np.abs(x).max() + 1e-9; i = int(max(0, t) * SR); n = min(len(x), len(b) - i); b[i:i + n] += x[:n] / pk * 10 ** (db / 20)
 def sweep(f0, f1, d, k=1.): t = T(d); f = f0 * (f1 / f0) ** ((t / d) ** k); return np.sin(2 * pi * np.cumsum(f) / SR)
@@ -69,17 +71,23 @@ put(sfx, whale([(0, 294), (.25, 440), (.55, 370), (1, 294)], 2.6, br=2600), 42.4
 [put(sfx, celesta(n2f(m)), 47.75 + .11 * i, -17, .1 * i) for i, m in enumerate((78, 81, 85, 90, 93))]; put(sfx, whale([(0, 110), (.3, 220), (.6, 185), (1, 147)], 3.0), 49.2, -13, .4); put(sfx, whale([(0, 220), (.25, 370), (.6, 554), (1, 440)], 2.8, br=3000), 49.7, -14, -.4); put(sfx, whoosh(1.4, 100, 1600, .7), 49.0, -14); put(sfx, boom(2.2, 60), 50.95, -7)
 [put(sfx, celesta(n2f(m), 2.4), 50.95 + .055 * i, -15 - .3 * i, np.sin(i)) for i, m in enumerate((66, 69, 73, 78, 81, 85, 90, 93, 97, 102))]
 put(sfx, whoosh(.6, 200, 2000), 52.05, -15); put(sfx, creak(.5, 140), 53.3, -20, .3); put(sfx, boom(.4, 120), 52.5, -15, .3); q2 = bell(1400, .5); put(sfx, q2, 54.42, -21); put(sfx, whoosh(.8, 250, 4500, .45), 55.0, -9); put(sfx, whoosh(1.0, 200, 5000, .62), 55.25, -10); put(sfx, sweep(110, 620, 1.1, 1.5) * env(int(1.1 * SR), .7, .05), 55.15, -20)
+SH[0] = False      # ---- new scene : wave back, jump, rope too short
+[put(sfx, bark(f_), t_, -17, .3) for f_, t_ in ((600, 49.95), (640, 50.15))]; [put(sfx, pop(420 + 70 * i), 49.3 + .39 * i, -21, -.2) for i in range(4)]; put(sfx, whoosh(.5, 300, 2500), 50.4, -16); [put(sfx, filt(noise(.09), 900, 5200) * env(int(.09 * SR), .01, .06), 50.62 + .13 * i, -20) for i in range(4)]
+put(sfx, boom(.7, 120), 51.12, -11); put(sfx, whoosh(1.5, 220, 3600, .3), 50.95, -10); put(sfx, sweep(260, 900, 1.3) * env(int(1.3 * SR), .2, .4), 51.15, -25); wd = filt(noise(3.6), 250, 1400) * env(int(3.6 * SR), .5, 1.2); put(sfx, wd, 51.1, -24); put(sfx, whoosh(.6, 300, 3800, .7), 52.45, -12)
+def twang(f, d): t = T(d); return np.tanh(1.5 * sum(np.sin(2 * pi * np.cumsum(f * k * (1 + .5 * np.exp(-t * 14) + .035 * np.sin(2 * pi * 8 * t) * np.exp(-t * 2))) / SR) * np.exp(-t * (2.6 + k)) / k for k in range(1, 9))) * env(len(t), .002, .1)
+put(sfx, twang(98, 1.5), 53.0, -9, .3); put(sfx, boom(.9, 85), 53.0, -9); put(sfx, filt(noise(.12), 700, 6000) * np.exp(-T(.12) * 40), 53.0, -13); put(sfx, creak(.8, 110), 53.5, -20, .3); put(sfx, creak(.6, 140), 54.45, -20, .3); [put(sfx, celesta(n2f(m)), 53.75 + .27 * i, -21) for i, m in enumerate((78, 74, 71))]
+t = T(.5); put(sfx, np.sin(2 * pi * np.cumsum(820 - 500 * t + 40 * np.sin(2 * pi * 7 * t)) / SR) * env(len(t), .05, .25), 54.62, -24, -.3); SH[0] = True
 # ------------------------------------------------ my score : reveal -> hearts   (F#m / D world, same key as Arthur's track)
 bt = 60 / 94 * 2
-pr = [((50, 57, 62, 66, 69), 29.08, 2.75), ((49, 57, 61, 64, 69), 31.75, 2.75), ((47, 54, 59, 62, 66, 74), 34.42, 1.95), ((54, 57, 61, 66, 73), 36.3, 2.05), ((50, 57, 62, 66, 69, 78), 38.2, 2.1), ((47, 54, 62, 66), 40.12, 1.7), ((54, 61, 66, 69), 41.7, 2.9), ((50, 57, 62, 66, 69, 74), 44.45, 2.4), ((52, 59, 64, 68, 71), 46.7, 2.7), ((47, 54, 59, 62, 66, 74), 49.2, 1.75), ((54, 61, 66, 70, 73, 78), 50.92, 2.1)]
+pr = [((50, 57, 62, 66, 69), 29.08, 2.75), ((49, 57, 61, 64, 69), 31.75, 2.75), ((47, 54, 59, 62, 66, 74), 34.42, 1.95), ((54, 57, 61, 66, 73), 36.3, 2.05), ((50, 57, 62, 66, 69, 78), 38.2, 2.1), ((47, 54, 62, 66), 40.12, 1.7), ((54, 61, 66, 69), 41.7, 2.9), ((50, 57, 62, 66, 69, 74), 44.45, 2.4), ((52, 59, 64, 68, 71), 46.7, 2.7), ((50, 57, 62, 66, 69, 74), 49.25, 1.3), ((52, 59, 64, 68, 71, 76), 50.56, 1.25), ((54, 61, 66, 70, 73, 78), 51.85, .95), ((47, 54, 59, 62, 66, 74), 55.2, 1.75), ((54, 61, 66, 70, 73, 78), 56.92, 2.1)]
 for i, (ch, t0, d) in enumerate(pr):
-    big = t0 in (29.08, 34.42, 36.3, 44.45, 50.92, 49.2, 31.75, 38.2); put(mus, pad(ch, d + .9, 3400 if big else 1700, .18 if i in (0, 2, 10) else .45, .9), t0 - .03, -9 if big else -14); put(mus, strings_low(ch[0] - 12 if ch[0] > 48 else ch[0], d + .3), t0, -13 if big else -18)
+    big = t0 in (29.08, 34.42, 36.3, 44.45, 56.92, 55.2, 50.56, 51.85, 31.75, 38.2); put(mus, pad(ch, d + .9, 3400 if big else 1700, .18 if i in (0, 2, 13) else .45, .9), t0 - .03, -9 if big else -14); put(mus, strings_low(ch[0] - 12 if ch[0] > 48 else ch[0], d + .3), t0, -13 if big else -18)
     if big:
         for b in range(int(d / (bt / 2))): put(mus, boom(.7, 62 if b % 4 == 0 else 80), t0 + b * bt / 2, -12 if b % 4 == 0 else -18, -.2 + .4 * (b % 2))
     ar = [m + 12 for m in ch[1:]]; st = bt / 4
     for b in range(int(d / st)): m = ar[(b * 2 + b // 3) % len(ar)] + (12 if b % 5 == 4 else 0); put(mus, celesta(n2f(m), 1.4), t0 + b * st, -23 if big else -20, .6 * np.sin(b * 1.7))
 def horn(m, d): t = T(d); f = n2f(m); ph = 2 * pi * f * t + .22 * np.sin(2 * pi * 5 * t) * np.clip(t * 2 - .4, 0, 1); s = sum(np.sin(k * ph) * (.72 ** k) for k in range(1, 11)); return filt(s, 100, 2300) * env(len(t), .07, .25)
-for m, t0, d in ((69, 29.1, 1.3), (74, 30.4, .65), (78, 31.05, .7), (76, 31.75, 1.35), (73, 33.1, 1.3), (74, 34.42, .95), (78, 35.35, .95), (81, 36.3, 1.3), (80, 37.6, .6), (78, 38.2, 1.9), (69, 44.45, .7), (74, 45.15, .7), (78, 45.85, .85), (80, 46.7, 1.2), (76, 47.9, 1.3), (78, 49.2, .85), (83, 50.05, .87), (82, 50.92, 1.9)): put(mus, horn(m, d + .1), t0, -14); put(mus, horn(m - 12, d + .1), t0, -19)
+for m, t0, d in ((69, 29.1, 1.3), (74, 30.4, .65), (78, 31.05, .7), (76, 31.75, 1.35), (73, 33.1, 1.3), (74, 34.42, .95), (78, 35.35, .95), (81, 36.3, 1.3), (80, 37.6, .6), (78, 38.2, 1.9), (69, 44.45, .7), (74, 45.15, .7), (78, 45.85, .85), (80, 46.7, 1.2), (76, 47.9, 1.3), (74, 49.25, .5), (78, 49.8, .6), (76, 50.56, .6), (80, 51.2, .6), (82, 51.85, .9), (78, 55.2, .85), (83, 56.05, .87), (82, 56.92, 1.9)): put(mus, horn(m, d + .1), t0, -14); put(mus, horn(m - 12, d + .1), t0, -19)
 sfx, mus = rev(sfx, HALL, .16), rev(mus, HALL, .30)
 for q_ in (sfx, mus): m_ = len(q_) - N; q_[:m_] += q_[N:N + m_]      # tails wrap around: seamless loop
 sfx, mus = sfx[:N], mus[:N]
@@ -87,11 +95,11 @@ sfx, mus = sfx[:N], mus[:N]
 v = load('voice.wav'); v = np.pad(v, ((0, max(0, N - len(v))), (0, 0)))[:N]; v = filt(v, 85); v += .22 * filt(v, 3500, 9000)
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-3] ** 2)); v *= 10 ** (-17 / 20) / rms(v)
 _g = np.ones(N)
-for a_, b_ in ((8.9, 12.4), (12.45, 15.25), (22.8, 26.2), (26.25, 29.05), (29.05, 34.4), (34.4, 38.15), (38.15, 40.1), (40.1, 41.6), (41.6, 44.5), (44.5, 46.6), (46.6, 49.2), (49.2, 52.1), (0, 8.9), (15.25, 22.8), (52.1, 55)):
+for a_, b_ in ((8.9, 12.4), (12.45, 15.25), (22.8, 26.2), (26.25, 29.05), (29.05, 34.4), (34.4, 38.15), (38.15, 40.1), (40.1, 41.6), (41.6, 44.5), (44.5, 46.6), (46.6, 49.2), (49.2, 52.55), (52.55, 55.1), (55.2, 58.1), (0, 8.9), (15.25, 22.8), (58.1, 61)):
     q_ = v[int(a_ * SR):int(b_ * SR)]; q_ = q_[np.abs(q_).sum(1) > .01]; _g[int(a_ * SR):int(b_ * SR)] = np.clip(10 ** (-16.5 / 20) / np.sqrt(np.mean(q_ ** 2)), .7, 3.6)
 k_ = int(.08 * SR); _g = np.convolve(np.pad(_g, k_, 'edge'), np.ones(2 * k_ + 1) / (2 * k_ + 1), 'valid')[:N]; v *= _g[:, None]
 b = load('/home/claude/kx7-studio/assets/bg_music.mp3'); b *= 10 ** (-20.5 / 20) / rms(b); B = np.zeros((N, 2)); a0, a1 = 0, int(25.9 * SR); B[a0:a1] = b[:a1]; k = int(3.2 * SR); lp = filt(B[a1 - k:a1].copy(), None, 380, 4); x = np.linspace(0, 1, k)[:, None]; B[a1 - k:a1] = (B[a1 - k:a1] * (1 - x) + lp * x * 1.6) * (1 - x ** 4)
-c0 = int(52.12 * SR); bl = np.where(np.abs(b).sum(1) > 1e-3)[0][-1]; B[c0:] = b[bl - (N - c0):bl] * 1.12
+c0 = int(58.12 * SR); bl = np.where(np.abs(b).sum(1) > 1e-3)[0][-1]; B[c0:] = b[bl - (N - c0):bl] * 1.12
 B *= 1.0; e = np.sqrt(np.convolve(v[:, 0] ** 2, np.ones(960) / 960, 'same')); sp = np.convolve((e > .012).astype(float), np.hanning(int(.24 * SR)) / np.hanning(int(.24 * SR)).sum(), 'same')[:, None]
 mx = v + B * (1 - .36 * sp) + mus * .62 * (1 - .42 * sp) + sfx * (1 - .22 * sp)
 fo = int(.004 * SR); mx[-fo:] *= np.linspace(1, 0, fo)[:, None]; mx /= max(1., np.abs(mx).max() / .98)

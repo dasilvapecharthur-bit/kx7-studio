@@ -1,6 +1,6 @@
 from lib import *; import chars as C, sets as S
 V = Vector
-CUTS = [0, 3.1, 4.8, 7.22, 8.0, 8.93, 12.42, 15.3, 16.42, 17.75, 18.75, 21.72, 22.83, 26.25, 27.6, 29.08, 34.42, 38.2, 40.12, 41.6, 44.5, 46.68, 49.25, 52.15, 55.75, 56.25]
+CUTS = [0, 3.1, 4.8, 7.22, 8.0, 8.93, 12.42, 15.3, 16.42, 17.75, 18.75, 21.72, 22.83, 26.25, 27.6, 29.08, 34.42, 38.2, 40.12, 41.6, 44.5, 46.68, 49.25, 50.5833, 52.5833, 55.25, 58.15, 61.75, 62.25]
 FPS = 12
 def fl(h, dz=.80):
     c = empty(); h.root.parent = c; h.root.location = (0, 0, -dz); return c
@@ -214,6 +214,32 @@ def s21(T):   # girl
     def u(t):
         k = t / T; hop = abs(math.sin(t * 7)) * .10 * ss(t, .9, 1.1); g.root.location = (0, .55, .015 + hop); a = math.sin(t * 13) * ss(t, .7, 1.); g.set(R=(.46 + .14 * a, -.1, .70), L=(-.42, -.1, .10 + .4 * hop), head=(-.03, .1 * a, 0), torso=(0, .04 * a, 0)); g.face.set(smile=1.1, open=.85 * ss(t, .7, .9), wide=.12, brow=.8, lid=.9 if 1.9 < t < 2.02 else -.1, look=(0, .1)); g.setscarf(t, (-.8, .4, .5), .6); sn.set(t); cam.set((.25 - .2 * k, lerp(-7.2, -3.6, eo(t, .0, 1.5)), 1.05), (0, .4, lerp(1.2, .93, eo(t, 0, 1.5))), .03 * math.sin(t))
     return u
+def sA(T):   # I waved back!
+    world(aurora=.5); S.moon(None, (10, 60, 17), 9, 1.3); light('SUN', (4, 6, 8), 2.0, '#b8ccff', .05, (0, 0, 0)); p = empty(); ledge(p); backtown(p, 4.4, 5); fence(p, [-2.3, -1.5]); fence(p, [1.5, 2.3]); bake_join(p); m = C.milo(); d = C.Dog(); light('AREA', (-2.5, -5, 3.2), 230, '#ffdcc0', 1.8, (0, 0, .8)); light('AREA', (3, 2.5, 2.5), 150, '#8fb0ff', 1.6, (0, 0, .8)); cam = Cam(31); sn = Snow(60, ((-2.5, 2.5), (-.7, 4), (-1, 4)), v=1.)
+    def u(t):
+        k = t / T; l = t + .2; hop = abs(math.sin(l * 8)) * .17; a = math.sin(l * 17); m.root.location = (-.22, .5, .015 + hop); m.root.rotation_euler = (0, .05 * a, .08); m.set(L=(-.44 - .16 * a, -.12, .74), R=(.44 + .16 * a, -.12, .74), fl=(-.15, .05, -.33 + .8 * hop), fr=(.15, -.05, -.33 + .5 * hop), head=(-.06, .10 * a, 0)); m.face.set(smile=1.15, open=.95, wide=.12, brow=.9, lid=-.2, look=(0, .15)); m.setcap(-.3, .3, .6, t); m.setscarf(t, (-.8, .4, .6), .7)
+        dh = abs(math.sin(l * 8 + 1.2)) * .22; d.root.location = (.72, .4, .31 + dh); d.root.rotation_euler = (-.35, 0, -.35); d.set(t, .9, (.1, .1 * a, .1), ear=.5 + 2 * dh, wag=1.8, sp=20); sn.set(t); cam.set((.30 - .15 * k, lerp(-5.0, -3.9, ss(k)), .72), (.10, .4, 1.0), .035 * math.sin(l * 4))
+    return u
+def sB(T):   # jump to her town, from behind
+    world(aurora=.6); S.moon(None, (-16, 130, 25), 17, 1.35); light('SUN', (-6, 14, 8), 2.4, '#b8ccff', .05, (0, 0, 0)); src = S.cloud_meshes(); S.cloud_sea(None, src, 140, 420, z=-14, s=(5, 12)); p = empty(rot=(0, 0, pi)); ledge(p); fence(p, [-2.8, -2.0, -1.2]); bake_join(p); m = C.milo(); d = C.Dog(); d.root.location = (-.75, -.55, .36); w = S.Whale(**PINK, houses=20); w.root.scale = (1.5,) * 3; light('AREA', (-10, 30, 30), 30000, '#ffc0d8', 16, (6, 70, 10)); light('AREA', (-2, -4, 3), 160, '#ffc890', 2, (0, 0, .8)); R = rope([(0, 0, 0)] * 7, .035); mr = mat('#e0b878', .85, .9, 26); [torus((0, 0, .02 + .06 * i), .27, .036, mr, m.torso, (.04 * i, .03, 0), sc=(1, .9, 1)) for i in range(3)]; cam = Cam(30); sn = Snow(60, ((-3, 3), (-2, 10), (-2, 6)), v=1.2)
+    def u(t):
+        k = t / T; w.root.location = (5 - 3 * k, 68, 6 + 3 * math.sin(k * 2)); w.root.rotation_euler = (0, .16 - .3 * k, pi - .25); w.set(bend=.3 * math.sin(t * 2), wag=.4 * math.sin(t * 3), flip=.4 * math.sin(t * 2.4)); r = ss(t, 0, .55); f = max(0, (t - .55) / (T - .55)); fj = ss(f, 0, .25); st = math.sin(t * 21) * (1 - fj)
+        m.root.location = (-.1 + .9 * f, -2.7 + 2.5 * min(1, t / .55) + 6.5 * f, .04 + .06 * abs(st) * (t < .55) + 3.4 * f - .9 * f * f); m.root.rotation_euler = (.62 * fj, .12 * math.sin(t * 3) * fj, pi - .08); m.set(L=lerp3((-.44, -.25 * st - .05, .2), (-.40, -.32, .86), fj), R=lerp3((.44, .25 * st - .05, .2), (.40, -.32, .86), fj), fl=lerp3((-.13, -.24 * st, -.36 + .12 * max(0, st)), (-.15, .22 + .06 * math.sin(t * 14), -.36), fj), fr=lerp3((.13, .24 * st, -.36 + .12 * max(0, -st)), (.15, .12 - .06 * math.sin(t * 14), -.40), fj), head=(-.25 * fj, 0, 0)); m.setcap(.2, .3, .7, t); m.setscarf(t * 1.5, (-.9, .3, -.3), .7)
+        bpy.context.view_layer.update(); a = m.torso.matrix_world @ V((0, .22, .1)); b = V((1.2, -.35, .55)); sg = 1.0 - .75 * f; R.set([b, b.lerp(a, .17) + V((.10, 0, -.45 * sg)), b.lerp(a, .34) + V((.2, 0, -.7 * sg)), b.lerp(a, .5) + V((.1, 0, -.75 * sg)), b.lerp(a, .67) + V((0, 0, -.6 * sg)), b.lerp(a, .84) + V((0, 0, -.3 * sg)), a], .035); d.root.rotation_euler = (0, 0, pi - .25); d.set(t, 0, (-.3 * fj, 0, 0), ear=.5, wag=1.6); sn.set(t); cam.set((.35, -5.6 + 1.4 * k, 1.15), (.15 + .4 * f, 3, 1.35 + 1.5 * ss(f)), -.03 + .05 * k)
+    return u
+SNAP = .42
+def sC(T):   # ... too short
+    world(aurora=.5); S.moon(None, (-10, 70, 22), 9, 1.3); light('SUN', (-4, 6, 8), 2.0, '#b8ccff', .05, (0, 0, 0)); p = empty((0, 4.2, .3)); ledge(p); backtown(p, 4.6, 6); fence(p, [-2.6, -1.8]); fence(p, [1.0, 1.8, 2.6]); bake_join(p); m = C.milo(); d = C.Dog(); light('AREA', (-2.5, -5, 3.2), 260, '#ffdcc0', 1.8, (0, 0, .8)); light('AREA', (3, 1.5, 2.8), 190, '#8fb0ff', 1.6, (0, 0, .8)); light('AREA', (0, .5, 4), 260, '#ffdcc0', 2, (0, 4.6, .8)); R = rope([(0, 0, 0)] * 7, .035); mr = mat('#e0b878', .85, .9, 26); [torus((0, 0, .02 + .06 * i), .27, .036, mr, m.torso, (.04 * i, .03, 0), sc=(1, .9, 1)) for i in range(3)]; box((2.1, 4.45, 1.2), (.17, .17, 2.3), S.wood('#74492e'), None, bev=.03); ell((2.1, 4.45, 2.36), (.13, .13, .07), S.SNOW()); torus((2.1, 4.45, 2.0), .13, .035, mr); torus((2.1, 4.45, 2.06), .13, .035, mr); cam = Cam(31); sn = Snow(70, ((-2.5, 2.5), (-1.5, 6), (-2, 4)), v=1.6)
+    def u(t):
+        l = max(0, t - SNAP); f = min(1, t / SNAP); s_ = ss(l, 0, .16); q = math.exp(-l * 3.2); os_ = math.sin(l * 13) * q * (l > 0); dr = ss(l, .1, .9)
+        m.root.location = (-.05 + .03 * math.sin(l * 2.2), lerp(2.6, -1.3, f) + (1.15 * s_ + .28 * os_) * (l > 0), lerp(1.5, .62, f) + .16 * os_ - .28 * dr); m.root.rotation_euler = (lerp(.95, 1.15, f) - .35 * s_ - .25 * os_, .10 * math.sin(l * 2.2) * dr, .05); fw = 1 - s_
+        ln = .05 * math.sin(l * 5) * dr; m.set(L=lerp3((-.36, -.55 - ln, .12), (-.34, -.18, .92), fw), R=lerp3((.36, -.55 + ln, .12), (.34, -.18, .92), fw), fl=lerp3((-.14, -.34 - ln, -.26), (-.14, .12, -.40), fw), fr=lerp3((.14, -.34 + ln, -.26), (.14, .02, -.40), fw), head=(lerp(-.62, -.85, f) + .55 * s_ * q - .0 * dr, .10 * dr, .12 * ss(l, 1.2, 1.5)))
+        if l <= 0: m.face.set(smile=1.15, open=1., wide=.13, brow=1., lid=-.3, look=(0, .1))
+        elif l < .75: m.face.set(smile=0, open=.8 * q, round=.9, wide=.06, brow=1.1, lid=-.7)
+        else: b_ = ss(l, .75, 1.); m.face.set(smile=-.75 * b_, open=0, round=0, wide=.07, brow=.55, tilt=.75 * b_, lid=1 if 1.25 < l < 1.38 else .26 * b_, low=-.4, look=(.0, -.05) if l < 1.45 else (.55, -.1))
+        m.setcap(-.2, .3 * q, .5, t); m.setscarf(t, (-.6, .8, .0) if l <= 0 else (.2, -.4, -.5), .7 * q + .15); bpy.context.view_layer.update(); a = m.torso.matrix_world @ V((0, .22, .1)); b = V((2.1, 4.35, 2.05)); sg = .55 * (1 - f) + .10 * dr; vb = .06 * math.sin(l * 60) * math.exp(-l * 5) * (l > 0); R.set([b] + [b.lerp(a, i / 6) + V((vb * (1 if i % 2 else -1) * math.sin(pi * i / 6), 0, -sg * math.sin(pi * i / 6))) for i in range(1, 6)] + [a], .035)
+        d.root.location = (-.75, 4.75, .66); d.root.rotation_euler = (0, 0, .15); d.set(t, 0, (.2, .35 * ss(l, .9, 1.15), 0), ear=.3, wag=.5, look=(0, -.2)); sn.set(t); cam.set((.10, -4.7 + .55 * ss(l, .5, 2.2), .55), (0, .2, lerp(.98, .74, dr)), .05 * os_)
+    return u
 def s22(T):   # hi !
     world(aurora=.6); S.moon(None, (0, 150, 15), 37, 1.45); light('SUN', (0, 0, 9), 1.8, '#a8c4ff', .06, (-3, 5, 2)); src = S.cloud_meshes(); S.cloud_sea(None, src, 130, 420, z=-20, seed=11); a = S.Whale(houses=22, gn=120); b = S.Whale(**PINK, houses=22, gn=120); light('AREA', (-16, -30, 14), 13000, '#ffc0d8', 16, (0, 0, 0)); light('AREA', (18, 20, 14), 12000, '#9fd0ff', 12, (0, 0, 2)); rg = random.Random(1); hm = [mat(c, emit=1.5, key=('hp', c)) for c in ('#ff4f86', '#ff7aa8', '#ffb03a')]; HA = np.linspace(0, 2 * pi, 4000); HX, HZ = 16 * np.sin(HA) ** 3, 13 * np.cos(HA) - 5 * np.cos(2 * HA) - 2 * np.cos(3 * HA) - np.cos(4 * HA); HS = np.concatenate([[0], np.cumsum(np.hypot(np.diff(HX), np.diff(HZ)))]); NH = 84; H = [(ell((0, 0, -99), rg.uniform(.24, .40), rg.choice(hm), seg=16, rings=10), float(np.interp((n_ + .5) / NH * HS[-1], HS, HA)), rg.uniform(.5, 1), rg.uniform(-.4, .4)) for n_ in range(NH)]; cam = Cam(29)
     def u(t):
@@ -235,4 +261,4 @@ def s23(T):   # rope
 def s24(T):   # pre-roll of shot 0 : last frame flows into frame 0 (perfect loop)
     u0 = s0(3.1); return lambda t: u0(t - .5)
 def lerp3(a, b, k): return tuple(lerp(x, y, k) for x, y in zip(a, b))
-SHOTS = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24]
+SHOTS = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, sA, sB, sC, s22, s23, s24]
