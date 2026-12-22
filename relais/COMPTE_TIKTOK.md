@@ -44,8 +44,9 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 | ep02 Mary | miroirs interdits | Bloody Mary | soi-même | l'écho, puis ton écran |
 | ep03 Mummy | lumière interdite la nuit | momie géante à un œil | petit frère | tout allumer ; la lune était la mère |
 | ep04 The Lake | personne ne s'est jamais noyé | créature du lac qui efface les gens des mémoires | prouver que son ami a existé | sa mère ne le reconnaît plus, son nom est coupé |
+| ep05 My Dad Came Back | ceux qui partent dans l espace ne reviennent jamais | un extraterrestre dans la peau du père | retrouver son père | la créature connaît leur code secret ; tous les disparus reviennent |
 
-Ajouter une ligne à chaque épisode. **Refusés par Arthur : Krampus (doublon de The Mummy), Chat de Yule (trop mignon, trop drôle).** Voir aussi les anciens épisodes dans `accounts/compte1.md`.
+Ajouter une ligne à chaque épisode. **Refusés par Arthur : The Last Dragon, chien qui parle, pluie à l envers, lune-œuf, Krampus (doublon de The Mummy), Chat de Yule (trop mignon, trop drôle).** Voir aussi les anciens épisodes dans `accounts/compte1.md`.
 
 ## Suivre
 Une fois par semaine, lire les chiffres TikTok avec Windsor (compte verybounce) et noter dans `relais/RESULTATS.md` ce qui marche. Rester sur la même série au moins deux semaines avant de juger.
