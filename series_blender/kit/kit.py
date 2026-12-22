@@ -136,7 +136,7 @@ class Person:
 def render(path,w=540,h=960,spp=48,cam=((0,-16,4),(0,0,4)),lens=35,fst=2.0,focus=12,roll=0,exp=0.):
     s=bpy.context.scene;s.render.engine='CYCLES';c=s.cycles;c.device='CPU';c.samples=spp;c.use_adaptive_sampling=True;c.adaptive_threshold=.05;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=5;c.diffuse_bounces=3;c.glossy_bounces=2;c.transmission_bounces=2;c.transparent_max_bounces=6;c.volume_bounces=0;c.caustics_reflective=c.caustics_refractive=False;c.sample_clamp_indirect=4;s.render.use_persistent_data=True
     s.render.resolution_x=w;s.render.resolution_y=h;s.render.resolution_percentage=100;s.render.filepath=path;s.render.image_settings.file_format='PNG'
-    s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast';s.view_settings.exposure=exp
+    s.view_settings.view_transform='AgX';s.view_settings.look='AgX - High Contrast';s.view_settings.exposure=exp
     cd=bpy.data.cameras.new('cam');co=link(bpy.data.objects.new('cam',cd));co.location=cam[0];co.rotation_euler=(V(cam[1])-V(cam[0])).to_track_quat('-Z','Y').to_euler();co.rotation_euler.rotate_axis('Z',roll);cd.sensor_fit='VERTICAL';cd.sensor_height=36;cd.lens=lens;cd.dof.use_dof=True;cd.dof.focus_distance=focus;cd.dof.aperture_fstop=fst;cd.clip_end=4000;s.camera=co
     import time;t=time.time();bpy.ops.render.render(write_still=True);print('RENDER',round(time.time()-t,1),'s');return co
 def world(elev=14,rot=0,strength=.16,sunc='#ffd2a0',sune=4.5,ang=2.2,top='#3f74b8',mid='#a9c4dc',low='#ffd9a8'):

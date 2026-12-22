@@ -4,6 +4,21 @@ Demande d'Arthur, 22/12/2026 : « je veux une vidéo du même niveau » que sa r
 
 Chiffres mesurés sur la référence (et sur The Lake).
 
+## 0. Notre univers à nous (Arthur, 22/12 : « je veux pas copier, je veux un autre univers »)
+- [ ] U1. **Interdit** : village européen à l'ancienne, façades pastel à volets, pavés, groom, portes magiques, haut-de-forme. C'est l'univers de @cityofmoussa. `dragon1.py` est donc abandonné.
+- [ ] U2. **Notre ville** : le futur bricolé au-dessus des nuages. Conteneurs empilés, avions recyclés en tours, grues, passerelles d'acier, câbles, néons, sirènes géantes. Code : `series_blender/kit/sky.py`.
+- [ ] U3. Ciel violet, rose et or, nuages partout sous la ville, lumières chaudes des fenêtres, néons turquoise et roses.
+- [ ] U4. Priorité d'Arthur : **les décors et les transitions**.
+
+## T. Transitions
+- [ ] T1. Une vraie transition toutes les 10 à 12 s au moins, jamais deux fois la même à la suite.
+- [ ] T2. Traverser un objet et ressortir ailleurs (sirène, fenêtre, hublot, conteneur, œil).
+- [ ] T3. Coup de fouet de la caméra avec flou de mouvement.
+- [ ] T4. Même forme d'un plan à l'autre (rond de sirène vers lune, œil vers hublot).
+- [ ] T5. Un objet passe tout près et cache l'image, le décor a changé derrière.
+- [ ] T6. Le décor se transforme sans coupe : conteneurs qui coulissent, ville qui bascule.
+- [ ] T7. Chaque transition a son bruitage et un sens dans l'histoire.
+
 ## A. Histoire
 - [ ] 1. Le héros **veut** quelque chose, dit avant 15 s. (12 s / jamais)
 - [ ] 2. Il lui **manque** ce que tous les autres ont, montré par 3 essais ratés.
@@ -50,11 +65,11 @@ Chiffres mesurés sur la référence (et sur The Lake).
 
 ## F. Décors
 - [ ] 35. **Un lieu principal très garni** plutôt que huit lieux vides.
-- [ ] 36. Chaque façade a : moulures, volets, balcon, fleurs, enseigne, lampe, tuiles, pierres d'angle.
-- [ ] 37. Un sol en vraies pierres arrondies, posées une par une.
+- [ ] 36. Chaque façade est chargée : fenêtres éclairées, balcon, store, climatiseur, antenne, tuyaux, enseigne lumineuse, plantes, linge.
+- [ ] 37. Un sol modelé pour de vrai : plaques d'acier, rivets, reliefs, usure, et le vide entre les plaques.
 - [ ] 38. Quelque chose au premier plan, au milieu et au fond, sur chaque plan.
 - [ ] 39. Un **repère géant** visible au fond de presque chaque plan.
-- [ ] 40. Fanions, linge, câbles, oiseaux : jamais un haut d'image vide.
+- [ ] 40. Câbles, guirlandes, linge, passerelles, oiseaux : jamais un haut d'image vide.
 - [ ] 41. Des textes dans le décor (panneaux, affiches, plaques) qui racontent.
 
 ## G. Lumière, matières, couleurs

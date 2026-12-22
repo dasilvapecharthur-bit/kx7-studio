@@ -22,3 +22,8 @@ Dragons originaux, organiques, jamais en blocs : lents, vieux, tristes. Ne copie
 
 ## Texte
 Dans `relais/town/2026-12-24-dragons/texte.txt`. Twist en deux temps : les dragons portent la ville, puis les montagnes sont des dents.
+
+## Changements du 22/12 au soir
+- Univers : ville de conteneurs (`LISTE_NIVEAU.md`, section 0). La cloche devient une **alarme**, les harpons sont des grues-harpons.
+- Héroïne : combinaison orange, cheveux turquoise, gros casque jaune.
+- Texte à réécrire avec la version de `ANALYSE_REFERENCE_2212.md`, section 9. Voix seulement après l'accord d'Arthur.
