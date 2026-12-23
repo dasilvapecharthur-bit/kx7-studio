@@ -2,21 +2,21 @@
 import sys,json,math,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 W,H,F=1080,1920,24;WD=json.load(open('words.json'));SHOTS=json.load(open('shots.json')) if 1 else []
-ch=[];c=[]
-def flush():
-    global c
-    if c:ch.append((' '.join(x['text'].strip('"') for x in c),c[0]['start'],c[-1]['end']));c=[]
+ch=[];ph=[];cur=[]
 for i,q in enumerate(WD):
-    if c and (sum(len(x['text'])+1 for x in c)+len(q['text'])>21 or len(c)>=4 or q['start']-c[-1]['end']>.45):flush()
-    c.append(q)
-    if q['text'].rstrip('"')[-1] in '.!?,':flush()
-flush()
-# lonely one-word leftovers join their neighbour
-i=1
-while i<len(ch):
-    a,b=ch[i-1],ch[i]
-    if a[0][-1] not in '.!?,' and len(b[0].split())==1 and len(a[0])+len(b[0])<24:ch[i-1]=(a[0]+' '+b[0],a[1],b[2]);ch.pop(i)
-    else:i+=1
+    if cur and q['start']-cur[-1]['end']>.45:ph.append(cur);cur=[]
+    cur.append(q)
+    if q['text'].rstrip('"')[-1] in '.!?,':ph.append(cur);cur=[]
+WEAK={'the','a','my','one','to','of','his','he','and','who','I','had','not','were','was'}
+for p in ph:
+    L=lambda x:sum(len(q['text'])+1 for q in x)-1;n=len(p);best=[(0,[])]+[None]*n
+    for e in range(1,n+1):
+        for st in range(e):
+            x=p[st:e];l=L(x)
+            if l>25 and e-st>1:continue
+            k=best[st][0]+1+((22-l)/22)**2*.9+(.6 if e<n and x[-1]['text'] in WEAK else 0)+(.7 if e-st==1 and n>1 else 0)
+            if best[e] is None or k<best[e][0]:best[e]=(k,best[st][1]+[x])
+    for x in best[n][1]:ch.append((' '.join(q['text'].strip('"') for q in x),x[0]['start'],x[-1]['end']))
 _c={}
 def img(t,sz=80):
     if t in _c:return _c[t]

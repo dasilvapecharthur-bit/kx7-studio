@@ -1,7 +1,7 @@
 import{T,loadSet,Actor,act,mix_,draw,ss,lerp,back,cl,G,U,V,cam,scene,sun,hemi,rim,cy,key,mood,hm,SET}from'./fast5.js';import{Beast,Limb,Smile,BM}from'./beast5.js';import{PM,grp,add}from'./props5.js';
 export*from'./fast5.js';export{Smile,PM,grp,add,BM,Limb};export const{sin,cos,PI,exp,abs,min,max,floor}=Math;
 await loadSet(new URLSearchParams(location.search).get('s')||'s5');
-export const KF=['calm','blink','happy','smile','side','wide','angry','open','shout','o','teeth'],DF=['stare','flat','nomouth','grin','eat','open','smile'],CF=['calm','happy','smile','wide','shout','laugh','open','angry'];
+export const KF=['calm','blink','happy','smile','side','wide','angry','open','shout','o','teeth','scream'],DF=['stare','flat','nomouth','grin','eat','open','smile'],CF=['calm','happy','smile','wide','shout','laugh','open','angry'];
 export const K=await new Actor().load('astro',KF,1,{pre:''}),D=await new Actor().load('dad',DF,0,{hs:.92}),DH=await new Actor().load('dadh',DF,1,{hs:.92,pre:'dad_'});
 export const CW=[];{const t=['mayor','cook','mech','hoodie','pilot','braids'],z=[1.24,1.12,1.22,.98,1,.96];for(const[i,h]of[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[1,1],[2,2],[4,1],[5,2],[2,3],[1,3],[3,1],[4,3],[5,1],[1,2]]){const a=await new Actor().load(t[i],CF,0,{hue:h,hs:i<3?.92:1});a.sc=z[i];CW.push(a)}}
 export const[MA,CO,ME,HO,PI_,BR]=CW;
