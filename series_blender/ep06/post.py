@@ -24,7 +24,7 @@ def img(t,sz=80):
     if im.width>960:im=im.resize((960,int(im.height*960/im.width)),Image.LANCZOS)
     a=np.array(im).astype(np.float32);_c[t]=(a[...,:3][...,::-1],a[...,3:]/255);return _c[t]
 def frame(i,cap=True):
-    t=i/F;b=cv2.imread(f'fr/{i:05d}.jpg');g=cv2.GaussianBlur(b,(0,0),1.1);b=cv2.addWeighted(b,1.25,g,-.25,0)
+    t=i/F;b=cv2.imread(f'fr/{i:05d}.jpg');g=cv2.GaussianBlur(b,(0,0),1.0);q=cv2.resize(cv2.GaussianBlur(cv2.resize(b,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),9),(W,H),interpolation=cv2.INTER_LINEAR);b=cv2.addWeighted(cv2.addWeighted(b,1.55,g,-.55,0),1.14,q,-.14,0)
     v=1. if t<1.75 else max(0,1-(t-1.75)/.3) if t<2.05 else 0
     if 19.92<=t<21.4:v=.8
     if v>0:

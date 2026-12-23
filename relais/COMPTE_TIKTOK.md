@@ -45,8 +45,16 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 | ep03 Mummy | lumière interdite la nuit | momie géante à un œil | petit frère | tout allumer ; la lune était la mère |
 | ep04 The Lake | personne ne s'est jamais noyé | créature du lac qui efface les gens des mémoires | prouver que son ami a existé | sa mère ne le reconnaît plus, son nom est coupé |
 | ep05 My Dad Came Back | ceux qui partent dans l espace ne reviennent jamais | un extraterrestre dans la peau du père | retrouver son père | la créature connaît leur code secret ; tous les disparus reviennent |
+| ep06 The Hole | ce qu on jette dans le trou revient en mieux | un trou qui garde les vrais et renvoie des copies | sauver sa petite soeur | on rejette une copie, tout ressort ; le héros est lui-même une copie (lunettes réparées) |
 
 Ajouter une ligne à chaque épisode. **Refusés par Arthur : The Last Dragon, chien qui parle, pluie à l envers, lune-œuf, Krampus (doublon de The Mummy), Chat de Yule (trop mignon, trop drôle).** Voir aussi les anciens épisodes dans `accounts/compte1.md`.
 
 ## Suivre
 Une fois par semaine, lire les chiffres TikTok avec Windsor (compte verybounce) et noter dans `relais/RESULTATS.md` ce qui marche. Rester sur la même série au moins deux semaines avant de juger.
+
+
+## Demandes d Arthur du 23/12 (ep06), valables pour la suite
+- Une vraie grande ville (avenues, tours, îles), jamais une seule rue. Même style conteneurs et néons.
+- Plus de transitions et un rythme plus rapide (ep06 : 119 plans en 2 min 05).
+- Voix : Max sur ElevenLabs (`wjSx1htPXMhP5clAfXOT`), il la préfère à Brian.
+- Rendu final en vraie HD 1080x1920 avec passe de netteté (`post.py`).
