@@ -130,9 +130,14 @@ while q<N:
     s=b.copy();s[:xf]*=np.linspace(0,1,xf)[:,None];s[-xf:]*=np.linspace(1,0,xf)[:,None];n=min(len(s),N-q);m[q:q+n]+=s[:n];q+=len(s)-xf
 g=np.interp(np.arange(N)/SR,*zip(*[(0,.9),(11,.9),(19.1,.9),(19.4,.45),(20.5,.8),(22.55,.9),(22.62,0),(22.80,0),(22.85,.8),(26.2,.6),(29.4,.7),(29.5,1.05),(33.7,1.05),(33.9,.35),(35.2,.5),(37.55,.9),(37.62,0),(44.3,0),(44.6,.55),(48.3,.8),(49.1,.25),(50.1,.25),(50.4,.7),(52.4,.5),(52.6,.30),(57.7,.30),(58,.55),(62.2,.5),(62.5,0),(69.15,0),(69.2,1.1),(73.4,1.1),(75.9,.9),(76.28,0),(79.4,0),(79.8,.45),(82,.55),(86.9,.85),(87.03,0),(92.45,0),(92.5,1.1),(97.9,1.2),(100.5,1.1),(101.4,.6),(105.5,.6),(106.5,.4),(106.62,0),(119.9,0),(121.4,.6),(125,.95),(131,1.0),(133,.8),(135.6,.55),(135.75,0),(140,0)]))
 f=load('voice_tl.wav',1)[:,0];f=np.pad(f,(0,max(0,N-len(f))))[:N]
-rm=lambda x:np.sqrt(np.mean(x**2));act=np.convolve(np.abs(f),np.ones(4800)/4800,'same')>.012;vr=rm(f[act]);b0=m/rm(m)
-duck=1-.30*np.convolve(act,np.hanning(9600)/np.hanning(9600).sum(),'same')
-S_=filt(rev(sfx,HALL,.17)[:N],32);mx=f[:,None]*(.13/vr)*1.0+rev(f[:,None].repeat(2,1),ROOM,.05)[:N]*0+b0*g[:,None]*duck[:,None]*.13*10**(-6.5/20)+S_*.62*(1-.18*act[:,None])+filt(rev(mus,HALL,.3)[:N],60)*.62
+rm0=np.sqrt(np.mean(f[np.convolve(np.abs(f),np.ones(4800)/4800,'same')>.012]**2))
+if os.path.exists('lift.json'):
+    import json;L_=json.load(open('lift.json'));lg=np.zeros(N)
+    for i,(t,g_) in enumerate(L_):lg[int((t-.06)*SR if t>.06 else 0):]=g_
+    k_=np.hanning(4800);lg=np.convolve(lg,k_/k_.sum(),'same');f=f*10**(lg/20)
+rm=lambda x:np.sqrt(np.mean(x**2));act=np.convolve(np.abs(f),np.ones(4800)/4800,'same')>.012;vr=rm0;b0=m/rm(m)
+duck=1-.40*np.convolve(act,np.hanning(9600)/np.hanning(9600).sum(),'same')
+AC=np.convolve(act,np.hanning(4800)/np.hanning(4800).sum(),'same');S_=filt(rev(sfx,HALL,.17)[:N],32);mx=f[:,None]*(.13/vr)*1.0+rev(f[:,None].repeat(2,1),ROOM,.05)[:N]*0+b0*g[:,None]*duck[:,None]*.13*10**(-6.5/20)+S_*.62*(1-.52*AC[:,None])+filt(rev(mus,HALL,.3)[:N],60)*.62*(1-.4*AC[:,None])
 sil=np.ones(N)
 for a,c in((22.62,22.80),(76.35,76.70),(87.08,87.94),(92.22,92.455),(107.35,107.70)):sil[int(a*SR):int(c*SR)]=0
 h=np.hanning(1200);sil=np.convolve(sil,h/h.sum(),'same');vv=f[:,None]*(.13/vr);mx=(mx-vv)*sil[:,None]+vv
