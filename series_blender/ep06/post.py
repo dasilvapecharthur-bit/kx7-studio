@@ -7,7 +7,7 @@ for i,q in enumerate(WD):
     if cur and q['start']-cur[-1]['end']>.45:ph.append(cur);cur=[]
     cur.append(q)
     if q['text'].rstrip('"')[-1] in '.!?,':ph.append(cur);cur=[]
-WEAK={'the','a','my','one','to','of','his','he','and','who','I','had','not','were','was'}
+WEAK={'fake','whole','the','a','my','one','to','of','his','he','and','who','I','had','not','were','was'}
 for p in ph:
     L=lambda x:sum(len(q['text'])+1 for q in x)-1;n=len(p);best=[(0,[])]+[None]*n
     for e in range(1,n+1):
@@ -25,6 +25,10 @@ def img(t,sz=80):
     a=np.array(im).astype(np.float32);_c[t]=(a[...,:3][...,::-1],a[...,3:]/255);return _c[t]
 def frame(i,cap=True):
     t=i/F;b=cv2.imread(f'fr/{i:05d}.jpg');g=cv2.GaussianBlur(b,(0,0),1.1);b=cv2.addWeighted(b,1.25,g,-.25,0)
+    v=1. if t<1.75 else max(0,1-(t-1.75)/.3) if t<2.05 else 0
+    if 19.92<=t<21.4:v=.8
+    if v>0:
+        x=b.astype(np.float32);m=x.mean(2,keepdims=True);x=m+(x-m)*(1+.55*v);x=(x-108)*(1+.28*v)+112;b=np.clip(x,0,255).astype(np.uint8)
     if cap:
         for j,(tx,s,e) in enumerate(ch):
             nx=ch[j+1][1] if j+1<len(ch) else 999
