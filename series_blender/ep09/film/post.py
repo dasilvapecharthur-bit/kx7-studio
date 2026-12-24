@@ -1,7 +1,7 @@
 # captions (2-5 words, white, thin outline, under the action) + tiny shake on the big hits + encode
 import sys,json,math,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-W,H,F=1080,1920,24;WD=json.load(open('words.json'));SHOTS=json.load(open('cues.json'))['s']
+W,H,F=1080,1920,30;WD=json.load(open('words.json'));SHOTS=json.load(open('cues.json'))['s']
 ch=[];ph=[];cur=[]
 for i,q in enumerate(WD):
     if cur and q['start']-cur[-1]['end']>.45:ph.append(cur);cur=[]
@@ -60,6 +60,6 @@ if __name__=='__main__':
         for q in range(0,len(L),n):r=[cv2.resize(frame(i),(270,480),interpolation=cv2.INTER_AREA) for i in L[q:q+n]];r+=[r[0]*0]*(n-len(r));R.append(np.hstack(r))
         cv2.imwrite(sys.argv[2],np.vstack(R),[1,88])
     else:
-        a,b,o=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {F} -i - -c:v libx264 -preset medium -crf 17 -maxrate 20M -bufsize 40M -g 48 -pix_fmt yuv420p -vf scale=out_color_matrix=bt709 -colorspace bt709 -color_primaries bt709 -color_trc bt709 {o}',shell=True,stdin=subprocess.PIPE)
+        a,b,o=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {F} -i - -c:v libx264 -preset fast -crf 18 -maxrate 13M -bufsize 26M -profile:v high -g 60 -pix_fmt yuv420p -vf scale=out_color_matrix=bt709 -colorspace bt709 -color_primaries bt709 -color_trc bt709 {o}',shell=True,stdin=subprocess.PIPE)
         for i in range(a,b):p.stdin.write(frame(i).tobytes())
         p.stdin.close();sys.exit(p.wait())

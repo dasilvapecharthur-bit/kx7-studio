@@ -1,5 +1,5 @@
 # ep09 « The Masks » (24/12/2026)
-Film de 1:56, 42 plans, 1080x1920, 24 i/s. Une ville d'hiver dans la souche d'un arbre géant, 32 personnages masqués tous différents.
+Film de 1:56, 42 plans, 1080x1920, 30 i/s. Une ville d'hiver dans la souche d'un arbre géant, 32 personnages masqués tous différents.
 Voix et bruits : enregistrés le matin du 24/12 (voir `relais/VOIX_DEJA_FAITES.md`). Aucun crédit dépensé pour ce film.
 
 Fabrication, 1 heure et demie avant le rendu HD :
@@ -22,3 +22,5 @@ Ce qui n'allait pas sur les premières images HD, et ce qui le règle. À appliq
 - Buée qui bleuit les visages, gros flocons ronds : buée réduite, flocons plus petits.
 - Première image : couple entier visible, grand masque et foule derrière, jamais un personnage coupé au bord.
 Son : seule musique `assets/bg_music.mp3`, à sa hauteur d'origine, de la première à la dernière image ; elle baisse seulement sur les silences de l'histoire.
+
+Livré le 24/12 à 23 h 18. Rendu HD : 3482 images en 2 h 10 (deux `drive_hd.js`), finition 10 min (`post.py` en deux morceaux, assemblés sans réencodage). Prochaine étape pour égaler la référence : des plans plus courts (2 s) et plus d'actions.

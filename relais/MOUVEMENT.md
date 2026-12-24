@@ -7,7 +7,7 @@ Référence qu'il a envoyée : @cityofmoussa (200 s). On apprend la méthode, on
 |---|---|---|---|---|
 | référence | 25 | 2,3 | 30 | 2,0 s |
 | The Masks, première version | 9 | 0,8 | 24 | 2,5 s |
-| The Masks, version mouvement | 18 | 3,3 | 30 | 2,8 s |
+| The Masks, version livrée | 19 | 3,9 | 30 | 2,8 s |
 
 À faire AVANT le rendu HD : aperçu 270 px à 15 i/s (`FPS=15 WW=270 FAST=1 node drive_hd.js r pv`, deux fois en parallèle, 10 minutes), puis `flow.py pv 15`. Médiane des sujets au moins 18, viser 25. Un plan sous 8 doit être un silence voulu.
 
