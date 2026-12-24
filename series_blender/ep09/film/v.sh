@@ -1,0 +1,2 @@
+cd /home/claude/e9; rm -f lb/* sheet.jpg; for f in act*.js film.js hero.js world9.js mask.js cast9.js props9.js face.js eng.js kit9.js; do [ -f $f ] && { node --check --input-type=module < $f 2>/tmp/ck || { echo "ERREUR $f"; head -5 /tmp/ck; exit 1; }; }; done
+PG=${PGX:-index} PK=lb node drive.js peek $1 | grep -v "^SH\|404" | cut -c1-600 | head -${4:-30}; python3 sheet.py ${2:-4}x${3:-800} lb/*.jpg

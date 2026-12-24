@@ -48,7 +48,8 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 | ep06 The Hole | ce qu on jette dans le trou revient en mieux | un trou qui garde les vrais et renvoie des copies | sauver sa petite soeur | on rejette une copie, tout ressort ; le héros est lui-même une copie (lunettes réparées) |
 | ep07 The Chick | chacun nait avec un animal qui lui ressemble | le poussin ridicule est un phenix | l'animal vieillit avec toi | le sien ne vieillit pas, donc lui non plus : 400 ans plus tard il a toujours neuf ans |
 | ep08 The Bell | quelqu un sonne la cloche chaque nuit depuis mille ans | ce qui dort sous la ville | le grand-père et sa petite-fille | l écho était une réponse : le géant porte la ville, et il n est pas seul |
-| ep09 The Train | ne jamais répondre aux passagers du train annuel | une chose dont les jambes ressemblent à une forêt | sauver toute la ville | ils ne saluaient pas, ils montraient le danger ; le train ne s'arrête que si on répond |
+| The Train (en réserve, pas encore de voix) | ne jamais répondre aux passagers du train annuel | une chose dont les jambes ressemblent à une forêt | sauver toute la ville | ils ne saluaient pas, ils montraient le danger ; le train ne s'arrête que si on répond |
+| ep09 The Masks | à minuit, la nuit la plus longue, tout le monde retire son masque | la chose qui ne peut pas le retirer | rester en vie au milieu d eux | personne n y arrive sauf lui : ils ont tous été remplacés, même sa mère, qui le protège ; trente ans après, un autre clic |
 
 Ajouter une ligne à chaque épisode. **Refusés par Arthur : The Last Dragon, chien qui parle, pluie à l envers, lune-œuf, Krampus (doublon de The Mummy), Chat de Yule (trop mignon, trop drôle).** Voir aussi les anciens épisodes dans `accounts/compte1.md`.
 
@@ -80,3 +81,9 @@ Une fois par semaine, lire les chiffres TikTok avec Windsor (compte verybounce) 
 ## Retour d Arthur du 24/12 au matin (ep08)
 - **Une seule musique à la fois.** Il a entendu deux musiques se chevaucher vers 1:30 (musique de la série sous la musique d'orchestre). Jamais deux couches : la musique de la série, ou une autre, avec un fondu net entre les deux.
 - Il veut garder ce niveau d'image et de son pour la suite, sur une vidéo d'environ 1 min 45, dans l'esprit « In my town » d'avant : une ville, une règle étrange, un danger, une fin qu'on ne voit pas venir.
+
+
+## Demandes d Arthur du 24/12 après-midi (ep09), valables pour la suite
+- **La musique de la série (`assets/bg_music.mp3`) en fond tout le temps**, du début à la fin des vidéos « In my town ». Aucune autre musique.
+- Images : « ultra pointilleux ». Revoir chaque plan en grand AVANT le rendu HD et refaire tout ce qui est laid (liste des défauts types dans `series_blender/ep09/README.md`).
+- **Ne plus rien générer sur ElevenLabs** tant qu'il ne le redemande pas : se servir des voix déjà faites (`relais/VOIX_DEJA_FAITES.md`).

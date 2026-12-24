@@ -1,0 +1,7 @@
+import*as W from'./world9.js';import{Hero}from'./hero.js';import{heroes}from'./cast9.js';const{T,V,U,G,CK,CT,mood,draw,sun,rim,cy,key,scene,CRO,SET,MaskP}=W;const q=new URLSearchParams(location.search);
+const H=await heroes();const gr=new T.Mesh(new T.CircleGeometry(60,60),new T.MeshStandardMaterial({color:'#6a6470',roughness:.9}));gr.rotation.x=-Math.PI/2;gr.position.y=200;gr.receiveShadow=true;scene.add(gr);const Z=200,ks=Object.keys(H),BM=new MaskP('bmask',.756,.728);
+export function renderAt(t){const m=Math.floor(t/10),tt=t-m*10;CK.value=t;CT.value=t;mood(0,{az:-120,el:35});G.ex.value=1.0;G.vig.value=.2;SET.sea.visible=false;for(const h of Object.values(H))h.show(false);CRO.begin();BM.hide();
+ if(m<4){const L=ks.slice(m*4,m*4+4);L.forEach((n,k)=>{const h=H[n];h.show(true);h.run('l'+m,s=>({x:(k-1.5)*2.5,y:0,z:Z,yaw:.3,f:{up:1}}),tt,0);if(n=='boy'&&tt>5)BM.wear(h,{t})})}
+ else if(m<7){const a=(m-4)*6;W.eye.p=[0,-10,Z+3];CRO.set(k=>[(k%3-1)*2.8,-((k/3)|0)*-4.5,Z,.0+(tt>5?Math.PI:0),1,0,.3,a+k],6,'calm')}
+ CRO.end();const c=V(0,0,Z+2.5),s=sun.shadow.camera;Object.assign(s,{left:-6,right:6,top:8,bottom:-6,far:90});s.updateProjectionMatrix();sun.target.position.copy(c);sun.position.copy(c).addScaledVector(W.SUN,30);sun.target.updateMatrixWorld();rim.position.copy(V(4,5,Z+5));cy.position.copy(V(-5,4,Z+4));key.position.copy(V(-3.5,-7,Z+5));
+ draw(()=>m<4?{p:[2,-15,Z+4],q:[0,0,Z+2.8],lens:34,foc:14,ap:.2,mb:0}:{p:[1.5,-14,Z+5.5],q:[0,2,Z+2.9],lens:34,foc:14,ap:.1,mb:0},t)}
