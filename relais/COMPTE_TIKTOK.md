@@ -75,3 +75,8 @@ Une fois par semaine, lire les chiffres TikTok avec Windsor (compte verybounce) 
 - Toujours commencer par « In my town ».
 - Des personnages toujours améliorés, plein de détails, des mouvements différents.
 - **Respecter `100_POINTS.md` AVANT de lancer le rendu**, pas après : passer la liste point par point sur l'aperçu, mesurer avec `series_blender/ep08/film/audit/`, corriger, puis HD.
+
+
+## Retour d Arthur du 24/12 au matin (ep08)
+- **Une seule musique à la fois.** Il a entendu deux musiques se chevaucher vers 1:30 (musique de la série sous la musique d'orchestre). Jamais deux couches : la musique de la série, ou une autre, avec un fondu net entre les deux.
+- Il veut garder ce niveau d'image et de son pour la suite, sur une vidéo d'environ 1 min 45, dans l'esprit « In my town » d'avant : une ville, une règle étrange, un danger, une fin qu'on ne voit pas venir.

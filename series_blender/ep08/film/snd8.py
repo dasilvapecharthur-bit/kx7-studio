@@ -70,8 +70,11 @@ def bg(semi,a,b,g,fi=1.,fo=1.,start=0,hpf=0):
     x=base(semi)[int(start*SR):int((start+b-a)*SR)]
     if hpf:x=hp(x,hpf)
     put('mus',fade(nrm(x,-20),fi,fo),a,g)
-bg(-4,.35,SH['ear']+.6,-1.5,.8,2.5);bg(-4,SH['rope'],SH['climb']+1.5,-4.5,2.5,3.,24)
-bg(1,SH['square'],end,1.5,.05,.05,8);bg(3,SH['glow'],SH['ilo']+1.0,-1.0,.05,3.,40);bg(3,SH['end'],TT,-5,2,3.5,70)
+# one music at a time (Arthur, 24/12 : two musics were playing together around 1:30)
+_t=np.arange(N)/SR;_x=SH['ear']-.4
+bus['mus']*=np.sin(np.clip((_t-_x)/1.6,0,1)*np.pi/2)[:,None].astype(np.float32)      # the score comes in ...
+bg(-4,.35,_x+1.6,2.2,.8,1.6)                                                          # ... as the series music leaves
+bus['mus']*=(10**(np.interp(_t,[SH['end']-.5,SH['end']+1.5],[0,2.5])/20))[:,None].astype(np.float32)
 # ---------------- effects
 F={k:ld(f'snd/{k}.mp3') for k in('bong_a','bong_b','ting_a','ting_b','call_a','call_b','quake_a','quake_b','rise','breath','rope','panic','wind','sunset','gull','steps','knock','chalk','heart','fall','jingle','stone','cheer','whoosh','shimmer','thrum')}
 def sub(f0,f1,d,a=.02):
