@@ -47,6 +47,7 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 | ep05 My Dad Came Back | ceux qui partent dans l espace ne reviennent jamais | un extraterrestre dans la peau du père | retrouver son père | la créature connaît leur code secret ; tous les disparus reviennent |
 | ep06 The Hole | ce qu on jette dans le trou revient en mieux | un trou qui garde les vrais et renvoie des copies | sauver sa petite soeur | on rejette une copie, tout ressort ; le héros est lui-même une copie (lunettes réparées) |
 | ep07 The Chick | chacun nait avec un animal qui lui ressemble | le poussin ridicule est un phenix | l'animal vieillit avec toi | le sien ne vieillit pas, donc lui non plus : 400 ans plus tard il a toujours neuf ans |
+| ep08 The Bell | quelqu un sonne la cloche chaque nuit depuis mille ans | ce qui dort sous la ville | le grand-père et sa petite-fille | l écho était une réponse : le géant porte la ville, et il n est pas seul |
 
 Ajouter une ligne à chaque épisode. **Refusés par Arthur : The Last Dragon, chien qui parle, pluie à l envers, lune-œuf, Krampus (doublon de The Mummy), Chat de Yule (trop mignon, trop drôle).** Voir aussi les anciens épisodes dans `accounts/compte1.md`.
 
@@ -66,3 +67,10 @@ Une fois par semaine, lire les chiffres TikTok avec Windsor (compte verybounce) 
 - Un nouvel univers par video, aussi grand et detaille ; chaque habitant a sa propre tete.
 - Qualite attendue : niveau de sa video de reference (paves, ombres, tissus, decors interieurs, un gag par plan). Ne pas copier ses personnages ni son histoire.
 - Lui montrer des images des personnages AVANT de lancer le rendu complet.
+
+
+## Demandes d Arthur du 23/12 au soir (ep08), valables pour la suite
+- « Trop tiktok » : il veut un vrai film de cinéma sur tous les aspects, avec des mouvements fluides comme une vraie animation. Pas d'accroche criarde, pas de compte à rebours.
+- Toujours commencer par « In my town ».
+- Des personnages toujours améliorés, plein de détails, des mouvements différents.
+- **Respecter `100_POINTS.md` AVANT de lancer le rendu**, pas après : passer la liste point par point sur l'aperçu, mesurer avec `series_blender/ep08/film/audit/`, corriger, puis HD.

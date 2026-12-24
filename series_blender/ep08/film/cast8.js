@@ -1,0 +1,6 @@
+import{Hero}from'./hero.js';
+export async function heroes(){const H={};
+ H.nell=await new Hero().init('nell',.80,{leg:'#b3180f',coat:-1.02,hs:1.17,chains:[{par:'h',at:[-.80,-.16,.50],dir:[-.35,-.25,-1],hug:.16,n:9,len:1.75,w:.17,th:.17,round:1,rg:.5,col:'#4a2214',g:24,dr:2.6,band:(i,n)=>i==n-2?'#f2c14a':i%2?'#5a2c1a':'#43200f',prof:u=>u>.94?.75:u>.82?.62:(1.12-.25*u)*(Math.round(u*8)%2?1.0:.80)},{par:'h',at:[.80,-.16,.50],dir:[.35,-.25,-1],hug:.16,n:9,len:1.75,w:.17,th:.17,round:1,rg:.5,g:24,dr:2.6,band:(i,n)=>i==n-2?'#f2c14a':i%2?'#5a2c1a':'#43200f',prof:u=>u>.94?.75:u>.82?.62:(1.12-.25*u)*(Math.round(u*8)%2?1.0:.80)},
+  {par:'c',side:1,at:[.30,.62,1.05],dir:[.12,1,-.35],n:13,len:2.9,w:.25,th:.065,g:15,dr:1.7,cr:.86,band:(i,n)=>i>n-3?'#f2c14a':i%4==3?'#f2c14a':'#fbf3dc',fold:.5}]});
+ H.amos=await new Hero().init('amos',1.06,{coat:-1.45,leg:'#203a66',stoop:.17,chains:[{par:'c',at:[-.34,-.62,1.0],dir:[-.05,-.5,-1],n:8,len:1.35,w:.21,th:.07,g:20,dr:2.4,cr:.80,band:i=>i%3==2?'#f4ead0':'#3a918e'}]});
+ H.ilo=await new Hero().init('ilo',.80,{leg:'#d89416',coat:-1.0,hs:1.17,chains:[{par:'c',side:1,at:[-.30,.62,1.05],dir:[-.1,1,-.35],n:12,len:2.5,w:.25,th:.065,g:15,dr:1.7,cr:.86,band:i=>i%3==2?'#f6ecd8':'#3a9a9a',fold:.5}]});return H}

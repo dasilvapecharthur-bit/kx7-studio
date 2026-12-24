@@ -1,0 +1,10 @@
+import*as W from'./world8.js';const{V,U,G,mood,draw,sun,rim,cy,key,TI,BELL,rope,boats,mills,birds,eye,CRO,SNW,HT,CITY,rnd,BZ,PUF,T2,TOWN2}=W;const q=new URLSearchParams(location.search),mo=q.get('z');
+export const lit=(p,w=6,far=90)=>{const c=V(...p),s=sun.shadow.camera;Object.assign(s,{left:-w,right:w,top:w*1.3,bottom:-w,far:far*2});s.updateProjectionMatrix();sun.target.position.copy(c);sun.position.copy(c).addScaledVector(W.SUN,far);sun.target.updateMatrixWorld();rim.position.copy(V(p[0]+4,p[1]+5,p[2]+3));cy.position.copy(V(p[0]-5,p[1]+4,p[2]+2));key.position.copy(V(p[0]-3.5,p[1]-7,p[2]+3))};
+const C=[
+ {p:[120,-330,60],q:[0,0,-10],lens:32},{p:[14,-60,8],q:[0,0,26],lens:22},{p:[-6.2,-13,BZ+7],q:[1,3,BZ+4.6],lens:20},{p:[3,5.6,BZ+6],q:[.5,-20,BZ+5],lens:20},
+ {p:[500,-13,5],q:[500,4,4.2],lens:22},{p:[0,-560,40],q:[0,0,-20],lens:24,ti:1},{p:[30,-420,BZ],q:[0,-240,BZ-8],lens:35,ti:1},{p:[0,9,BZ+5],q:[0,-100,BZ+6],lens:22,ti:2},{p:[-700,-900,90],q:[0,0,-90],lens:40,ti:3},{p:[2,-75,-4],q:[0,-40,-10],lens:28},{p:[8,-420,BZ-20],q:[0,-240,BZ-4],lens:42,ti:1},{p:[-600,-700,140],q:[0,-60,-60],lens:35,ti:3}];
+export function renderAt(t){const i=Math.floor(t),c=C[i];W.CK.value=t;W.CT.value=t;CITY.room=i==4?'ra':'';W.SET.sea.visible=i!=4;mood(mo=='1'?1:0,{dawn:mo=='2'?1:0});G.ex.value=mo=='1'?1.75:1.05;G.vig.value=.25;lit([c.q[0],c.q[1],c.q[2]],i==2||i==3?9:i==4?10:40,i==4?12:90);eye.p=c.p;BELL.set(.35);rope(.35);W.SET.b0.visible=i!=4;
+ TI.show(!!c.ti);if(c.ti==1)TI.set(t,{p:[0,-275,BZ-6],gl:mo=='1'?.8:0,lid:.9,snow:0});if(c.ti==2)TI.set(t,{p:[0,-92,BZ+4],pitch:.0,gl:.6,lid:.95,lo:.3});if(c.ti==3){TI.set(t,{p:[0,-330,-30],lid:.8,at:[0,0,60]});}
+ boats(t,[[-130,-230,-34,.4,3],[170,-190,-30,2.6,3],[60,-290,-40,.1,2.6]]);mills(t);birds(20,k=>[-60+rnd(k)*120,-120+rnd(k,1)*80,10+rnd(k,2)*40,2+rnd(k,4),1.4]);
+ CRO.begin().set(k=>{const a=rnd(k)*6.28,r=k<90?13+rnd(k,1)*13:30+rnd(k,1)*14;return[r*Math.cos(a),r*Math.sin(a),HT(r),rnd(k,2)*6.28,1,k%3?0:2]},140);CRO.end();T2.show(false);
+ draw(()=>({foc:i==2||i==3?13:150,ap:i==2||i==3?.4:.15,mb:0,...c}),t)}

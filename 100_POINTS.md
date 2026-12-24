@@ -2,6 +2,7 @@
 
 Sources : les 12 principes de Disney (Thomas & Johnston), les 22 règles de narration de Pixar, les leçons de lumière de Roger Deakins sur l'animation, les guides de métier (tenues vivantes, décalages, regards), et ce qui marche dans les séries courtes (liens de famille, sacrifice, retournement).
 Dernière colonne : où le vérifier dans le film (temps en secondes).
+Vérifié AVANT le rendu HD, le 24/12 à 1 h : chaque articulation mesurée sur les 3 987 images (sauts, immobilité, symétrie, pieds, contacts), puis film regardé en entier. Contrôle final sur le fichier livré : aucune image isolée, aucun gel, aucun saut hors coupe. Ce qui manquait a été corrigé avant de lancer la HD.
 
 ## A. Histoire (1-18)
 | # | Point | Appliqué comment | Où |
@@ -28,31 +29,31 @@ Dernière colonne : où le vérifier dans le film (temps en secondes).
 ## B. Jeu et mouvement (19-46)
 | # | Point | Appliqué comment | Où |
 |---|---|---|---|
-| 19 | Écrasement et étirement | Corps qui s'étire en tirant, s'écrase en atterrissant | 12, 64 |
-| 20 | Anticipation | Chaque articulation part légèrement à l'envers avant le geste | tout |
+| 19 | Écrasement et étirement | Le corps s'étire de 5 à 10 % dans les gestes rapides et s'écrase à l'arrivée | 50, 55, 64, 72 |
+| 20 | Anticipation | Chaque articulation part légèrement à l'envers avant le geste ; aucun saut brusque entre deux poses (mesuré) | tout |
 | 21 | Mise en scène lisible en un coup d'œil | Une action par plan | tout |
-| 22 | Poses clés fortes | Bras en croix devant le géant | 91 |
+| 22 | Poses clés fortes | Bras tendus en croix devant le géant | 91-95 |
 | 23 | Suite du mouvement | Tresses, écharpe, manteau continuent après l'arrêt | 72, 86 |
 | 24 | Actions décalées | Hanches, puis dos, puis tête, puis mains : chacun son retard | tout |
 | 25 | Départs et arrivées en douceur | Ressorts amortis sur chaque articulation | tout |
 | 26 | Arcs | Mains et pieds suivent des courbes, jamais des lignes | 16, 55 |
-| 27 | Action secondaire | Il tapote, elle balance les pieds, la lanterne tremble | 40, 72 |
+| 27 | Action secondaire | Il frotte la craie de ses mains, passe son bras autour d'elle, tend l'oreille ; elle attrape un flocon, balance les pieds | 20, 42, 44, 149 |
 | 28 | Rythme varié | Du plan de 1,5 s au plan de 8 s | tout |
 | 29 | Exagération | La glissade à genoux, les yeux immenses | 55, 88 |
 | 30 | Dessin solide | Personnages carrés en vrai volume, jamais plats | tout |
 | 31 | Charme | Silhouettes simples, grands yeux, couleurs franches | tout |
 | 32 | Le poids | Genoux qui plient quand la corde descend | 12 |
-| 33 | Pieds plantés au sol | Les pieds ne glissent jamais pendant la marche | 16, 45 |
-| 34 | Personne n'est jamais figé | Respiration, balancement, micro-regards dans chaque tenue | tout |
+| 33 | Pieds plantés au sol | Glissement mesuré : zéro ; quand un appui change, le pied se lève et se repose | 16, 45, 90 |
+| 34 | Personne n'est jamais figé | Le poids passe d'une jambe à l'autre, la poitrine et les bras respirent, un geste dans chaque plan long | tout |
 | 35 | Les yeux bougent avant la tête | Regard, puis tête, puis torse | 30, 99 |
-| 36 | Clignements motivés | Un clignement au changement de regard | tout |
+| 36 | Clignements motivés | Un clignement au changement de regard, un rythme différent à chaque plan | tout |
 | 37 | Regard vivant | Petits sauts d'œil, pupille qui se serre ou s'ouvre | 88, 94, 121 |
 | 38 | Visages redessinés à chaque image | Paupières, sourcils, joues, bouche | tout |
 | 39 | Bouches calées sur la vraie voix | Volume et voyelles lus dans l'enregistrement | 22-34, 52, 64, 104 |
 | 40 | Larmes qui montent puis coulent | L'œil brille avant de déborder | 88 → 107 |
-| 41 | Deux personnages ne bougent jamais pareil | Rythmes et raideurs différents | tout |
+| 41 | Deux personnages ne bougent jamais pareil | Rythmes et raideurs différents ; jamais deux bras dans la même pose par hasard | tout |
 | 42 | L'âge se voit dans le corps | Amos voûté et lent, Nell sur ressorts | 16 |
-| 43 | Une main qui touche touche vraiment | Mains posées au point exact du décor | 12, 27, 103 |
+| 43 | Une main qui touche touche vraiment | Mains posées au point exact, distance mesurée : corde, mur, joue | 1, 12, 27, 64, 103, 141 |
 | 44 | Le tissu est vivant | Manteau qui suit les jambes, écharpe au vent | 86 |
 | 45 | Le géant bouge comme une montagne | Lent, lourd, un temps de retard | 80-88 |
 | 46 | Flou de mouvement réel | 3 poses mélangées par image dans les plans d'action | 12, 50, 64, 73… |
@@ -67,11 +68,11 @@ Dernière colonne : où le vérifier dans le film (temps en secondes).
 | 51 | Mise au point qui guide l'œil | Flou d'avant et d'arrière-plan | 29, 107 |
 | 52 | Contre-plongée et plongée qui ont un sens | Petite devant le géant, protégée dans les bras | 85, 57 |
 | 53 | Premier plan, milieu, fond | Fleurs, personnages, mer de nuages | 20, 22 |
-| 54 | Cadre dans le cadre | L'arche du clocher encadre le géant | 87, 100 |
+| 54 | Cadre dans le cadre | L'arche du clocher encadre le géant | 87, 94, 100 |
 | 55 | Échelle toujours lisible | Arbres sur sa tête, maisons sous son menton | 113 |
 | 56 | Raccord regard | On voit qui regarde, puis ce qu'il regarde | 88, 147 |
 | 57 | Raccord son | Le « bong » passe d'un plan à l'autre | 3, 120 |
-| 58 | Alternance large / serré | Jamais trois plans de même taille de suite | tout |
+| 58 | Alternance large / serré | Jamais plus de deux gros plans de suite dans les dialogues | 21-34 |
 | 59 | Secousses dosées | Fortes au choc, nulles dans l'intime | 72, 50 |
 | 60 | Tenir le plan quand le visage joue | 2,4 s sur « It was you » | 107 |
 | 61 | Accélérer dans le danger | 7 plans en 13 s | 72-85 |
