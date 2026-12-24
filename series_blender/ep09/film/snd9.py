@@ -82,6 +82,9 @@ S={'bong':lambda:rev(bong,3.4,.03,5000,.36),'snow':lambda:nrm(F['wind'],-30)[:3*
 'tok':lambda:rev(nrm(np.pad(tok(520,.06,1.3),((0,SR),(0,0))),-13),1.8,.015,6000,.28),'toks':lambda:rev(nrm(swarm(150,1.4,.028,360,1000,5),-12)+nrm(sub(62,40,1.4,.005),-17),2.8,.02,6000,.34),
 'drone':lambda:nrm(sub(48,44,3.5,.8),-18),'flash':lambda:nrm(F['whoosh'],-22)[:int(.8*SR)]+nrm(sub(80,40,.8,.005),-16),'flick':lambda:nrm(lp(F['whoosh'],1400),-20)[:int(.6*SR)]+nrm(mixl([(sub(60,38,.6,.004),0,1)],.6),-15),
 'boots':lambda:nrm(F['boots_b'][int(1.0*SR):],-16)[:int(3.2*SR)],'drop':lambda:rev(nrm(mixl([(tok(420,.09,1),0,1),(tok(470,.07,.8),.30,.55),(tok(450,.05,.6),.46,.3),(tok(480,.04,.5),.55,.18)],1.8),-14),2.0,.02,5000,.3),'wood1':lambda:rev(nrm(np.pad(tok(700,.035,.5),((0,SR//2),(0,0))),-22)+.0,1.2,.01,5000,.2)}
+S['whip']=lambda:nrm(hp(speed(F['whoosh'],1.5),250),-21)[:int(.55*SR)]
+S['run']=lambda:nrm(speed(ste,1.5),-21)[:int(.72*SR)]
+S['land']=lambda:nrm(mixl([(sub(105,46,.26,.003),0,1),(tok(240,.05,.5),0,.35)],.5),-19)
 G=dict(bong=.5)
 for n,t,g,*_ in C['c']['fx']:
     g*={('tok',int(SH['wood'])):.5,('bong',int(SH['strokes']+.1)):.75,('bong',int(SH['midnight']+.95)):.62}.get((n,int(t)) if n!='bong' or abs(t-SH['strokes']-.1)<.3 or t>90 else 0,1);x=np.asarray(S[n]());put('fx',fade(x,.002,.2),t,20*np.log10(max(g,.05))+G.get(n,0))

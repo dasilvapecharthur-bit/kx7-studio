@@ -1,7 +1,22 @@
 // the square inside the stump, the great mask, the clock, the crowd, the masks one can hold
 import*as K from'./kit9.js';export*from'./kit9.js';import{LOOKS,drawMask}from'./mask.js';import{F0}from'./face.js';
 const{T,V,scene,cam,U,SET,CITY,LP,Many,Crowd,Bits,hm,sin,cos,PI,abs,min,max,floor,lerp,cl,ss,rnd,PRE,G,loadSet}=K;
-await loadSet(new URLSearchParams(location.search).get('s')||'s9');SET.sea.visible=false;export const eye=K.eye;{const g=SET.vf?.geometry;if(g){const P=g.attributes.position,C=g.attributes.gl;for(let i=0;i<P.count;i++){const x=P.getX(i),y=-P.getZ(i);if(abs(x)<6.4&&y<-93.6&&y>-170&&P.getY(i)<6&&C.array[i]==55)P.setY(i,P.getY(i)-1.3)}P.needsUpdate=true}}
+await loadSet(new URLSearchParams(location.search).get('s')||'s9');SET.sea.visible=false;export const eye=K.eye;
+// bread : the baked loaves were lumpy, two smooth crusted ones take their place
+{const g=SET.ra.geometry,P=g.attributes.position,C=g.attributes.gl,I=g.index,B=(x,y,z,c)=>abs(x)<.9&&z>2.79&&z<3.7&&((c==70&&y>-1.3&&y<.2)||(c==70&&y>-3.5&&y<-2.2)||(c==90&&y>-1.1&&y<-.55&&z>3.4)||(z>2.93&&abs(x-.3)<.46&&y>-3.4&&y<-2.52)||(z>2.93&&c!=25&&y>-1.0&&y<.15)),bad=i=>B(P.getX(i)-500,-P.getZ(i),P.getY(i),C.array[i]);for(let k=0;k<I.count;k+=3){const a=I.getX(k);if(bad(a)||bad(I.getX(k+1))||bad(I.getX(k+2))){I.setX(k+1,a);I.setX(k+2,a)}}I.needsUpdate=true;
+ const nz=(x,y)=>.5+.25*sin(x*9.1+2*sin(y*7.3))+.25*sin(y*11.7+2*sin(x*5.9));
+ for(const[X,Y,A,B,H,kd]of[[0,-.55,.80,.44,.50,0],[.34,-2.95,.44,.42,.40,1]]){const n=96,m=56,p=[],bn=[],ix=[];for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const th=j/m*1.95,ph=i/n*2*PI,sx=Math.sign(cos(ph))*abs(cos(ph))**.86,sy=Math.sign(sin(ph))*abs(sin(ph))**.86,r=sin(min(th,PI/2))*(th>PI/2?1-.28*((th-PI/2)/.38)**2:1);const ux=r*sx,uy=r*sy;
+   // cuts
+   let cut=0;if(kd)cut=max(1-abs(ux)/.10,1-abs(uy)/.10)*(1-ss((r-.55)/.2));else for(const q of[-.5,0,.5]){const d=abs(ux-q-uy*.32);cut=max(cut,(1-d/.085)*(1-ss((abs(uy)-.55)/.2)))}cut=cl(cut);const cs=ss(cut*1.4);
+   const z=.5*H+.5*H*cos(th)*(th>PI/2?.9:1),b=.015*nz(ux*2,uy*2);p.push(X+500+ux*(A+b),2.865+z+.012*nz(ux*4,uy*3)-.045*cs+.03*(cut>0&&cut<.45?sin(cut/.45*PI):0),-(Y+uy*(B+b)));
+   const top=cl((z/H-.15)/.7),k=.42+.75*top+.12*nz(ux*3,uy*3),cr=lerp(.30,.46,top)*(1-cs)+.80*cs,cg=lerp(.105,.20,top)*(1-cs)+.50*cs,cb=lerp(.022,.050,top)*(1-cs)+.20*cs;bn.push(cr*k*1.0,cg*k*.62,cb*k*.36)}
+  for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,b=a+1,c=a+n+1,d=c+1;ix.push(a,c,b,b,c,d)}
+  const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(p,3));q.setAttribute('bn',new T.Float32BufferAttribute(bn,3));q.setAttribute('bk',new T.Float32BufferAttribute(bn,3));q.setIndex(ix);q.computeVertexNormals();q.setAttribute('gl',new T.Float32BufferAttribute(new Float32Array(p.length/3).fill(90/255),1));const o=new T.Mesh(q,SET.ra.material);o.name='bread';SET.ra.add(o)}
+ // a linen cloth falls over the end of the table
+ {const n=150,m=40,p=[],bn=[],ix=[],W=1.98;for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const u=i/n*2-1,v=j/m,z=j==0?2.875:2.87-2.45*v,fd=ss(v*1.5),f=.075*fd*(sin(u*19)+.5*sin(u*31+1)),y=j==0?-3.86:-4.05-.10*fd-f;p.push(500+u*W*(1+.03*fd),z,-y);const sh=(.55+.45*cl(.5+f*7))*lerp(1,.34,ss(v*1.15)),hem=v>.86&&v<.92?1:0;bn.push(lerp(.050,.20,hem)*sh,lerp(.0125,.085,hem)*sh,lerp(.0055,.020,hem)*sh)}
+  for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,b=a+1,c=a+n+1,d=c+1;ix.push(a,c,b,b,c,d)}
+  const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(p,3));for(const k of['bn','bk'])q.setAttribute(k,new T.Float32BufferAttribute(bn,3));q.setIndex(ix);q.computeVertexNormals();q.setAttribute('gl',new T.Float32BufferAttribute(new Float32Array(p.length/3).fill(14/255),1));SET.ra.add(new T.Mesh(q,SET.ra.material))}}
+{const g=SET.vf?.geometry;if(g){const P=g.attributes.position,C=g.attributes.gl;for(let i=0;i<P.count;i++){const x=P.getX(i),y=-P.getZ(i);if(abs(x)<6.4&&y<-93.6&&y>-170&&P.getY(i)<6&&C.array[i]==55)P.setY(i,P.getY(i)-1.3)}P.needsUpdate=true}}
 const hmC=()=>{const q=hm.clone();q.onBeforeCompile=hm.onBeforeCompile;return q};const mk=(P,par)=>{const o=new T.Mesh(LP(P),hmC());o.castShadow=o.receiveShadow=true;o.frustumCulled=false;par.add(o);return o};
 // clock hands and wooden lids of the great mask
 const tg=new T.Group();tg.rotation.x=-PI/2;scene.add(tg);const bx=(x,y,z)=>new T.BoxGeometry(x,y,z);

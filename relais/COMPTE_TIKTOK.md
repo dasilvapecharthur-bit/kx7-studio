@@ -87,3 +87,7 @@ Une fois par semaine, lire les chiffres TikTok avec Windsor (compte verybounce) 
 - **La musique de la série (`assets/bg_music.mp3`) en fond tout le temps**, du début à la fin des vidéos « In my town ». Aucune autre musique.
 - Images : « ultra pointilleux ». Revoir chaque plan en grand AVANT le rendu HD et refaire tout ce qui est laid (liste des défauts types dans `series_blender/ep09/README.md`).
 - **Ne plus rien générer sur ElevenLabs** tant qu'il ne le redemande pas : se servir des voix déjà faites (`relais/VOIX_DEJA_FAITES.md`).
+
+
+## Demande d Arthur du 24/12 au soir, valable pour TOUTES les prochaines vidéos
+- **Les personnages doivent vraiment bouger**, avec des actions différentes à chaque plan, et l'image doit être fluide (30 images par seconde). C'est ce qu'il regarde en premier. Lire `relais/MOUVEMENT.md` avant d'écrire le premier plan.
