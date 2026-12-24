@@ -48,6 +48,7 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 | ep06 The Hole | ce qu on jette dans le trou revient en mieux | un trou qui garde les vrais et renvoie des copies | sauver sa petite soeur | on rejette une copie, tout ressort ; le héros est lui-même une copie (lunettes réparées) |
 | ep07 The Chick | chacun nait avec un animal qui lui ressemble | le poussin ridicule est un phenix | l'animal vieillit avec toi | le sien ne vieillit pas, donc lui non plus : 400 ans plus tard il a toujours neuf ans |
 | ep08 The Bell | quelqu un sonne la cloche chaque nuit depuis mille ans | ce qui dort sous la ville | le grand-père et sa petite-fille | l écho était une réponse : le géant porte la ville, et il n est pas seul |
+| ep09 The Train | ne jamais répondre aux passagers du train annuel | une chose dont les jambes ressemblent à une forêt | sauver toute la ville | ils ne saluaient pas, ils montraient le danger ; le train ne s'arrête que si on répond |
 
 Ajouter une ligne à chaque épisode. **Refusés par Arthur : The Last Dragon, chien qui parle, pluie à l envers, lune-œuf, Krampus (doublon de The Mummy), Chat de Yule (trop mignon, trop drôle).** Voir aussi les anciens épisodes dans `accounts/compte1.md`.
 
