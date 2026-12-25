@@ -8,7 +8,7 @@ const chain=(t,o={})=>row.forEach(([n,x],i)=>{if(o.skip?.includes(n))return;cons
 const rings=(t,o={})=>crowd(t,{face:[0,-400],mode:()=>13,ex:o.ex??'shut',hs:o.hs??row.map(([n,x])=>[x,RY(x),1.6]),w:o.w??2.6,...o});
 // 27 : midnight
 s('mid',2.50,{say:[['m7a',.02]],fx:[['wind',0,.9],['bongfar',.4,.5]],set(t){nite({lo:1,key:0,rim:0,cy:0,ex:1.6});clock(11.93+.004*t);rings(t,{hs:[],w:.6,near:30});lit([0,0,3],40,200)},
- cam:(t,u)=>{const e=eio(u,1.5);return{p:[lerp(20,4,e),lerp(-46,-31,e),lerp(27,13,e)],q:[lerp(-2,0,e),lerp(12,8,e),lerp(14,9,e)],lens:lerp(22,25,e),foc:42,ap:.06}}});
+ cam:(t,u)=>{const e=eio(u,1.5);return{p:[lerp(20,4,e),lerp(-46,-36,e),lerp(27,19.5,e)],q:[lerp(-2,0,e),lerp(12,8,e),lerp(14,9,e)],lens:lerp(22,25,e),foc:42,ap:.06}}});
 s('hold',1.72,{fx:[['heart',.2,.6]],set(t){nite({lo:1,key:70,rim:100,rimc:'#ffb060'});chain(t,{p:(n,q,i)=>({look:n=='mom'&&q>.5&&q<1.5?w2(H.boy.head()):n=='boy'&&q>.8?w2(H.mom.head()):[row[i][1]*.3,-40,8],lw:.7,f:n=='boy'?{up:1,bL:.5,bR:.5,bt:.6,sm:.1}:{up:.9,bt:.6,bL:.4,bR:.4,sm:-.1,tear:n=='mom'?.9:.3}})});rings(t,{ex:'calm'});vap(['mom','boy','girl','baker'].map((n,i)=>[...mouth(H[n]),2,i*.5]),t);lit([0,-6,3.6],9,90,{key:[-3,-6,1.4],rim:[3,5,3.4]})},
  cam:(t,u)=>({p:[lerp(-6.5,1.4,eio(u,1.3)),lerp(-14.6,-13.2,u),3.7],q:[lerp(-4.4,.2,eio(u,1.3)),-6,3.7],lens:36,f:[lerp(-4.4,0,eio(u,1.3)),-6.5,4.2],ap:.4})});
 // 28 : waiting
@@ -33,7 +33,7 @@ s('laugh',1.92,{sub:2,say:[['m9b',.0]],fx:[['cheer',.1,1.2],['whoosh',.4,.7]],se
  cam:(t,u)=>({p:[lerp(2.4,-1.2,eio(u,1.4)),lerp(-19.5,-17,u),lerp(2.0,3.4,u)],q:[0,-8.6,lerp(4.8,4.4,u)],lens:30+3*u,f:[0,-9.5,4.4],ap:.3})});
 // 34 : a red mitten in the snow
 export const MIT=F.MIT;
-s('mitten',1.05,{fx:[['paper',.0,.4],['soft',.34,1]],set(t){nite({lo:1,key:60,rim:90,rimc:'#ffb060'});const q=t,z=max(.22,3.6-9.5*q*q*1.15-.8*q*0);MIT.at([.55,-13.2,z],[z>.24?q*7:1.45,z>.24?.4:.1,.6+q*(z>.24?3:0)],1.35);crumbs([.55,-13.2,.1],t-.50,22);crowd(t,{hs:[[.5,-13,3.4]],w:2,ex:'laugh',mode:()=>1,face:[0,-30]});lit([.5,-13.2,.6],3.5,90,{key:[-2,-3,2.6],rim:[2,3,2]})},
+s('mitten',1.05,{fx:[['paper',.0,.4],['soft',.34,1]],set(t){nite({lo:1,key:60,rim:90,rimc:'#ffb060'});const q=t,z=max(.22,3.6-9.5*q*q*1.15-.8*q*0);MIT.at([.55,-13.2,z],[z>.24?q*7:1.45,z>.24?.4:.1,.6+q*(z>.24?3:0)],1.35);crumbs([.55,-13.2,.1],t-.50,22,'#e4ecf8',.5);crowd(t,{hs:[[.5,-13,3.4]],w:2,ex:'laugh',mode:()=>1,face:[0,-30]});lit([.5,-13.2,.6],3.5,90,{key:[-2,-3,2.6],rim:[2,3,2]})},
  cam:(t,u)=>({p:[.1+.3*u,-17.4+.6*u,1.35],q:[.55,-13,.95-.25*u],lens:38,f:[.5,-13.3,.5],ap:.4})});
 // 35 : they saw my hands
 s('saw',1.92,{say:[['m9c',.0]],fx:[['stopm',.25,1]],set(t){nite({lo:lerp(1,.8,ss(t/1)),key:62,rim:100,rimc:'#ffb060'});F2(H.boyi,'',q=>({x:0,y:-10,yaw:0,L:q<.55?[-1.0,-.4,5.7]:[-.62,-1.3,3.5],R:q<.65?[1.0,-.4,5.7]:[.62,-1.3,3.5],look:q<.8?[1,-22,5]:undefined,h0:q<.8?-.05:.30,f:q<.4?{...LOL,hap:0,up:1}:{...SAD,op:.12}}),t);F2(H.girl,'',q=>({x:2.5,y:-9.2,yaw:-.7,L:q<.3?[-1,-.4,5.4]:[-.6,-1.1,4.2],R:q<.3?[1,-.4,5.4]:[.9,-.5,2.8],look:q<.3?[0,-20,5]:[0,-11.2,q<1?4.6:3],lw:.95,f:q<.3?LOL:{...SAD}}),t);F2(H.mom,'',q=>({x:-2.7,y:-9.2,yaw:.7,L:q<.4?[-1,-.4,5.4]:[-.9,-.5,2.8],R:q<.4?[1,-.4,5.4]:[.35,-1.05,4.55],look:q<.4?[0,-20,5]:[0,-11.2,q<1?4.6:3],lw:.95,f:q<.4?LOL:{...SAD}}),t);crowd(t,{hs:[[0,-10,4]],face:[0,-10],w:2.6,ex:t<.55?'laugh':'stare',mode:()=>t<.55?1:0});vap([[...mouth(H.boyi),2,.6]],t);lit([0,-10,4],6,90,{key:[-2.4,-5.4,1],rim:[3,4.6,3]})},

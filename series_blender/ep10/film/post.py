@@ -8,9 +8,8 @@ for i,q in enumerate(WD):
     cur.append(q)
     if q['text'].rstrip('"')[-1] in '.!?,' and q['text'] not in('No,','no,'):ph.append(cur);cur=[]
 WEAK={'little','fake','whole','the','a','my','one','to','of','his','he','and','who','I','had','not','were','was'}
-MAN={'We thought we were guarding a monster.':[2,3,2],'from the far side of the sky,':[4,3],'No, no, little one.':[4]}
-# hand-made line breaks (word by word, longest first)
-SPL=[['And one of us',"isn't wearing one."],['The one who can\'t','is the monster.'],['It didn\'t move.'],['The old man','who sells the candles.'],['They pulled','and they pulled','and nothing came off.'],['A thousand faces','turned to look at me.'],['I saw them blink','with the wood.'],['like she was','tucking me into bed.'],['very gently'],['Mom','you\'re one of them.'],['And I pretend','it doesn\'t come off.'],['But last night','at midnight'],['somewhere in the crowd'],['I heard another','little click.'],['Until there was','only one left.']]
+MAN={}
+SPL=[['One letter.','One door.'],['The clock struck','twelve.'],['Nine hundred','and ninety-nine letters.'],['And he took','my black letter'],['Is it...','is it time?'],['It always says','the same thing.'],['I just wanted to see','one good day.'],['"One more day."']]
 def norm(s):return ''.join(c for c in s.lower() if c.isalnum() or c==' ')
 _all=[q for p in ph for q in p]
 done=set()
@@ -40,7 +39,7 @@ ch.sort(key=lambda c:c[1])
 _c={}
 def img(t,sz=66):
     if t in _c:return _c[t]
-    f=ImageFont.truetype('cap.ttf',sz);b=f.getbbox(t);p=30;im=Image.new('RGBA',(b[2]-b[0]+2*p,int(sz*1.3)+2*p));x,y=p-b[0],p+sz;sh=Image.new('RGBA',im.size);ImageDraw.Draw(sh).text((x,y+5),t,font=f,fill=(0,0,0,190),anchor='ls',stroke_width=6,stroke_fill=(0,0,0,170));im=Image.alpha_composite(im,sh.filter(ImageFilter.GaussianBlur(7)));ImageDraw.Draw(im).text((x,y),t,font=f,fill=(255,255,255),anchor='ls',stroke_width=3,stroke_fill=(18,14,30))
+    f=ImageFont.truetype('lil.ttf',sz);b=f.getbbox(t);p=30;im=Image.new('RGBA',(b[2]-b[0]+2*p,int(sz*1.3)+2*p));x,y=p-b[0],p+sz;sh=Image.new('RGBA',im.size);ImageDraw.Draw(sh).text((x,y+5),t,font=f,fill=(0,0,0,190),anchor='ls',stroke_width=6,stroke_fill=(0,0,0,170));im=Image.alpha_composite(im,sh.filter(ImageFilter.GaussianBlur(7)));ImageDraw.Draw(im).text((x,y),t,font=f,fill=(255,255,255),anchor='ls',stroke_width=3,stroke_fill=(18,14,30))
     if im.width>960:im=im.resize((960,int(im.height*960/im.width)),Image.LANCZOS)
     a=np.array(im).astype(np.float32);_c[t]=(a[...,:3][...,::-1],a[...,3:]/255);return _c[t]
 def frame(i,cap=True):
