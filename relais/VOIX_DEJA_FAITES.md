@@ -4,7 +4,7 @@ Arthur, 24/12 : **ne plus rien generer sur ElevenLabs.** Tout est deja la, avec 
 | Episode | Flow ElevenLabs | Etat |
 |---|---|---|
 | ep09 The Masks | SASqUsQlfUazd9rPEt81 | LIVREE (24/12, session TikTok) |
-| ep10 The Black Letter | 3YQVd8omsLLfPmo2laeP | libre |
+| ep10 The Black Letter | 3YQVd8omsLLfPmo2laeP | EN PRODUCTION (25/12, session TikTok) |
 | ep11 The Second (Nouvel An) | S17iwOnKLDx1AxUxDn2W | libre |
 | ep12 The Hook | U1kJK0Qaf88oaV3BrON1 | libre |
 | ep13 Four Knocks | DexaKV1mYoqbL84siSwO | libre |
