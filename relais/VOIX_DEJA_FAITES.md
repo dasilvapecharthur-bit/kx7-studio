@@ -7,7 +7,7 @@ Arthur, 24/12 : **ne plus rien generer sur ElevenLabs.** Tout est deja la, avec 
 | ep10 The Black Letter | 3YQVd8omsLLfPmo2laeP | LIVREE (25/12, session TikTok) |
 | ep11 The Second (Nouvel An) | S17iwOnKLDx1AxUxDn2W | A GARDER POUR LE 31/12 |
 | ep12 The Hook | U1kJK0Qaf88oaV3BrON1 | PREVU LE 26/12 (voix dans relais/town/2026-12-26-hook) |
-| ep13 Four Knocks | DexaKV1mYoqbL84siSwO | EN PRODUCTION (25/12, session TikTok 2, demande d Arthur) |
+| ep13 Four Knocks | DexaKV1mYoqbL84siSwO | LIVREE (25/12, session TikTok 2) |
 | ep14 The Oldest Woman | LDGWx1KMEnefNcJavkDv | libre |
 | ep15 One Step | qhggOcEFQUYtcGdCSAkL | libre |
 | ep16 First Snow | EtXvcUgSBGFhR7nJsaMj | libre |

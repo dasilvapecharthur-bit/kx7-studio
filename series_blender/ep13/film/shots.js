@@ -1,0 +1,1 @@
+import*as F from'./film.js';for(const a of (new URLSearchParams(location.search).get('n')||'1,2,3,4').split(','))await import(`./act${a}.js`);window.SHOTS=F.S.map(s=>[s.n,s.a,s.d]);window.CUES=F.cues;window.TOTAL=F.total();export const renderAt=F.renderAt;

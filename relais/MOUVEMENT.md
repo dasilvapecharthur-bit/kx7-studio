@@ -27,3 +27,6 @@ Référence qu'il a envoyée : @cityofmoussa (200 s). On apprend la méthode, on
 
 ## Vitesse de rendu
 Anticrénelage MSAA x4 supprimé, image calculée 1,35 fois plus grande puis réduite : même netteté, 2 fois plus rapide. Les personnages hors champ ne sont plus dessinés.
+
+## Depuis le 25/12 : captures de vrais mouvements humains (ep13)
+`series_blender/ep13/film/moc.js` pose sur les bonshommes carrés des captures de vraies personnes (bibliothèque CMU, gratuite ; conversion : `series_blender/ep13/mocap/conv.py`). Résultat mesuré : sujets 25, le niveau de la référence, sans animer à la main. À utiliser pour toutes les prochaines vidéos : choisir le clip par son verbe (courir, trébucher, pousser, tirer, danser, s'effrayer), puis ajouter le regard et les mains.
