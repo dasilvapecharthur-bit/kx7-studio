@@ -16,7 +16,7 @@ s('mayor',1.32,{wi:-.9,say:[['m3d',.0]],fx:[['pop',.28,1],['gasp',.24,1]],set(t)
  cam:(t,u)=>({p:[4.2,17.4,3.9],q:[5,26,5.1],lens:38+4*u,f:[5,25.2,5],ap:.4,shk:.015})});
 // 13 : a thousand
 s('thousand',2.62,{sub:2,say:[['m3e',.02]],fx:[['whoosh',.2,.8],['crowdup',.2,1]],set(t){dayL({dawn:1,lo:.8,key:30,rim:0,cy:0});crowd(t,{face:[0,-18],ex:'scream',mode:(k,q)=>k%4==0?8:1,w:1.0,near:26});HEAP.set(i=>{const q=t+rnd(i)*3.2,k=(q%3.2)/3.2,x=-27+54*rnd(i,1),y=-26+56*rnd(i,2);return[x+1.4*sin(q*2+i),y+cos(q*1.7+i),19-18.6*k,1.0,q*2.2+i,sin(q*2+i)*.8,i]},420);lit([0,-4,3],30,160,{key:[0,-10,3]})},
- cam:(t,u)=>{const e=eio(u,1.6);return{p:[lerp(1.5,-9,e),lerp(-24,-33,e),lerp(5.4,24,e)],q:[lerp(0,1,e),lerp(-8,12,e),lerp(5.2,6,e)],lens:lerp(27,22,e),foc:lerp(12,40,e),ap:.12}}});
+ cam:(t,u)=>{const e=eio(u,1.6);return{p:[lerp(1.5,-9,e),lerp(-25,-33,e),lerp(8.6,24,e)],q:[lerp(0,1,e),lerp(-10,12,e),lerp(4.6,6,e)],lens:lerp(27,22,e),foc:lerp(12,40,e),ap:.12}}});
 // 14 : one day
 s('oneday',1.02,{say:[['m3f',.02]],fx:[['tock',.05,1],['tock',.55,1]],set(t){dayL({dawn:1,lo:.8,key:0,rim:0,cy:0});clock(7+(t>.05?.02:0)+(t>.55?.02:0));lit([0,33,38],12,120)},
  cam:(t,u)=>({p:[-1.8,22.5+1.6*u,36.4],q:[0,34,38.3],lens:36+4*u,foc:12,ap:.1,roll:.05})});

@@ -50,6 +50,7 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 | ep08 The Bell | quelqu un sonne la cloche chaque nuit depuis mille ans | ce qui dort sous la ville | le grand-père et sa petite-fille | l écho était une réponse : le géant porte la ville, et il n est pas seul |
 | The Train (en réserve, pas encore de voix) | ne jamais répondre aux passagers du train annuel | une chose dont les jambes ressemblent à une forêt | sauver toute la ville | ils ne saluaient pas, ils montraient le danger ; le train ne s'arrête que si on répond |
 | ep09 The Masks | à minuit, la nuit la plus longue, tout le monde retire son masque | la chose qui ne peut pas le retirer | rester en vie au milieu d eux | personne n y arrive sauf lui : ils ont tous été remplacés, même sa mère, qui le protège ; trente ans après, un autre clic |
+| ep10 The Black Letter | une lettre noire = un jour à vivre ; ce matin tout le monde en a une | le facteur géant sans visage | la dernière journée de toute une ville | c'est l'enfant qui a écrit 999 lettres : la seule vraie était la sienne ; il en avait écrit une au facteur, qui déchire la noire et lui apporte « One more day » chaque matin |
 
 Ajouter une ligne à chaque épisode. **Refusés par Arthur : The Last Dragon, chien qui parle, pluie à l envers, lune-œuf, Krampus (doublon de The Mummy), Chat de Yule (trop mignon, trop drôle).** Voir aussi les anciens épisodes dans `accounts/compte1.md`.
 

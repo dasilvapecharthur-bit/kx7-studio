@@ -9,7 +9,7 @@ for i,q in enumerate(WD):
     if q['text'].rstrip('"')[-1] in '.!?,' and q['text'] not in('No,','no,'):ph.append(cur);cur=[]
 WEAK={'little','fake','whole','the','a','my','one','to','of','his','he','and','who','I','had','not','were','was'}
 MAN={}
-SPL=[['One letter.','One door.'],['The clock struck','twelve.'],['Nine hundred','and ninety-nine letters.'],['And he took','my black letter'],['Is it...','is it time?'],['It always says','the same thing.'],['I just wanted to see','one good day.'],['"One more day."']]
+SPL=[['I had written one','for him, too.'],['One letter.','One door.'],['The clock struck','twelve.'],['Nine hundred','and ninety-nine letters.'],['And he took','my black letter'],['Is it...','is it time?'],['It always says','the same thing.'],['I just wanted to see','one good day.'],['"One more day."']]
 def norm(s):return ''.join(c for c in s.lower() if c.isalnum() or c==' ')
 _all=[q for p in ph for q in p]
 done=set()
@@ -50,7 +50,7 @@ def frame(i,cap=True):
             if s-.04<=t<min(nx-.04,e+.40):
                 c,a=img(tx);k=min(1,(t-s+.04)/.10);z=.90+.10*(1-(1-k)**2)
                 if z<.999:c=cv2.resize(c,None,fx=z,fy=z);a=cv2.resize(a,None,fx=z,fy=z)[...,None]
-                y0=int(H*.765-c.shape[0]/2);x0=int(W/2-c.shape[1]/2);r=b[y0:y0+c.shape[0],x0:x0+c.shape[1]];r[:]=np.clip(r*(1-a)+c*a,0,255).astype(np.uint8);break
+                sn=[n for n,a_,d_ in SHOTS if a_<=t+1e-6][-1];y0=int(H*(.905 if sn in('same','note') else .765)-c.shape[0]/2);x0=int(W/2-c.shape[1]/2);r=b[y0:y0+c.shape[0],x0:x0+c.shape[1]];r[:]=np.clip(r*(1-a)+c*a,0,255).astype(np.uint8);break
     return b
 if __name__=='__main__':
     if sys.argv[1]=='list':print(len(ch));print(' | '.join(x[0] for x in ch))
