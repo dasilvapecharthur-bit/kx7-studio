@@ -49,5 +49,5 @@ Histoire et voix existantes > placement > `peek` > `check` à 0 > aperçu animé
 - Arthur colle la même phrase dans 5 conversations, avec le numéro 2 à 6. Elles lisent `PARTIE.md`.
 - La partie 1 fait `python3 part.py 1`, puis `python3 rassemble.py DOSSIER`, `mix.py`, `post.py`, contrôle et livre. Une partie manquante se rattrape ici avec `python3 part.py K`.
 - Ne plus toucher à scene.py, act.py, collide.py, cast.py une fois l'état PRET.
-- Après livraison : etat FINI, supprimer les branches `video/NOM/partie-*` (environ 100 Ko par image).
+- Après livraison : etat FINI, les branches `video/NOM/partie-*` restent (environ 100 Ko par image). Ne pas les effacer ni les réécrire : seul Arthur peut le faire sur GitHub s'il le veut.
 - Découper selon le temps de calcul des plans, pas seulement le nombre d'images. Un calcul seul : 15 à 24 s par image en 720 x 1280.
