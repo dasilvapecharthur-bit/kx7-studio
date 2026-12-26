@@ -1,6 +1,8 @@
 # TU T'OCCUPES D'UNE PARTIE DE LA VIDÉO
 
-Arthur vient de te coller une phrase avec un numéro : « Tu es la partie K sur 6 ». Ce fichier remplace toutes les explications. Lis-le en entier, puis fais-le jusqu'au bout. Il n'y a aucune question à poser à Arthur.
+Arthur vient de te coller une phrase avec un numéro : « Tu es la partie K ». Ce fichier remplace toutes les explications. Lis-le en entier, puis fais-le jusqu'au bout. Il n'y a aucune question à poser à Arthur.
+
+Les parties 7, 8 et 9 sont des renforts : elles calculent la fin des parties les plus lentes. Même travail, mêmes étapes, avec leur numéro.
 
 ## Ce qui se passe
 Une vidéo « In my town » est déjà écrite, animée et contrôlée par la conversation principale (la partie 1). Il reste à calculer ses images, ce qui est long. Le film est coupé en 6 et chaque conversation calcule son morceau sur sa propre machine. La conversation principale récupère tout, met les voix, la musique et les sous-titres, vérifie et livre.

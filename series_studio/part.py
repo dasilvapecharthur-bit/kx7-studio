@@ -1,7 +1,7 @@
 """Une conversation = une partie du film. python3 part.py K   (K = 1 a 6), a relancer tant que ce n'est pas FINI.
 Installe, controle que l'image est identique a celle du studio, calcule les images, les depose sur GitHub par paquets."""
 import sys,os,json,subprocess as sp,time,glob,signal
-S=os.path.dirname(os.path.abspath(__file__));os.chdir(S);J=json.load(open('travail.json'));K=int(sys.argv[1]);NOM=J['nom'];W,H=J['taille'];A,B=J['parties'][K-1]
+S=os.path.dirname(os.path.abspath(__file__));os.chdir(S);J=json.load(open('travail.json'));K=int(sys.argv[1]);NOM=J['nom'];W,H=J['taille'];RG=J['parties'][K-1];RG=RG if isinstance(RG[0],list) else [RG];TOT=sum(b-a for a,b in RG)# un ou plusieurs morceaux
 T0=time.time();MAX=int(os.environ.get('MAX','560'));OUT=f'/home/claude/rendu/{NOM}/p{K}';ET=OUT+'_etalon';GIT=f'/home/claude/rendu/{NOM}/git{K}';BR=f'video/{NOM}/partie-{K}';PQ=J.get('paquet',30);os.makedirs(OUT,exist_ok=True)
 PIP=['bpy==5.3.1','numpy==2.5.3','opencv-python-headless==5.0.0.93','pycairo==1.29.2','scipy==1.18.1','pocketsphinx==5.1.1','pillow==13.0.0']
 def sh(c,**k):return sp.run(c,shell=True,capture_output=True,text=True,**k)
@@ -36,7 +36,7 @@ def depot():
             v=sh(f'git config {k}').stdout.strip() or {'user.name':'Claude','user.email':'noreply@anthropic.com'}[k];g(f'config {k} "{v}"')
         if g(f'fetch -q origin {BR}').returncode==0:g(f'checkout -q -b travail FETCH_HEAD')# reprise d'une conversation arretee
         else:g('checkout -q --orphan travail')
-paquets=lambda:[(a,min(a+PQ,B)) for a in range(A,B,PQ)];nomp=lambda a,b:f'{GIT}/f_{a:05d}_{b:05d}.mkv'
+paquets=lambda:[(a,min(a+PQ,B)) for A,B in RG for a in range(A,B,PQ)];nomp=lambda a,b:f'{GIT}/f_{a:05d}_{b:05d}.mkv'
 def envoie(attendre=True):
     n=0
     for a,b in paquets():
@@ -60,13 +60,13 @@ if __name__=='__main__':
         if os.path.exists(nomp(a,b)):
             for f in range(a,b):
                 if not os.path.exists(f'{OUT}/{f:04d}.png'):open(f'{OUT}/{f:04d}.png','w').close()
-    fait=lambda:sum(os.path.exists(f'{OUT}/{f:04d}.png') for f in range(A,B))
+    la=lambda A,B:sum(os.path.exists(f'{OUT}/{f:04d}.png') for f in range(A,B));fait=lambda:sum(la(*q) for q in RG)
     while 1:
         n=fait()
-        if n<B-A and not vivant(OUT):dire('calcul lance');lance(OUT,f'{A}-{B}')
+        if n<TOT and not vivant(OUT):A,B=[q for q in RG if la(*q)<q[1]-q[0]][0];dire('calcul lance',A,B);lance(OUT,f'{A}-{B}')
         envoie();reste=[p for p in paquets() if not os.path.exists(nomp(*p))]
         if not reste:
             ok=g(f'ls-remote origin {BR}').stdout[:12]==g('rev-parse HEAD').stdout[:12]
-            dire(f'PARTIE {K} FINIE : {B-A} images deposees' if ok else 'images finies, envoi a refaire : relancer');sys.exit(0 if ok else 1)
-        if time.time()-T0>MAX:dire(f'partie {K} : {n}/{B-A} images. RELANCER la meme commande.');sys.exit(1)
+            dire(f'PARTIE {K} FINIE : {TOT} images deposees' if ok else 'images finies, envoi a refaire : relancer');sys.exit(0 if ok else 1)
+        if time.time()-T0>MAX:dire(f'partie {K} : {n}/{TOT} images. RELANCER la meme commande.');sys.exit(1)
         time.sleep(10)
