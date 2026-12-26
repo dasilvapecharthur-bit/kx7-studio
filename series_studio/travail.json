@@ -1,12 +1,13 @@
 {
- "nom": "essai",
- "etat": "TEST",
+ "nom": "dreams",
+ "etat": "EN_PREPARATION",
+ "note": "Nobody Dreams (ep18). La partie 1 prepare le film. Les autres conversations attendent le message d Arthur.",
  "scene": "scene.py",
  "taille": [720, 1280],
  "echantillons": 6,
  "flou": true,
- "paquet": 6,
- "etalons": [165, 300],
+ "paquet": 30,
+ "etalons": [],
  "seuil": 38,
- "parties": [[0, 12], [112, 124], [173, 185], [250, 262], [344, 356], [396, 408]]
+ "parties": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
 }

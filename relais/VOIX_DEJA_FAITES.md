@@ -9,10 +9,10 @@ Arthur, 24/12 : **ne plus rien generer sur ElevenLabs.** Tout est deja la, avec 
 | ep12 The Hook | U1kJK0Qaf88oaV3BrON1 | LIVREE (26/12, session TikTok) |
 | ep13 Four Knocks | DexaKV1mYoqbL84siSwO | LIVREE (25/12, session TikTok 2) |
 | ep14 The Oldest Woman | LDGWx1KMEnefNcJavkDv | libre |
-| ep15 One Step | qhggOcEFQUYtcGdCSAkL | RESERVE, film Meta Muse (26/12, session TikTok 2) |
+| ep15 One Step | qhggOcEFQUYtcGdCSAkL | REFUSEE par Arthur (26/12), ne pas faire |
 | ep16 First Snow | EtXvcUgSBGFhR7nJsaMj | EN ATTENTE d une demande d Arthur (voix dans relais/town/2026-12-27-snow) |
 | ep17 The Line | fAWCjZVO4VgLHZl8yhv1 | libre |
-| ep18 Nobody Dreams | bni6aNgpHPgVg38RFbLc | libre |
+| ep18 Nobody Dreams | bni6aNgpHPgVg38RFbLc | EN PREPARATION (26/12, choisie par Arthur, conversation Partie 1/6) |
 | ep19 The Last Tooth | TuGwicH5juRzSN3LimXO | libre |
 | ep20 The Thread | VXC6A98cmn2e1202Awfp | libre |
 | ep21 The Night Train | 0AbKhVA6ksmS7cuLyqQP | libre |
