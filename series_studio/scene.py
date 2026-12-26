@@ -48,7 +48,7 @@ def acting(C):
             if s in'CD' :
                 kw['lean']=(.18+.05*math.sin(t*2+i),0)
                 if n=='mason':
-                    k2=E(5.3,6.1,t);c=Clip([('22_03',1.2,9,.6)],at=(1.7,-1.35),yaw=yw((1.7,-1.35),(0,1.4)),go=0)(t-5.2);px=py=None;c['p']=np.array((1.7,-1.35,c['p'][2]));f=c;kw=dict(look=(0,1.4,5.0),lw=.98,L=dict(c=(.95,-.85,-1.0),k=.9),R=dict(w=mixv(tuple(SH(t)+np.array((.75,-.95,-.25))),tuple(SH(t)+np.array((.52,-.45,.625))),E(5.45,6.05,t)),k=1.,pole=(.5,-.3,1.),hd=(-.62,.62,-.42),hk=E(5.55,6.05,t)),nod=.08*math.sin(t*5))
+                    k2=E(5.3,6.1,t);c=Clip([('22_03',1.2,9,.6)],at=(1.7,-1.35),yaw=yw((1.7,-1.35),(0,1.4)),go=0)(t-5.2);px=py=None;c['p']=np.array((1.7,-1.35,c['p'][2]));f=c;kw=dict(look=(0,1.4,5.0),lw=.98,L=dict(c=(.95,-.85,-1.0),k=.9),R=dict(w=mixv(tuple(SH(t)+np.array((.75,-.95,-.25))),tuple(SH(t)+np.array((.52,-.45,.625))),E(5.45,6.05,t)),k=1.,pole=(.5,-.3,1.),hd=(-.62,.62,-.42),hk=E(5.55,6.05,t)),nod=.08*math.sin(t*5),skirt=9)
             if s=='E':
                 f=chs(t-11.3);px,py=x,y+.5;up=n not in('mason','nan','fez');kw=dict(look=(px*.6,py+4,9) if up else EYE,lw=.8,dz=(.9 if i%3 else .55)*abs(math.sin((t-11.3)*4.6+i*1.3)))
                 if up:

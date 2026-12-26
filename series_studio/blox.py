@@ -9,7 +9,7 @@ def wz(a,b,z0,h):return lambda v:(lambda k:{a:k,b:1-k})(st((v[:,2]-z0+h)/(2*h)))
 WT=lambda v:(lambda k:{'chest':k,'hip':1-k})(st((v[:,2]-2.55)/1.0))
 class Blox:
     def __init__(s,name,skin,face,top='#c8902c',topx='weave',leg='#4a3c30',legx='weave',shoe='#5a3a22',trim=None,cuff=None,glove=None,wt=1.,belly=0.,coat=None,belt='#4a2c1a',collar=True,btn='#d8a640',btx=0.,nose=False,sleeve=None,tall=1.,hscale=1.,sc=5.,ear=True):
-        s.name=name;s.hatted=False;s.F=Face(skin,**face);s.skin=skin;s.wt=wt;s.tall=tall;s.b=b=MB();s.belly=belly;M=lambda c,x='weave',k=.55,n=.9,**o:mat(c,x,None,k,n,**o)
+        s.name=name;s.hatted=False;s.coat=coat or 0;s.F=Face(skin,**face);s.skin=skin;s.wt=wt;s.tall=tall;s.b=b=MB();s.belly=belly;M=lambda c,x='weave',k=.55,n=.9,**o:mat(c,x,None,k,n,**o)
         s.M=M;sk=mat(skin,None,.52,sss=.0,name='skin');s.T=T=M(top,topx,sheen=.25);L=M(leg,legx,sheen=.15);Sh=mat(shoe,'leather',None,.6,1.,coat=.15);TR=M(trim,'weave',sheen=.2) if trim else T;W=.93*wt;D=.50+.16*belly;s.W,s.D=W,D
         # trousers
         for q in(0,1):

@@ -35,3 +35,11 @@ Histoire et voix existantes > placement > `peek` > `check` à 0 > aperçu animé
 - Texture du visage changée à chaque image : il faut `update_tag()` sur l'image ET le matériau, sinon Cycles affiche l'ancien visage.
 - Flou de mouvement : obturateur en position START et dernière clé de chaque plan en CONSTANT, sinon la dernière image bave sur le plan suivant.
 - Une main guidée vers un point du monde doit retirer le décalage du sol (personnage à genoux).
+
+## Scène test livrée le 26/12/2026 (13,6 s, 408 images)
+- Rendu 720 x 1280 agrandi en 1080 x 1920, 6 échantillons, flou de mouvement. Contrôle des maillages : 0 traversée sur 204 images.
+- Temps mesuré : environ 2,4 images par minute sur 2 coeurs, sans carte graphique. Un film de 2:20 (4200 images) = environ 29 h : impossible tous les jours ainsi.
+- Pistes : 540 x 960 et 5 échantillons (environ 8 à 10 h par film, estimation), ou une carte graphique (ordinateur d'Arthur, à tester).
+- `skirt=` dans `act.pose` garde les jambes dans les manteaux longs (défaut vu sur la petite fille, plan refait).
+- Reste à améliorer : le visage du garçon est un peu orange en gros plan, les chapeaux volent hors champ au milieu du dernier plan, le sol a des ombres de fanions pixelisées.
+- Amélioration suivante : mains ouvertes et doigts qui bougent.

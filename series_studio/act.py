@@ -45,7 +45,7 @@ class Clip:
         return f
 def frame_dir(d,x):# local -z along d, local x close to x
     z=-nz(d);y=nz(np.cross(z,x));return np.stack([np.cross(y,z),y,z],1)
-def pose(b,f,look=None,lw=.8,L=None,R=None,lean=(0,0),dz=0.,nod=0.,tilt=0.,upr=0.,shrug=0.,ho=None):
+def pose(b,f,look=None,lw=.8,L=None,R=None,lean=(0,0),dz=0.,nod=0.,tilt=0.,upr=0.,shrug=0.,ho=None,skirt=.20):
     """b Blox, f capture frame. look world point, L/R dict(w=point,k=weight,rot=hand rotation)"""
     J=b.RJ;Q=1/b.tall;P=f['p']*1.;g0=f.get('gz',0.);M={};c=np.array;Rh,Rc,Rd=f['qh'],f['qc'],f['qd']
     if upr:Y=Rz(yawof(Rh));Rh=sl(Rh,Y,upr);Rc=sl(Rc,Y,upr)
@@ -59,7 +59,15 @@ def pose(b,f,look=None,lw=.8,L=None,R=None,lean=(0,0),dz=0.,nod=0.,tilt=0.,upr=0
     M['hip']=(Rh,hp);M['chest']=(Rc,ch);M['head']=(Rd,nk)
     low=[]
     for q in(0,1):
-        S=hp+Rh@(J[f'th{q}']-J['hip']);u=f[f'k{q}'];a=f[f'l{q}'];d1=nz(u);d2=nz(a-u);K=S+d1*(LZ-KZ);A=K+d2*(KZ-AZ);h=np.cross(d1,d2);bk=s3((np.linalg.norm(h)-.12)/.35);X=nz(Rh[:,0]+(nz(h)-Rh[:,0])*bk*.8) if bk>0 else Rh[:,0]
+        S=hp+Rh@(J[f'th{q}']-J['hip']);u=f[f'k{q}'];a=f[f'l{q}'];d1=nz(u);d2=nz(a-u)
+        if b.coat>=1 and skirt<5:# legs stay inside a long coat
+            dn=-Rh[:,2]
+            def lim(d,m):
+                a_=math.acos(max(-1,min(1,float(d@dn))));
+                if a_<=m:return d
+                p_=nz(d-dn*(d@dn));a_=m+.10*math.tanh((a_-m)/.35);return dn*math.cos(a_)+p_*math.sin(a_)
+            d1=lim(d1,skirt);d2=lim(d2,skirt+.22)
+        K=S+d1*(LZ-KZ);A=K+d2*(KZ-AZ);h=np.cross(d1,d2);bk=s3((np.linalg.norm(h)-.12)/.35);X=nz(Rh[:,0]+(nz(h)-Rh[:,0])*bk*.8) if bk>0 else Rh[:,0]
         M[f'th{q}']=(frame_dir(d1,X),S);Rs=frame_dir(d2,X);M[f'sh{q}']=(Rs,K);T=nz(f[f't{q}']+c((0,0,.0)));T=nz(T*c((1,1,.75)));yy=-T;xx=nz(np.cross(yy,c((0,0,1.))));Rf=np.stack([xx,yy,np.cross(xx,yy)],1);M[f'ft{q}']=(Rf,A);low+=[(A+Rf@c((0,.35,-AZ)))[2],(A+Rf@c((0,-.75,-AZ)))[2]]
     G0=g0*Q;lo=min(low)-G0-dz;sh=-lo if lo<.45 else -.45
     if f.get('free'):sh=max(0,-lo)

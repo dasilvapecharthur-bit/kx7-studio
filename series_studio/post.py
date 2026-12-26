@@ -2,7 +2,7 @@
 import sys,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 W,H,F=1080,1920,30;D='/home/claude/lab/fin'
-CH=[('It took me',.35,.73),('four days',.73,1.43),('to get home.',1.43,2.12),('The whole town',2.35,3.12),('was waiting.',3.12,3.76),('They asked me',3.95,4.45),('what was up there.',4.45,5.28),('They asked me',5.45,5.93),('if we were finished.',5.93,6.85),('Almost.',8.15,8.81),("We're almost",9.13,9.80),('there.',9.80,10.16)]
+CH=[('It took me',.35,.73),('four days',.73,1.43),('to get home.',1.43,2.12),('The whole town',2.35,3.12),('was waiting.',3.12,3.76),('They asked me',3.95,4.45),('what was up there.',4.45,5.28),('They asked me',5.45,5.93),('if we were finished.',5.93,6.64),('Almost.',8.15,8.81),("We're almost",9.13,9.80),('there.',9.80,10.16)]
 _c={}
 def img(t,sz=92):
     if t not in _c:
