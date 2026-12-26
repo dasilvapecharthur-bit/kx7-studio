@@ -43,3 +43,11 @@ Histoire et voix existantes > placement > `peek` > `check` à 0 > aperçu animé
 - `skirt=` dans `act.pose` garde les jambes dans les manteaux longs (défaut vu sur la petite fille, plan refait).
 - Reste à améliorer : le visage du garçon est un peu orange en gros plan, les chapeaux volent hors champ au milieu du dernier plan, le sol a des ombres de fanions pixelisées.
 - Amélioration suivante : mains ouvertes et doigts qui bougent.
+
+## Calcul à plusieurs conversations (demande d'Arthur, 26/12)
+- La partie 1 (conversation principale) crée et contrôle TOUT le film, règle `travail.json` (nom, etat PRET, scène, taille, échantillons, découpe en 6), dépose le fichier `sol_*.npz` et 2 images de référence dans `etalons/NOM_0000.png`, pousse sur main.
+- Arthur colle la même phrase dans 5 conversations, avec le numéro 2 à 6. Elles lisent `PARTIE.md`.
+- La partie 1 fait `python3 part.py 1`, puis `python3 rassemble.py DOSSIER`, `mix.py`, `post.py`, contrôle et livre. Une partie manquante se rattrape ici avec `python3 part.py K`.
+- Ne plus toucher à scene.py, act.py, collide.py, cast.py une fois l'état PRET.
+- Après livraison : etat FINI, supprimer les branches `video/NOM/partie-*` (environ 100 Ko par image).
+- Découper selon le temps de calcul des plans, pas seulement le nombre d'images. Un calcul seul : 15 à 24 s par image en 720 x 1280.

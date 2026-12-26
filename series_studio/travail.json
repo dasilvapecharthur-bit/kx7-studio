@@ -1,0 +1,12 @@
+{
+ "nom": "demo",
+ "etat": "TEST",
+ "scene": "scene.py",
+ "taille": [720, 1280],
+ "echantillons": 6,
+ "flou": true,
+ "paquet": 6,
+ "etalons": [165, 300],
+ "seuil": 38,
+ "parties": [[0, 12], [112, 124], [173, 185], [250, 262], [344, 356], [396, 408]]
+}

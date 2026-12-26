@@ -133,7 +133,7 @@ if __name__=='__main__':
     if m=='peek':# peek w spp t,t,t out
         w=int(_a[1]);sc.render.resolution_x=w;sc.render.resolution_y=w*16//9;sc.cycles.samples=int(_a[2]);sc.render.image_settings.file_format='JPEG';F=[]
         for x in _a[3].split(','):
-            t1=time.time();at(int(round(float(x)*30)));t2=time.time();p=f'/home/claude/lab/st/pk_{float(x):05.2f}.jpg';sc.render.filepath=p;bpy.ops.render.render(write_still=True);F.append(p);print(x,round(t2-t1,2),round(time.time()-t2,1),flush=True)
+            t1=time.time();at(int(round(float(x)*30)));t2=time.time();p=f'/tmp/pk_{float(x):05.2f}.jpg';sc.render.filepath=p;bpy.ops.render.render(write_still=True);F.append(p);print(x,round(t2-t1,2),round(time.time()-t2,1),flush=True)
         import cv2;I=[cv2.imread(f) for f in F];W=int(_a[5]) if len(_a)>5 else len(I);I+=[I[0]*0]*(-len(I)%W);cv2.imwrite(_a[4],np.vstack([np.hstack(I[i:i+W]) for i in range(0,len(I),W)]),[1,90])
 
     if m=='anim':# anim dir w h spp step mb : resumable, one file per frame

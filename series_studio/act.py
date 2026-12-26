@@ -2,7 +2,7 @@
 import numpy as np,json,math,bpy
 from blox import RJ,NZ,HC,ELZ,WRZ,SHZ,LZ,KZ,AZ
 from face import VIS,PH
-CD='/home/claude/mocap/clips/';IDX=json.load(open(CD+'idx.json'));CL={}
+import os;CD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'clips')+'/';IDX=json.load(open(CD+'idx.json'));CL={}
 O=dict(p=(0,3),qh=(3,4),qc=(7,4),qd=(11,4),a0=(15,3),a1=(18,3),e0=(21,3),e1=(24,3),l0=(27,3),l1=(30,3),k0=(33,3),k1=(36,3),t0=(39,3),t1=(42,3));U=2.2
 nz=lambda v:v/(np.linalg.norm(v)+1e-9);s3=lambda x:(lambda k:k*k*(3-2*k))(min(1,max(0,x)))
 def qm(q):x,y,z,w=q/np.linalg.norm(q);return np.array([[1-2*(y*y+z*z),2*(x*y-w*z),2*(x*z+w*y)],[2*(x*y+w*z),1-2*(x*x+z*z),2*(y*z-w*x)],[2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y)]])

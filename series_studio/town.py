@@ -249,4 +249,4 @@ if __name__=='__main__':
     reset();sc=setup(540,960,16);t=time.time();build();sky(sc);nosample();print('build',time.time()-t,len(bpy.data.objects),sum(len(m.vertices) for m in bpy.data.meshes))
     sc.render.image_settings.file_format='JPEG'
     for i,(p,q,l) in enumerate((((0,-22,7),(0,30,16),24),((-5,14,3.2),(1,-10,3.6),26),((-9,-20,17),(4,40,24),20))):
-        camera(p,q,l);sc.render.filepath=f'/home/claude/lab/st/v{i}.jpg';t=time.time();bpy.ops.render.render(write_still=True);print('T',time.time()-t)
+        camera(p,q,l);sc.render.filepath=f'/tmp/v{i}.jpg';t=time.time();bpy.ops.render.render(write_still=True);print('T',time.time()-t)
