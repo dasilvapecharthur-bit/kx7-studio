@@ -52,6 +52,7 @@ Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis
 | ep09 The Masks | à minuit, la nuit la plus longue, tout le monde retire son masque | la chose qui ne peut pas le retirer | rester en vie au milieu d eux | personne n y arrive sauf lui : ils ont tous été remplacés, même sa mère, qui le protège ; trente ans après, un autre clic |
 | ep10 The Black Letter | une lettre noire = un jour à vivre ; ce matin tout le monde en a une | le facteur géant sans visage | la dernière journée de toute une ville | c'est l'enfant qui a écrit 999 lettres : la seule vraie était la sienne ; il en avait écrit une au facteur, qui déchire la noire et lui apporte « One more day » chaque matin |
 | ep13 Four Knocks | trois coups c'est un voisin, quatre coups on n'ouvre pas | on croit que c'est la créature qui frappe | sortir de chez soi à temps | la créature prévenait : c'est la maison qui est vivante et qui mange ; et ton sol à toi, il est chaud ? |
+| ep12 The Hook | ce qui brille et pend du ciel, on n'y touche pas | des hameçons cachés dans de belles choses | sauver sa petite sœur | leur ciel est la surface d'une mer, un enfant géant les pêche ; et quelque chose de beau pend aussi de son ciel |
 
 Ajouter une ligne à chaque épisode. **Refusés par Arthur : The Last Dragon, chien qui parle, pluie à l envers, lune-œuf, Krampus (doublon de The Mummy), Chat de Yule (trop mignon, trop drôle).** Voir aussi les anciens épisodes dans `accounts/compte1.md`.
 
