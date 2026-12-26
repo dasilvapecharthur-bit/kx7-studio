@@ -1,0 +1,5 @@
+const L=(skin,iris,iris2,brow,o={})=>({skin,iris,iris2,brow,bw:4.4,ew:12.8,eh:14.6,dx:22,ey:45,ch:'#e8785a',my:81,mw:1,...o});
+const JU=L('#f6cfae','#3a7a4a','#a0e080','#b8441c',{bw:3.4,ew:14.6,eh:17.4,dx:23,ey:47,frk:1,lash:1,ch:'#f0705a',my:82});
+export const LOOKS={wren:L('#c98a62','#4a3014','#c08a3a','#2a1714',{bw:4.6,ew:14,eh:16.4,dx:22.6,ey:46,ch:'#d8603a'}),june:JU,juneb:JU,
+sol:L('#f0c09a','#2a7a8a','#8ae8e0','#b87a2a',{bw:4.6,ew:13.8,eh:16.2,dx:22.4,ey:46,frk:1,ch:'#ee7a5a',my:82}),grand:L('#dca284','#4a6a8a','#a8d0e8','#f0ece2',{bw:7.5,ew:11.2,eh:12,dx:21.5,ey:42,wr:1,ch:'#d86a50',my:85,mw:.9,browo:1}),
+v_thim:L('#8a5a3c','#3a2010','#a06a30','#1c100e',{bw:4,lash:1,ew:12.4,eh:13.6,ch:'#c0503a'}),v_cork:L('#f0c4a0','#4a6a3a','#a8c870','#8a5a2a',{bw:6,ew:11,eh:12.2,my:86,mw:.8}),v_peg:L('#5a3624','#2a1408','#b07028','#120a08',{bw:3.6,ew:14,eh:16.6,dx:22.6,ey:46,lash:1,ch:'#b04a34'}),v_sol:L('#d8946a','#3a4a6a','#90a8d0','#3a2418',{bw:6.4,ew:11.4,eh:12.4,my:86}),v_wool:L('#e8b898','#4a7a8a','#a8d8e0','#d8d4ce',{bw:4,ew:11.4,eh:12,wr:1,lash:1,browo:1,my:80,mw:.85})};export{drawFace as drawMask}from'./face.js';
