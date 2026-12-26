@@ -8,9 +8,9 @@ for i,q in enumerate(WD):
     cur.append(q)
     if q['text'].rstrip('"')[-1] in '.!?,' and q['text'] not in('No,','no,'):ph.append(cur);cur=[]
 WEAK={'little','fake','whole','the','a','my','one','to','of','his','he','and','who','I','had','not','were','was'}
-MAN={'We thought we were guarding a monster.':[2,3,2],'from the far side of the sky,':[4,3],'No, no, little one.':[4]}
+MAN={}
 # hand-made line breaks (word by word, longest first)
-SPL=[['In my town'],['three knocks'],['it\'s a neighbor.'],['If you hear four.'],['on its long, long legs.'],['Four... means run.'],['when you\'re about to taste','something delicious.'],['something with','very long arms'],['Is your floor warm?']]
+SPL=[['In my town'],['beautiful things','hang from the sky'],['And then...'],['And wait...'],['going up'],['was the teddy bear','she lost','when she was two'],['Like two leaves'],['I looked up'],['was hanging','from his sky'],['Above the boat'],['Above the boy']]
 def norm(s):return ''.join(c for c in s.lower() if c.isalnum() or c==' ')
 _all=[q for p in ph for q in p]
 done=set()
