@@ -1,5 +1,7 @@
 # Les 100 points d'une animation exceptionnelle — et comment « The Bell » les applique
 
+> **RÈGLE 0, demande d'Arthur du 26/12/2026, pour toutes les vidéos : aucun corps ne traverse un autre corps** (bras, mains, têtes, torses, jambes). Contrôle sur toute l'animation avant le rendu, jamais caché par la caméra. Un seul contact qui traverse = pas de rendu. Outil : `series_studio/collide.py`.
+
 Sources : les 12 principes de Disney (Thomas & Johnston), les 22 règles de narration de Pixar, les leçons de lumière de Roger Deakins sur l'animation, les guides de métier (tenues vivantes, décalages, regards), et ce qui marche dans les séries courtes (liens de famille, sacrifice, retournement).
 Dernière colonne : où le vérifier dans le film (temps en secondes).
 Vérifié AVANT le rendu HD, le 24/12 à 1 h : chaque articulation mesurée sur les 3 987 images (sauts, immobilité, symétrie, pieds, contacts), puis film regardé en entier. Contrôle final sur le fichier livré : aucune image isolée, aucun gel, aucun saut hors coupe. Ce qui manquait a été corrigé avant de lancer la HD.
