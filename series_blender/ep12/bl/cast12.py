@@ -24,7 +24,7 @@ def sol(): # the boy as tall as a mountain
     for e in(-1,1):strand([(e*.50,-TD-.05,.15),(e*.48,-TD-.09,1.2),(e*.50,-.1,2.02),(e*.36,TD+.05,1.4),(e*.2,TD+.06,.2)],[.10]*5,s.m('#8a4a2a','leather'),s.b,6,8,.35,(0,0,1))
     return s
 def grand(): # his grandfather
-    s=FK('#dca284','#2a4a5a','#5a4a3a','#3a2a20',hd=(.78,.70,.74,2.9,-.02),wt=1.28,belly=.5,skirt=.6,sleeve='#2a4a5a',cuff='#1f3844',trim=None,belt=None);C='#f2eee4';s.cap(C,1.05,.30);beard(s,C,.85,1.05,15,2,1.15);stache(s,C,1.0,0);peaked(s,'#8a5a34','#6a4226',0,.36);loft(s.b,s.m('#1f3844'),[(1.72,0,-.02,.90,.66),(1.76,0,-.02,1.02,.76),(2.10,0,.0,.98,.74),(2.16,0,.02,.78,.60)],60,5.);[box((0,s.cy*.8-TDq(s)-.02,1.5-.34*i),(1.1,.05,.09),s.m('#3a6072'),.03,par=s.b) for i in range(4)];return s
+    s=FK('#dca284','#2a4a5a','#5a4a3a','#3a2a20',hd=(.78,.70,.74,2.9,-.02),wt=1.28,belly=.5,skirt=.6,sleeve='#2a4a5a',cuff='#1f3844',trim=None,belt=None);C='#f2eee4';s.cap(C,1.05,.30);beard(s,C,.85,1.05,15,2,1.15);stache(s,C,1.0,0);beanie(s,'#9a5a30','#74401f');loft(s.b,s.m('#1f3844'),[(1.72,0,-.02,.90,.66),(1.76,0,-.02,1.02,.76),(2.10,0,.0,.98,.74),(2.16,0,.02,.78,.60)],60,5.);[box((0,s.cy*.8-TDq(s)-.02,1.5-.34*i),(1.1,.05,.09),s.m('#3a6072'),.03,par=s.b) for i in range(4)];return s
 TDq=lambda s:.50+.20*s.belly
 # ---- the town
 def v_thim(): # round lady, a thimble for a hat, an apron of stamps
