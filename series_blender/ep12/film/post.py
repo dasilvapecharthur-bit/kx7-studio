@@ -64,6 +64,6 @@ if __name__=='__main__':
         for q in range(0,len(L),n):r=[cv2.resize(frame(i),(270,480),interpolation=cv2.INTER_AREA) for i in L[q:q+n]];r+=[r[0]*0]*(n-len(r));R.append(np.hstack(r))
         cv2.imwrite(sys.argv[2],np.vstack(R),[1,88])
     else:
-        a,b,o=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {F} -i - -c:v libx264 -preset fast -crf 18 -maxrate 11500k -bufsize 23M -profile:v high -g 60 -pix_fmt yuv420p -vf scale=out_color_matrix=bt709 -colorspace bt709 -color_primaries bt709 -color_trc bt709 {o}',shell=True,stdin=subprocess.PIPE)
+        a,b,o=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3];p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {F} -i - -c:v libx264 -preset fast -crf 18 -maxrate 10500k -bufsize 21M -profile:v high -g 60 -pix_fmt yuv420p -vf scale=out_color_matrix=bt709 -colorspace bt709 -color_primaries bt709 -color_trc bt709 {o}',shell=True,stdin=subprocess.PIPE)
         for i in range(a,b):p.stdin.write(frame(i).tobytes())
         p.stdin.close();sys.exit(p.wait())

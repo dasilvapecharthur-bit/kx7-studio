@@ -6,11 +6,11 @@ Arthur, 24/12 : **ne plus rien generer sur ElevenLabs.** Tout est deja la, avec 
 | ep09 The Masks | SASqUsQlfUazd9rPEt81 | LIVREE (24/12, session TikTok) |
 | ep10 The Black Letter | 3YQVd8omsLLfPmo2laeP | LIVREE (25/12, session TikTok) |
 | ep11 The Second (Nouvel An) | S17iwOnKLDx1AxUxDn2W | A GARDER POUR LE 31/12 |
-| ep12 The Hook | U1kJK0Qaf88oaV3BrON1 | PREVU LE 26/12 (voix dans relais/town/2026-12-26-hook) |
+| ep12 The Hook | U1kJK0Qaf88oaV3BrON1 | LIVREE (26/12, session TikTok) |
 | ep13 Four Knocks | DexaKV1mYoqbL84siSwO | LIVREE (25/12, session TikTok 2) |
 | ep14 The Oldest Woman | LDGWx1KMEnefNcJavkDv | libre |
 | ep15 One Step | qhggOcEFQUYtcGdCSAkL | RESERVE, film Meta Muse (26/12, session TikTok 2) |
-| ep16 First Snow | EtXvcUgSBGFhR7nJsaMj | libre |
+| ep16 First Snow | EtXvcUgSBGFhR7nJsaMj | PREVU LE 27/12 (voix dans relais/town/2026-12-27-snow) |
 | ep17 The Line | fAWCjZVO4VgLHZl8yhv1 | libre |
 | ep18 Nobody Dreams | bni6aNgpHPgVg38RFbLc | libre |
 | ep19 The Last Tooth | TuGwicH5juRzSN3LimXO | libre |
