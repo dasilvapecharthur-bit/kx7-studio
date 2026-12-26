@@ -2,6 +2,8 @@
 
 Tu fabriques la série **Town** (« In This Town ») pour TikTok VeryBounce. Lis `PROTOCOLE.md` d'abord. Réponds à Arthur en français, très court.
 
+> **ARRÊT, demande d'Arthur du 26/12/2026 : ne plus faire de vidéo sans qu'il le demande lui-même.** Une voix prête ou un dossier en attente ne suffit pas. Cette règle passe avant tout le reste de ce fichier.
+
 ## À chaque passage
 1. Ajouter `dasilvapecharthur-bit/kx7-studio` avec droit d'écriture. Lire `REGLAGES.json`. Si `actif` est faux, s'arrêter sans message.
 2. Regarder tous les `etat.json` de `relais/town/` et le nombre de vidéos `LIVREE` aujourd'hui.

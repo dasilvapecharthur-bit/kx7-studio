@@ -10,7 +10,7 @@ Arthur, 24/12 : **ne plus rien generer sur ElevenLabs.** Tout est deja la, avec 
 | ep13 Four Knocks | DexaKV1mYoqbL84siSwO | LIVREE (25/12, session TikTok 2) |
 | ep14 The Oldest Woman | LDGWx1KMEnefNcJavkDv | libre |
 | ep15 One Step | qhggOcEFQUYtcGdCSAkL | RESERVE, film Meta Muse (26/12, session TikTok 2) |
-| ep16 First Snow | EtXvcUgSBGFhR7nJsaMj | PREVU LE 27/12 (voix dans relais/town/2026-12-27-snow) |
+| ep16 First Snow | EtXvcUgSBGFhR7nJsaMj | EN ATTENTE d une demande d Arthur (voix dans relais/town/2026-12-27-snow) |
 | ep17 The Line | fAWCjZVO4VgLHZl8yhv1 | libre |
 | ep18 Nobody Dreams | bni6aNgpHPgVg38RFbLc | libre |
 | ep19 The Last Tooth | TuGwicH5juRzSN3LimXO | libre |
