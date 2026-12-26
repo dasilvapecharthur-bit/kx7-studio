@@ -1,13 +1,44 @@
 {
  "nom": "dreams",
- "etat": "EN_PREPARATION",
- "note": "Nobody Dreams (ep18). La partie 1 prepare le film. Les autres conversations attendent le message d Arthur.",
- "scene": "scene.py",
- "taille": [720, 1280],
+ "etat": "PRET",
+ "note": "Nobody Dreams (ep18). Film fini, anime et controle : il reste a calculer les images.",
+ "scene": "films/dreams/film.py",
+ "taille": [
+  720,
+  1280
+ ],
  "echantillons": 6,
  "flou": true,
  "paquet": 30,
- "etalons": [],
+ "etalons": [
+  205,
+  1870
+ ],
  "seuil": 38,
- "parties": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]
+ "parties": [
+  [
+   0,
+   524
+  ],
+  [
+   524,
+   1047
+  ],
+  [
+   1047,
+   1571
+  ],
+  [
+   1571,
+   2095
+  ],
+  [
+   2095,
+   2618
+  ],
+  [
+   2618,
+   3142
+  ]
+ ]
 }

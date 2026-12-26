@@ -16,7 +16,7 @@ def lance(d,r):
 def vivant(d):
     try:
         p=int(open(d+'.pid').read())
-        return 'scene' in open(f'/proc/{p}/cmdline').read() and open(f'/proc/{p}/stat').read().split()[2]!='Z'
+        return 'anim' in open(f'/proc/{p}/cmdline').read() and open(f'/proc/{p}/stat').read().split()[2]!='Z'
     except Exception:return False
 def etalon():# les images de reference du studio, recalculees ici : elles doivent etre les memes
     if os.path.exists(ET+'.ok'):return
